@@ -6,8 +6,20 @@ import { AuthProvider, useAuth } from '../context/AuthContext';
 import { AppProvider, useAppContext } from '../context/AppContext';
 import { useTheme } from '../hooks/useTheme';
 import AIChatbotFloating from '../components/AIChatbotFloating';
+import { fetchServerHealth } from '../services/api';
+
+// The free server sleeps after 15 idle minutes and takes ~30-60 s to wake. Pinging it as soon as
+// the app opens means it is usually awake by the time the user taps SOS, Nearby or the assistant.
+let serverWarmUpSent = false;
+function warmUpServer() {
+  if (serverWarmUpSent) return;
+  serverWarmUpSent = true;
+  void fetchServerHealth();
+}
 
 function InnerLayout() {
+  useEffect(warmUpServer, []);
+
   const { theme } = useAppContext();
   const { colors, isDark } = useTheme();
   const { status } = useAuth();

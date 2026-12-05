@@ -21,6 +21,9 @@ export function useLiveLocation() {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') return setLocation({ status: 'denied', message: 'Location permission is off. Tap to allow it in Settings.' });
       if (!(await Location.hasServicesEnabledAsync())) return setLocation({ status: 'off', message: 'Location is turned off. Tap to turn it on.' });
+      // Show the phone's last known position at once (no GPS wait); the watch below refines it.
+      const last = await Location.getLastKnownPositionAsync().catch(() => null);
+      if (last) setLocation({ status: 'ready', coords: { latitude: last.coords.latitude, longitude: last.coords.longitude } });
       subscription.current = await Location.watchPositionAsync(
         { accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 5000 },
         pos => setLocation({ status: 'ready', coords: { latitude: pos.coords.latitude, longitude: pos.coords.longitude } })

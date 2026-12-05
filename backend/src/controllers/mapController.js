@@ -82,6 +82,18 @@ const calculateSafeRoute = async (req, res) => {
 // Uses OpenStreetMap data through Overpass. Results are informational; users should
 // verify availability and contact emergency services directly when needed.
 const nearbyCache = new Map();
+const NEARBY_CACHE_MS = 6 * 60 * 60 * 1000;
+// A 2-decimal grid cell is ~1.1 km across, so searching 1 km wider keeps cached results complete.
+const NEARBY_CACHE_MARGIN_M = 1000;
+
+// Distances from the user's exact position, nearest first, within the requested radius.
+function rankNearby(facilities, latitude, longitude, radius) {
+  return facilities
+    .map(place => ({ ...place, distanceMeters: Math.round(distanceMeters(latitude, longitude, place.latitude, place.longitude)) }))
+    .filter(place => place.distanceMeters <= radius)
+    .sort((a, b) => a.distanceMeters - b.distanceMeters)
+    .slice(0, 60);
+}
 const EARTH_RADIUS_M = 6371000;
 const distanceMeters = (aLat, aLng, bLat, bLng) => {
   const toRad = value => value * Math.PI / 180;
@@ -145,20 +157,24 @@ const findNearbyEmergencyServices = async (req, res) => {
     return res.status(400).json({ success: false, message: 'Radius must be between 500 and 10000 metres.' });
   }
 
-  const cacheKey = `${latitude.toFixed(3)}:${longitude.toFixed(3)}:${radius}`;
+  // Police stations and hospitals rarely change, so results are cached per ~1 km grid cell for
+  // 6 hours. The search covers an extra margin around the user, and distances are recomputed
+  // from the user's exact position on every request, so a cached answer is still accurate.
+  const cacheKey = `${latitude.toFixed(2)}:${longitude.toFixed(2)}:${radius}`;
   const cached = nearbyCache.get(cacheKey);
-  if (cached && Date.now() - cached.at < 5 * 60 * 1000) {
-    return res.json({ success: true, source: 'OpenStreetMap', places: cached.places });
+  if (cached && Date.now() - cached.at < NEARBY_CACHE_MS) {
+    return res.json({ success: true, source: 'OpenStreetMap', places: rankNearby(cached.facilities, latitude, longitude, radius) });
   }
 
+  const searchRadius = radius + NEARBY_CACHE_MARGIN_M;
   const query = `[out:json][timeout:15];(
-    node(around:${radius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
-    way(around:${radius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
-    relation(around:${radius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
+    node(around:${searchRadius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
+    way(around:${searchRadius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
+    relation(around:${searchRadius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
   );out center tags;`;
   try {
     const payload = await queryOverpass(query);
-    const places = (payload.elements || []).map(item => {
+    const facilities = (payload.elements || []).map(item => {
       const lat = Number(item.lat ?? item.center?.lat);
       const lng = Number(item.lon ?? item.center?.lon);
       const amenity = item.tags?.amenity;
@@ -180,14 +196,13 @@ const findNearbyEmergencyServices = async (req, res) => {
         type: amenity,
         latitude: lat,
         longitude: lng,
-        distanceMeters: Math.round(distanceMeters(latitude, longitude, lat, lng)),
         address,
         phone: item.tags?.phone || item.tags?.['contact:phone'] || '',
       };
-    }).filter(Boolean).sort((a, b) => a.distanceMeters - b.distanceMeters).slice(0, 60);
+    }).filter(Boolean);
 
-    nearbyCache.set(cacheKey, { at: Date.now(), places });
-    return res.json({ success: true, source: 'OpenStreetMap', places });
+    nearbyCache.set(cacheKey, { at: Date.now(), facilities });
+    return res.json({ success: true, source: 'OpenStreetMap', places: rankNearby(facilities, latitude, longitude, radius) });
   } catch (error) {
     console.error('[MapController.nearby]', error.message);
     return res.status(502).json({

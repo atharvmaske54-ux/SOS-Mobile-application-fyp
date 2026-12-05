@@ -2,7 +2,7 @@ import * as Location from 'expo-location';
 import * as SMS from 'expo-sms';
 import { EmergencyContact, LatLng, ServiceResult, SosSession } from '../types';
 import { apiRequest } from './api';
-import { reverseGeocode } from './locationService';
+import { getFastPosition, reverseGeocode, withTimeout } from './locationService';
 
 export type LatestLocationInfo = {
   coords: LatLng | null;
@@ -10,44 +10,31 @@ export type LatestLocationInfo = {
   mapsLink: string;
 };
 
-// Obtains the latest available GPS location without throwing or blocking emergency SOS.
+// SOS must never wait long for GPS: at most ~4 s for a fix, then the best position we have.
+const SOS_GPS_TIMEOUT_MS = 4000;
+// The street name is only a nice-to-have in the alert; the maps link is what contacts use.
+const SOS_ADDRESS_TIMEOUT_MS = 1500;
+
+// Obtains the latest available GPS location quickly, without throwing or blocking emergency SOS.
 export async function getLatestAvailableLocation(
   fallbackCoords?: LatLng | null
 ): Promise<LatestLocationInfo> {
-  let coords: LatLng | null = fallbackCoords ?? null;
+  let coords: LatLng | null = null;
 
   try {
     const perm = await Location.getForegroundPermissionsAsync();
     const granted = perm.granted || (await Location.requestForegroundPermissionsAsync()).status === 'granted';
-
     if (granted) {
-      const enabled = await Location.hasServicesEnabledAsync().catch(() => false);
-      if (enabled) {
-        try {
-          const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
-          coords = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
-        } catch {
-          try {
-            const last = await Location.getLastKnownPositionAsync();
-            if (last) {
-              coords = { latitude: last.coords.latitude, longitude: last.coords.longitude };
-            }
-          } catch {}
-        }
-      } else {
-        try {
-          const last = await Location.getLastKnownPositionAsync();
-          if (last) {
-            coords = { latitude: last.coords.latitude, longitude: last.coords.longitude };
-          }
-        } catch {}
-      }
+      coords = await getFastPosition({ timeoutMs: SOS_GPS_TIMEOUT_MS });
     }
   } catch {}
 
+  coords = coords ?? fallbackCoords ?? null;
+
   if (coords) {
-    const address = await reverseGeocode(coords);
     const mapsLink = `https://maps.google.com/?q=${coords.latitude},${coords.longitude}`;
+    const rawCoords = `${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`;
+    const address = await withTimeout(reverseGeocode(coords), SOS_ADDRESS_TIMEOUT_MS, rawCoords);
     return { coords, address, mapsLink };
   }
 
@@ -74,7 +61,9 @@ export async function dispatchEmergencySOS(options: {
 }): Promise<ServiceResult<DispatchSosResult>> {
   const location = await getLatestAvailableLocation(options.fallbackCoords);
 
-  const backendRes = await apiRequest<{ sosSession: SosSession }>('/sos/trigger', {
+  // Start the server call but do NOT wait for it: the SMS to trusted contacts opens straight away,
+  // even if the free server is waking up (that can take 30+ seconds) or the phone is offline.
+  const backendPromise = apiRequest<{ sosSession: SosSession }>('/sos/trigger', {
     method: 'POST',
     body: {
       mode: options.mode,
@@ -105,6 +94,8 @@ export async function dispatchEmergencySOS(options: {
       // Keep going so backend SOS status is still reported cleanly.
     }
   }
+
+  const backendRes = await backendPromise;
 
   if (!backendRes.ok && (options.mode === 'voice' || !smsAttempted)) {
     return { ok: false, error: backendRes.error };

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -31,6 +31,17 @@ const icons: Record<Exclude<Filter, 'all'>, string> = {
   fire_station: 'fire-extinguisher',
 };
 
+const RESEARCH_DISTANCE_M = 300;
+
+// Straight-line distance in metres (haversine).
+function distanceMeters(a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(b.latitude - a.latitude);
+  const dLng = toRad(b.longitude - a.longitude);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.latitude)) * Math.cos(toRad(b.latitude)) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+}
+
 export default function NearbyServicesScreen() {
   const { colors, shadows } = useTheme();
   const { location, retry: retryLocation } = useLiveLocation();
@@ -42,32 +53,36 @@ export default function NearbyServicesScreen() {
   const latitude = location.status === 'ready' ? location.coords.latitude : null;
   const longitude = location.status === 'ready' ? location.coords.longitude : null;
 
-  const load = useCallback(async () => {
-    if (latitude === null || longitude === null) return;
-    setLoading(true);
-    setError('');
-    const result = await getNearbyEmergencyServices(latitude, longitude);
-    if (result.ok) setPlaces(result.data.places as PlaceItem[]);
-    else setError(result.error);
-    setLoading(false);
-  }, [latitude, longitude]);
+  // Search point = where the last search was made. GPS updates every few metres (and jitters
+  // indoors), so a new search runs only after moving 300 m; otherwise each small update would
+  // restart the 5-15 s search and the list would never finish loading.
+  const [searchPoint, setSearchPoint] = useState<{ latitude: number; longitude: number } | null>(null);
+  const requestId = useRef(0);
 
   useEffect(() => {
     if (latitude === null || longitude === null) return;
-    let active = true;
+    if (searchPoint && distanceMeters(searchPoint, { latitude, longitude }) < RESEARCH_DISTANCE_M) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSearchPoint({ latitude, longitude });
+  }, [latitude, longitude, searchPoint]);
+
+  const load = useCallback(async () => {
+    if (!searchPoint) return;
+    const id = ++requestId.current;
     setLoading(true);
     setError('');
-    getNearbyEmergencyServices(latitude, longitude).then(result => {
-      if (!active) return;
-      if (result.ok) setPlaces(result.data.places as PlaceItem[]);
-      else setError(result.error);
-      setLoading(false);
-    });
-    return () => {
-      active = false;
-    };
-  }, [latitude, longitude]);
+    const result = await getNearbyEmergencyServices(searchPoint.latitude, searchPoint.longitude);
+    if (id !== requestId.current) return; // a newer search replaced this one
+    if (result.ok) setPlaces(result.data.places as PlaceItem[]);
+    else setError(result.error);
+    setLoading(false);
+  }, [searchPoint]);
+
+  useEffect(() => {
+    // Runs once per search point (not per GPS update), so this cannot loop.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load();
+  }, [load]);
 
   const visible = useMemo(
     () => (filter === 'all' ? places : places.filter(place => place.type === filter)),

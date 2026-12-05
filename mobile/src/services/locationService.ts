@@ -25,6 +25,42 @@ export async function getCurrentLocation(): Promise<LocationResult> {
   }
 }
 
+// Resolves with `fallback` if `promise` takes longer than `ms`. Never rejects.
+export function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise(resolve => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    promise.then(
+      value => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      () => {
+        clearTimeout(timer);
+        resolve(fallback);
+      }
+    );
+  });
+}
+
+// Fast position for emergencies and first screen paint. Permission must already be granted.
+// 1. The phone's last known position, if it is recent (instant, no GPS wait).
+// 2. Otherwise a fresh fix, but never waiting longer than `timeoutMs`.
+// 3. Otherwise any last known position, however old. Returns null only if there is nothing at all.
+export async function getFastPosition({ maxAgeMs = 2 * 60 * 1000, timeoutMs = 4000 } = {}): Promise<LatLng | null> {
+  const toLatLng = (pos: Location.LocationObject | null): LatLng | null =>
+    pos ? { latitude: pos.coords.latitude, longitude: pos.coords.longitude } : null;
+
+  const last = await Location.getLastKnownPositionAsync().catch(() => null);
+  if (last && Date.now() - last.timestamp <= maxAgeMs) return toLatLng(last);
+
+  const fresh = await withTimeout(
+    Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null),
+    timeoutMs,
+    null
+  );
+  return toLatLng(fresh) ?? toLatLng(last);
+}
+
 // "Area, City" from coordinates; falls back to the raw coordinates when offline.
 export async function reverseGeocode(coords: LatLng): Promise<string> {
   try {
