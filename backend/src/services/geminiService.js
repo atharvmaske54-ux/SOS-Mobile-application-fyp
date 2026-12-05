@@ -1,4 +1,5 @@
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+// gemini-2.5-flash was retired for new API keys (Google returns 404). Override with GEMINI_MODEL if needed.
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const SYSTEM_INSTRUCTION = [
   'You are the GuardianX AI Safety Assistant inside a personal safety mobile application.',
