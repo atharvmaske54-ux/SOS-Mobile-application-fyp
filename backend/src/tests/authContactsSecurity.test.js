@@ -249,7 +249,7 @@ test('Auth, Contacts, Persistence, and Multi-User Security Isolation', async (t)
   });
 
   await t.test('persists user, contacts, and SOS session to local store file for reload recovery', async () => {
-    const storePath = path.join(__dirname, '../database/db_store.json');
+    const storePath = process.env.DATA_STORE_FILE || path.join(__dirname, '../database/db_store.json');
     assert.equal(fs.existsSync(storePath), true);
     const reloaded = JSON.parse(fs.readFileSync(storePath, 'utf8'));
     assert.ok(reloaded.users.some(u => u.id === userAId));
