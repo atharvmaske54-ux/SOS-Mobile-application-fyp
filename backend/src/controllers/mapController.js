@@ -1,0 +1,189 @@
+const { calculateSafeRoutes } = require('../services/safeRouting');
+const { getScoredZones } = require('../services/zoneService');
+
+// Nominatim's usage policy asks for a real User-Agent and at most 1 request per second,
+// so searches go through the backend and identical searches are cached for an hour.
+const searchCache = new Map();
+const CACHE_MS = 60 * 60 * 1000;
+let lastNominatimCall = 0;
+
+const isLatLng = p => p && Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude));
+
+// GET /map/search?q=...&lat=..&lng=.. – destination search, biased towards the user's area.
+const searchDestination = async (req, res) => {
+  const q = String(req.query.q || '').trim();
+  if (q.length < 3) return res.status(400).json({ success: false, message: 'Type at least 3 letters to search.' });
+
+  const lat = Number(req.query.lat);
+  const lng = Number(req.query.lng);
+  const near = Number.isFinite(lat) && Number.isFinite(lng);
+  const cacheKey = `${q.toLowerCase()}|${near ? `${lat.toFixed(1)},${lng.toFixed(1)}` : ''}`;
+  const cached = searchCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < CACHE_MS) return res.json({ success: true, places: cached.places });
+
+  const params = new URLSearchParams({ q, format: 'jsonv2', limit: '6', countrycodes: 'in', addressdetails: '0' });
+  // A ~50 km box around the user ranks nearby places first but still allows farther ones.
+  if (near) params.set('viewbox', `${lng - 0.5},${lat + 0.5},${lng + 0.5},${lat - 0.5}`);
+
+  try {
+    const wait = 1000 - (Date.now() - lastNominatimCall);
+    if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    lastNominatimCall = Date.now();
+
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+      headers: { 'User-Agent': 'GuardianX-student-project/1.0', 'Accept-Language': 'en' },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error(`Nominatim ${response.status}`);
+    const data = await response.json();
+
+    const places = data.map(item => ({
+      id: String(item.place_id),
+      name: item.name || item.display_name.split(',')[0],
+      address: item.display_name,
+      latitude: Number(item.lat),
+      longitude: Number(item.lon),
+    }));
+    searchCache.set(cacheKey, { at: Date.now(), places });
+    res.json({ success: true, places });
+  } catch (err) {
+    console.error('[MapController.search]', err.message);
+    res.status(502).json({ success: false, message: 'Place search is not available right now. Please try again.' });
+  }
+};
+
+// POST /map/safe-route { origin, destination, mode: 'walking' | 'driving' }
+const calculateSafeRoute = async (req, res) => {
+  const { origin, destination, mode = 'walking' } = req.body;
+  if (!isLatLng(origin) || !isLatLng(destination)) {
+    return res.status(400).json({ success: false, message: 'Start and destination are required.' });
+  }
+  if (!['walking', 'driving'].includes(mode)) {
+    return res.status(400).json({ success: false, message: 'Mode must be walking or driving.' });
+  }
+
+  try {
+    const zones = await getScoredZones(new Date());
+    const routes = await calculateSafeRoutes(
+      { latitude: Number(origin.latitude), longitude: Number(origin.longitude) },
+      { latitude: Number(destination.latitude), longitude: Number(destination.longitude) },
+      mode,
+      zones
+    );
+    res.json({ success: true, mode, timeFactor: zones[0]?.timeFactor ?? 1, routes });
+  } catch (err) {
+    console.error('[MapController.safeRoute]', err.message);
+    res.status(err.status || 500).json({ success: false, message: err.status ? err.message : 'Could not calculate routes. Please try again.' });
+  }
+};
+
+
+// GET /map/nearby?lat=..&lng=..&radius=..
+// Uses OpenStreetMap data through Overpass. Results are informational; users should
+// verify availability and contact emergency services directly when needed.
+const nearbyCache = new Map();
+const EARTH_RADIUS_M = 6371000;
+const distanceMeters = (aLat, aLng, bLat, bLng) => {
+  const toRad = value => value * Math.PI / 180;
+  const dLat = toRad(bLat - aLat);
+  const dLng = toRad(bLng - aLng);
+  const h = Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
+};
+
+const OVERPASS_ENDPOINTS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+];
+
+async function queryOverpass(query) {
+  let lastError = null;
+  for (const endpoint of OVERPASS_ENDPOINTS) {
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'User-Agent': 'GuardianX-student-project/1.0',
+        },
+        body: new URLSearchParams({ data: query }).toString(),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) {
+        lastError = new Error(`Overpass ${response.status}`);
+        continue;
+      }
+      return await response.json();
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error('Overpass unavailable');
+}
+
+const findNearbyEmergencyServices = async (req, res) => {
+  const latitude = Number(req.query.lat);
+  const longitude = Number(req.query.lng);
+  const radius = Number(req.query.radius || 5000);
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
+      !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    return res.status(400).json({ success: false, message: 'A valid latitude and longitude are required.' });
+  }
+  if (!Number.isFinite(radius) || radius < 500 || radius > 10000) {
+    return res.status(400).json({ success: false, message: 'Radius must be between 500 and 10000 metres.' });
+  }
+
+  const cacheKey = `${latitude.toFixed(3)}:${longitude.toFixed(3)}:${radius}`;
+  const cached = nearbyCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000) {
+    return res.json({ success: true, source: 'OpenStreetMap', places: cached.places });
+  }
+
+  const query = `[out:json][timeout:15];(
+    node(around:${radius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
+    way(around:${radius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
+    relation(around:${radius},${latitude},${longitude})[amenity~"^(police|hospital|fire_station)$"];
+  );out center tags;`;
+  try {
+    const payload = await queryOverpass(query);
+    const places = (payload.elements || []).map(item => {
+      const lat = Number(item.lat ?? item.center?.lat);
+      const lng = Number(item.lon ?? item.center?.lon);
+      const amenity = item.tags?.amenity;
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) ||
+          !['police', 'hospital', 'fire_station'].includes(amenity)) return null;
+      const address = [
+        item.tags?.['addr:housenumber'],
+        item.tags?.['addr:street'],
+        item.tags?.['addr:suburb'],
+        item.tags?.['addr:city'],
+      ].filter(Boolean).join(', ');
+      return {
+        id: `${item.type}-${item.id}`,
+        name: item.tags?.name || ({
+          police: 'Police station',
+          hospital: 'Hospital',
+          fire_station: 'Fire station',
+        }[amenity]),
+        type: amenity,
+        latitude: lat,
+        longitude: lng,
+        distanceMeters: Math.round(distanceMeters(latitude, longitude, lat, lng)),
+        address,
+        phone: item.tags?.phone || item.tags?.['contact:phone'] || '',
+      };
+    }).filter(Boolean).sort((a, b) => a.distanceMeters - b.distanceMeters).slice(0, 60);
+
+    nearbyCache.set(cacheKey, { at: Date.now(), places });
+    return res.json({ success: true, source: 'OpenStreetMap', places });
+  } catch (error) {
+    console.error('[MapController.nearby]', error.message);
+    return res.status(502).json({
+      success: false,
+      message: 'Nearby emergency services are temporarily unavailable. Try again later.',
+    });
+  }
+};
+
+module.exports = { searchDestination, calculateSafeRoute, findNearbyEmergencyServices };

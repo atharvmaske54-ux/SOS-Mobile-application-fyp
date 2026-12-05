@@ -1,0 +1,31 @@
+{
+  "name": "saferoute-backend",
+  "version": "1.0.0",
+  "description": "SafeRoute & GuardianX Express + MongoDB Backend API Services",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node -r ./src/tests/registerTs.cjs --test src/tests/*.test.js",
+    "seed:zones": "node scripts/seed_risk_zones.js",
+    "seed": "node src/database/seed/seed_mongodb.js"
+  },
+  "keywords": [
+    "saferoute",
+    "women-safety",
+    "rbac",
+    "mongodb",
+    "emergency-sos"
+  ],
+  "author": "SafeRoute Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.9.3",
+    "multer": "^2.2.0"
+  }
+}

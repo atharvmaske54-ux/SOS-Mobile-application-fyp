@@ -1,0 +1,17 @@
+node_modules/
+.env
+uploads/*
+!uploads/.gitkeep
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.expo/
+dist/
+build/
+
+# Secrets and local data
+.env.*
+!.env.example
+# Local fallback store holds real user data (names, emails, phones, password hashes)
+src/database/db_store.json

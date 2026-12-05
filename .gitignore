@@ -1,0 +1,15 @@
+# Applies to every app in this folder.
+# Secrets: only the .env.example templates are committed.
+.env
+.env.*
+!.env.example
+
+node_modules/
+.expo/
+dist/
+build/
+*.log
+.DS_Store
+
+# Local fallback store holds real user data
+backend/src/database/db_store.json
