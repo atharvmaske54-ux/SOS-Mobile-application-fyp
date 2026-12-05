@@ -92,34 +92,45 @@ const distanceMeters = (aLat, aLng, bLat, bLng) => {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
 };
 
+// Free public OpenStreetMap (Overpass) mirrors. Any of them can be slow or down,
+// so all are asked at the same time and the first valid answer wins.
 const OVERPASS_ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
 ];
+// Stays under the mobile app's 30 s request timeout.
+const OVERPASS_TIMEOUT_MS = 25000;
+
+async function queryOneMirror(endpoint, query, signal) {
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      'User-Agent': 'GuardianX-student-project/1.0',
+    },
+    body: new URLSearchParams({ data: query }).toString(),
+    signal,
+  });
+  if (!response.ok) throw new Error(`Overpass ${response.status}`);
+  // A broken mirror can answer 200 with an HTML error page instead of JSON.
+  const json = await response.json();
+  if (!json || !Array.isArray(json.elements)) throw new Error('Overpass returned no data');
+  return json;
+}
 
 async function queryOverpass(query) {
-  let lastError = null;
-  for (const endpoint of OVERPASS_ENDPOINTS) {
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          'User-Agent': 'GuardianX-student-project/1.0',
-        },
-        body: new URLSearchParams({ data: query }).toString(),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) {
-        lastError = new Error(`Overpass ${response.status}`);
-        continue;
-      }
-      return await response.json();
-    } catch (err) {
-      lastError = err;
-    }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), OVERPASS_TIMEOUT_MS);
+  try {
+    return await Promise.any(OVERPASS_ENDPOINTS.map(endpoint => queryOneMirror(endpoint, query, controller.signal)));
+  } catch {
+    throw new Error('Overpass unavailable');
+  } finally {
+    clearTimeout(timer);
+    controller.abort(); // stop the slower mirrors once one has answered
   }
-  throw lastError || new Error('Overpass unavailable');
 }
 
 const findNearbyEmergencyServices = async (req, res) => {
