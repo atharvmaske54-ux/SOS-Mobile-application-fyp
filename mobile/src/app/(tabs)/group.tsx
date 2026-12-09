@@ -1,5 +1,6 @@
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
+import * as Location from 'expo-location';
 import * as SMS from 'expo-sms';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -47,7 +48,8 @@ export default function GroupScreen() {
     try {
       let locationMsg = '';
       // Use a recent or quick fix (max 4 s) so the SMS opens fast instead of waiting for GPS.
-      const position = await getFastPosition();
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      const position = status === 'granted' ? await getFastPosition() : null;
       if (position) {
         locationMsg = ` I am currently here: https://maps.google.com/?q=${position.latitude},${position.longitude}`;
       }
