@@ -88,8 +88,6 @@ export default function MapScreen() {
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [zoneOpen, setZoneOpen] = useState<RiskZone | null>(null);
   const [recenterKey, setRecenterKey] = useState(0);
-  // Height of the legend row or route list at the bottom; the map moves its Google logo above it.
-  const [bottomCover, setBottomCover] = useState(0);
 
   const runSearch = async () => {
     Keyboard.dismiss();
@@ -179,7 +177,6 @@ export default function MapScreen() {
         onZonePress={setZoneOpen}
         onRoutePress={setSelectedRouteId}
         recenterKey={recenterKey}
-        bottomPadding={bottomCover}
       />
 
       {/* Search + travel mode */}
@@ -356,7 +353,6 @@ export default function MapScreen() {
         <View
           style={styles.floatingRow}
           pointerEvents="box-none"
-          onLayout={(e) => setBottomCover(e.nativeEvent.layout.height + spacing.md)}
         >
           <View style={styles.legend}>
             {LEVELS.map((level) => (
@@ -388,7 +384,6 @@ export default function MapScreen() {
       {routes.status !== "idle" ? (
         <View
           style={styles.sheet}
-          onLayout={(e) => setBottomCover(e.nativeEvent.layout.height)}
         >
           <View style={styles.sheetHeader}>
             <Text style={styles.sheetTitle} numberOfLines={1}>
