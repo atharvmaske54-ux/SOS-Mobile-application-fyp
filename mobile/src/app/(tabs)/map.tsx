@@ -21,6 +21,7 @@ import { ZoneDetails } from "../../components/map/ZoneDetails";
 import { IconButton, StateView } from "../../components/ui";
 import { useLiveLocation } from "../../hooks/useLiveLocation";
 import { recordProximityRiskAlerts } from "../../services/alertHistoryService";
+import { getFastPosition } from "../../services/locationService";
 import { useRiskZones } from "../../hooks/useRiskZones";
 import { useTheme, useThemedStyles } from "../../hooks/useTheme";
 import {
@@ -87,6 +88,8 @@ export default function MapScreen() {
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [zoneOpen, setZoneOpen] = useState<RiskZone | null>(null);
   const [recenterKey, setRecenterKey] = useState(0);
+  // Height of the legend row or route list at the bottom; the map moves its Google logo above it.
+  const [bottomCover, setBottomCover] = useState(0);
 
   const runSearch = async () => {
     Keyboard.dismiss();
@@ -101,16 +104,25 @@ export default function MapScreen() {
 
   // Routes always start from the user's live position.
   const planRoutes = async (place: Place, travelMode: TravelMode) => {
-    if (!user) {
+    setRoutes({ status: "loading" });
+    // The live watch may not have its first fix yet (common indoors). Ask the phone directly
+    // (recent fix, network position, or last known) instead of failing straight away.
+    const origin =
+      user ??
+      (location.status === "denied" || location.status === "off"
+        ? null
+        : await getFastPosition({ maxAgeMs: 10 * 60 * 1000, timeoutMs: 8000 }));
+    if (!origin) {
       setRoutes({
         status: "error",
         error:
-          "Turn on location so GuardianX knows where you are starting from.",
+          location.status === "denied" || location.status === "off"
+            ? "Turn on location so GuardianX knows where you are starting from."
+            : "Still finding your location. Step near a window or outdoors and tap Try again.",
       });
       return;
     }
-    setRoutes({ status: "loading" });
-    const result = await getSafeRoutes(user, place, travelMode, zones.zones);
+    const result = await getSafeRoutes(origin, place, travelMode, zones.zones);
     if (!result.ok) return setRoutes({ status: "error", error: result.error });
     setRoutes({ status: "done", routes: result.data });
     // Pre-select the Recommended route.
@@ -167,6 +179,7 @@ export default function MapScreen() {
         onZonePress={setZoneOpen}
         onRoutePress={setSelectedRouteId}
         recenterKey={recenterKey}
+        bottomPadding={bottomCover}
       />
 
       {/* Search + travel mode */}
@@ -224,14 +237,6 @@ export default function MapScreen() {
               </Text>
             </Pressable>
           ))}
-          <Pressable
-            onPress={() => router.push("/nearby-services" as never)}
-            style={[styles.modeChip, { backgroundColor: colors.card }]}
-            accessibilityRole="button"
-          >
-            <FontAwesome5 name="first-aid" size={12} color={colors.primary} />
-            <Text style={styles.modeText}>Nearby help</Text>
-          </Pressable>
           {showSample ? (
             <View
               style={[styles.modeChip, { backgroundColor: colors.mediumLight }]}
@@ -348,7 +353,11 @@ export default function MapScreen() {
 
       {/* Legend + recenter (hidden while the route list covers the bottom of the map) */}
       {routes.status === "idle" ? (
-        <View style={styles.floatingRow} pointerEvents="box-none">
+        <View
+          style={styles.floatingRow}
+          pointerEvents="box-none"
+          onLayout={(e) => setBottomCover(e.nativeEvent.layout.height + spacing.md)}
+        >
           <View style={styles.legend}>
             {LEVELS.map((level) => (
               <View key={level} style={styles.legendItem}>
@@ -377,7 +386,10 @@ export default function MapScreen() {
 
       {/* Route options */}
       {routes.status !== "idle" ? (
-        <View style={styles.sheet}>
+        <View
+          style={styles.sheet}
+          onLayout={(e) => setBottomCover(e.nativeEvent.layout.height)}
+        >
           <View style={styles.sheetHeader}>
             <Text style={styles.sheetTitle} numberOfLines={1}>
               {destination ? `Routes to ${destination.name}` : "Routes"}

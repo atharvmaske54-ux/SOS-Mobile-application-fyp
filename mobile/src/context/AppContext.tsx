@@ -921,6 +921,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     stopVoiceListener();
     setVoiceError(null);
 
+    // On a timeout Android fires both onError and onEnd. Only one restart may be pending,
+    // otherwise two recognizers start at once and the phone's speech service fails or crashes.
+    // The 1.5 s gap also stops the mic restarting many times a second when it keeps failing.
+    const scheduleRestart = () => {
+      if (voiceRestartTimerRef.current) clearTimeout(voiceRestartTimerRef.current);
+      voiceRestartTimerRef.current = setTimeout(() => {
+        voiceRestartTimerRef.current = null;
+        void startVoiceListeningRef.current();
+      }, 1500);
+    };
+
     const session = voiceRecognitionService.startForegroundSpeechRecognition(
       {
         onStart: () => {
@@ -948,9 +959,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
           // Transient Android recognition timeouts ('no-speech' / 'speech-timeout') restart cleanly while foregrounded.
           if ((code === 'no-speech' || code === 'speech-timeout') && voiceSosEnabledRef.current && AppState.currentState === 'active') {
-            voiceRestartTimerRef.current = setTimeout(() => {
-              void startVoiceListeningRef.current();
-            }, 600);
+            scheduleRestart();
             return;
           }
           setVoiceError(message || `Recognition error (${code})`);
@@ -963,9 +972,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             voiceConfirmSecondsRef.current === null &&
             !activeSosSessionRef.current
           ) {
-            voiceRestartTimerRef.current = setTimeout(() => {
-              void startVoiceListeningRef.current();
-            }, 500);
+            scheduleRestart();
           }
         },
       },

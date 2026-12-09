@@ -1,26 +1,12 @@
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import * as Location from 'expo-location';
 import * as SMS from 'expo-sms';
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppContext } from '../../context/AppContext';
 import { useTheme, useThemedStyles } from '../../hooks/useTheme';
-import { useLiveLocation } from '../../hooks/useLiveLocation';
 import { fontSize, fontWeight, layout, Palette, radius, Shadows, spacing } from '../../constants/theme';
-import { FormModal, TextField } from '../../components/ui';
-import { GroupMap, GroupMapPin } from '../../components/group/GroupMap';
-import {
-  canShowOnMap,
-  formatLastSeen,
-  GROUP_REFRESH_MS,
-  GroupMember,
-  MemberLocation,
-  memberStatusLabel,
-  validateNewMember,
-} from '../../logic/groupSafety';
-import { fetchMemberLocation, loadGroupMembers, saveGroupMembers } from '../../services/groupSafetyService';
+import { getFastPosition } from '../../services/locationService';
 
 export default function GroupScreen() {
   const styles = useThemedStyles(makeStyles);
@@ -28,98 +14,6 @@ export default function GroupScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { contacts } = useAppContext();
-  const { location } = useLiveLocation();
-
-  // ---- Group members on the map (each member shares their Live Location link with you) ----
-  const [members, setMembers] = useState<GroupMember[]>([]);
-  const [locations, setLocations] = useState<Record<string, MemberLocation>>({});
-  const [addOpen, setAddOpen] = useState(false);
-  const [newName, setNewName] = useState('');
-  const [newLink, setNewLink] = useState('');
-  const [addError, setAddError] = useState<string | null>(null);
-
-  useEffect(() => {
-    void loadGroupMembers().then(setMembers);
-  }, []);
-
-  const refreshLocations = useCallback(async (list: GroupMember[]) => {
-    const results = await Promise.all(list.map(async m => [m.id, await fetchMemberLocation(m.shareToken)] as const));
-    setLocations(Object.fromEntries(results));
-  }, []);
-
-  // Refresh every 15 s, only while the Group tab is open.
-  useFocusEffect(
-    useCallback(() => {
-      if (members.length === 0) return undefined;
-      void refreshLocations(members);
-      const timer = setInterval(() => void refreshLocations(members), GROUP_REFRESH_MS);
-      return () => clearInterval(timer);
-    }, [members, refreshLocations])
-  );
-
-  const pins: GroupMapPin[] = useMemo(
-    () =>
-      members.flatMap(m => {
-        const loc = locations[m.id];
-        if (!canShowOnMap(loc)) return [];
-        return [{
-          id: m.id,
-          name: m.name,
-          coordinate: { latitude: loc.latitude, longitude: loc.longitude },
-          live: loc.status === 'live',
-          subtitle: loc.status === 'live' ? 'Live now' : `Last seen ${formatLastSeen(loc.updatedAt)}`,
-        }];
-      }),
-    [members, locations]
-  );
-
-  const closeAdd = () => {
-    setAddOpen(false);
-    setNewName('');
-    setNewLink('');
-    setAddError(null);
-  };
-
-  const handleAddMember = async () => {
-    const check = validateNewMember(newName, newLink, members);
-    if (!check.ok) {
-      setAddError(check.error);
-      return;
-    }
-    const member: GroupMember = {
-      id: `GM-${Date.now()}`,
-      name: check.name,
-      shareToken: check.token,
-      addedAt: new Date().toISOString(),
-    };
-    const next = [...members, member];
-    setMembers(next);
-    setLocations(prev => ({ ...prev, [member.id]: { status: 'loading' } }));
-    await saveGroupMembers(next);
-    closeAdd();
-  };
-
-  const handleRemoveMember = (member: GroupMember) => {
-    Alert.alert('Remove Member', `Remove ${member.name} from your group map?`, [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Remove',
-        style: 'destructive',
-        onPress: () => {
-          const next = members.filter(m => m.id !== member.id);
-          setMembers(next);
-          void saveGroupMembers(next);
-        },
-      },
-    ]);
-  };
-
-  const statusColor = (loc: MemberLocation | undefined) => {
-    if (!loc || loc.status === 'loading') return colors.textSecondary;
-    if (loc.status === 'live') return colors.safe;
-    if (loc.status === 'stale') return colors.medium;
-    return colors.danger;
-  };
 
   const handleCall = (phone: string) => {
     const url = `tel:${phone}`;
@@ -152,11 +46,10 @@ export default function GroupScreen() {
 
     try {
       let locationMsg = '';
-      const { status } = await Location.requestForegroundPermissionsAsync();
-
-      if (status === 'granted') {
-        const location = await Location.getCurrentPositionAsync({});
-        locationMsg = ` I am currently here: https://maps.google.com/?q=${location.coords.latitude},${location.coords.longitude}`;
+      // Use a recent or quick fix (max 4 s) so the SMS opens fast instead of waiting for GPS.
+      const position = await getFastPosition();
+      if (position) {
+        locationMsg = ` I am currently here: https://maps.google.com/?q=${position.latitude},${position.longitude}`;
       }
 
       const message = `GROUP UPDATE: I am safe and checking in with my trusted contacts.${locationMsg}`;
@@ -201,63 +94,7 @@ export default function GroupScreen() {
           </View>
         </View>
 
-        <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { marginBottom: 0 }]}>Group Map</Text>
-          <TouchableOpacity
-            onPress={() => setAddOpen(true)}
-            style={styles.addMemberBtn}
-            accessibilityRole="button"
-            accessibilityLabel="Add a group member by tracking link"
-          >
-            <FontAwesome5 name="map-marker-alt" size={12} color={colors.primary} />
-            <Text style={styles.addMemberText}>Add Member</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.mapCard}>
-          <GroupMap user={location.status === 'ready' ? location.coords : null} pins={pins} />
-        </View>
-
-        {members.length === 0 ? (
-          <Text style={styles.mapHint}>
-            Ask a friend to start Live Location Sharing in GuardianX and send you the link. Add it here to see them on the map.
-          </Text>
-        ) : (
-          members.map(member => {
-            const loc = locations[member.id];
-            const status = loc?.status ?? 'loading';
-            const detail =
-              status === 'live' || status === 'stale'
-                ? `Updated ${formatLastSeen(loc?.updatedAt)}`
-                : status === 'ended'
-                  ? 'Ask them to share a new link'
-                  : status === 'unreachable'
-                    ? 'Will retry automatically'
-                    : '';
-            return (
-              <View key={member.id} style={styles.groupMemberRow}>
-                <View style={[styles.statusDot, { backgroundColor: statusColor(loc) }]} />
-                <View style={styles.memberInfo}>
-                  <Text style={styles.memberName}>{member.name}</Text>
-                  <Text style={styles.memberDetails}>
-                    {memberStatusLabel[status]}
-                    {detail ? ` · ${detail}` : ''}
-                  </Text>
-                </View>
-                <TouchableOpacity
-                  onPress={() => handleRemoveMember(member)}
-                  style={styles.removeBtn}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Remove ${member.name} from group`}
-                >
-                  <FontAwesome5 name="times" size={14} color={colors.textSecondary} />
-                </TouchableOpacity>
-              </View>
-            );
-          })
-        )}
-
-        <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>Contact Roster</Text>
+        <Text style={styles.sectionTitle}>Contact Roster</Text>        <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>Contact Roster</Text>
 
         {contacts.length === 0 ? (
           <View style={styles.emptyWrap}>
@@ -308,40 +145,6 @@ export default function GroupScreen() {
           <Text style={styles.actionBtnText}>Group SMS</Text>
         </TouchableOpacity>
       </View>
-
-      <FormModal
-        visible={addOpen}
-        title="Add Group Member"
-        subtitle="Paste the live location link they shared from GuardianX (Share Location screen)."
-        onClose={closeAdd}
-        onSave={() => void handleAddMember()}
-        saveLabel="Add to Map"
-      >
-        <TextField
-          label="Name"
-          icon="user"
-          value={newName}
-          onChangeText={t => {
-            setNewName(t);
-            setAddError(null);
-          }}
-          placeholder="e.g. Priya"
-          maxLength={40}
-        />
-        <TextField
-          label="Tracking link"
-          icon="link"
-          value={newLink}
-          onChangeText={t => {
-            setNewLink(t);
-            setAddError(null);
-          }}
-          placeholder="https://…/track/…"
-          autoCapitalize="none"
-          autoCorrect={false}
-          error={addError ?? undefined}
-        />
-      </FormModal>
     </View>
   );
 }

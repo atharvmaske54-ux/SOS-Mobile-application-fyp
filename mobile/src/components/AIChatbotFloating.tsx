@@ -70,13 +70,11 @@ export default function AIChatbotFloating() {
     {
       id: 'msg-welcome',
       sender: 'ai',
-      title: 'GuardianX Safety Assistant',
-      text: 'Hello! I am your GuardianX AI Safety Companion. Ask me about area safety, emergency SOS, fake calls, nearby help, or safe walking tips.',
+      text: 'Hi! Ask me about area safety, SOS, fake calls or safe travel tips.',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       actions: [
         { label: 'Open Safety Map', action: 'open_map' },
         { label: 'How to trigger SOS?', action: 'sos_info' },
-        { label: 'Nearby Help', action: 'nearby_services' },
         { label: 'Legal Rights & Helplines', action: 'legal_info' },
       ],
     },
@@ -152,11 +150,11 @@ export default function AIChatbotFloating() {
       if (res.ok) {
         const isFallback = res.data.isFallback === true || res.data.aiProvider === 'fallback';
         const reasonText = res.data.fallbackReason ? FALLBACK_REASON_LABEL[res.data.fallbackReason] : undefined;
-        setProviderLabel(isFallback ? (reasonText || 'Offline Fallback') : 'Gemini AI');
+        setProviderLabel(isFallback ? (reasonText || 'Offline Fallback') : 'Online');
         const aiMsg: ChatMessage = {
           id: nextMessageId('ai'),
           sender: 'ai',
-          title: res.data.title || (isFallback ? 'GuardianX Safety Fallback' : 'GuardianX Gemini AI'),
+          title: undefined,
           text: res.data.reply || 'I am here to assist with your safety.',
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           isFallback,
@@ -199,7 +197,7 @@ export default function AIChatbotFloating() {
         {
           id: nextMessageId('ai-fallback'),
           sender: 'ai',
-          title: 'GuardianX Offline Fallback',
+          title: undefined,
           text: replyText,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           isFallback: true,
@@ -236,20 +234,15 @@ export default function AIChatbotFloating() {
         setIsOpen(false);
         router.push('/journey');
         break;
-      case 'nearby_services':
-        setIsOpen(false);
-        router.push('/nearby-services');
-        break;
       case 'contacts':
         setIsOpen(false);
         router.push('/contacts');
         break;
-      case 'open_report':
-        setIsOpen(false);
-        router.push('/report-incident');
-        break;
       case 'call_112':
         void Linking.openURL('tel:112');
+        break;
+      case 'call_100':
+        void Linking.openURL('tel:100');
         break;
       case 'call_1091':
         void Linking.openURL('tel:1091');
@@ -322,9 +315,6 @@ export default function AIChatbotFloating() {
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.chipBtn} onPress={() => void handleSend('How do I trigger emergency SOS?')}>
                   <Text style={styles.chipText}>Emergency SOS</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.chipBtn} onPress={() => void handleSend('Find nearby police and hospitals')}>
-                  <Text style={styles.chipText}>Nearby Help</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.chipBtn} onPress={() => void handleSend('Legal rights and emergency helpline numbers')}>
                   <Text style={styles.chipText}>Legal & Helplines</Text>

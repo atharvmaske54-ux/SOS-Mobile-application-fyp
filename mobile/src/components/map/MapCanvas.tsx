@@ -17,6 +17,8 @@ export type MapCanvasProps = {
   onRoutePress: (id: string) => void;
   // Increase this number to move the camera back to the user.
   recenterKey: number;
+  // Height of any panel covering the bottom of the map, so the Google logo stays visible above it.
+  bottomPadding?: number;
 };
 
 const MUMBAI = { latitude: 19.076, longitude: 72.8777, latitudeDelta: 0.15, longitudeDelta: 0.15 };
@@ -24,7 +26,7 @@ const EDGE = { top: 160, right: 40, bottom: 320, left: 40 };
 
 // Google map with the risk zones as coloured circles and the route options as lines.
 // (MapCanvas.web.tsx is used instead on the web, where react-native-maps is not available.)
-export function MapCanvas({ user, zones, routes, selectedRouteId, destination, onZonePress, onRoutePress, recenterKey }: MapCanvasProps) {
+export function MapCanvas({ user, zones, routes, selectedRouteId, destination, onZonePress, onRoutePress, recenterKey, bottomPadding = 0 }: MapCanvasProps) {
   const { colors } = useTheme();
   const map = useRef<MapView>(null);
 
@@ -52,6 +54,7 @@ export function MapCanvas({ user, zones, routes, selectedRouteId, destination, o
       showsUserLocation
       showsMyLocationButton={false}
       toolbarEnabled={false}
+      mapPadding={{ top: 0, right: 0, bottom: bottomPadding, left: 0 }}
     >
       {zones.map(zone => (
         <Circle

@@ -3,8 +3,10 @@ const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const SYSTEM_INSTRUCTION = [
   'You are the GuardianX AI Safety Assistant inside a personal safety mobile application.',
-  'Provide calm, practical, concise, safety-first guidance (3-6 short bullet points or 2 short paragraphs max).',
-  'Relevant app features you can suggest: Manual/Hold SOS, Voice-Activated SOS, Fake Call deterrence, Safety Check-In Timer, Journey Monitoring, Live Location Sharing, Safe Route Map, and Nearby Emergency Services.',
+  'Give calm, practical, safety-first guidance of medium length: 3 to 4 short bullet points, about 60 to 90 words in total.',
+  'Answer only what the user asked, using the location and risk context given. No title, no heading, no greeting, no closing summary.',
+  'Write plain text: start each bullet with "• " and do not use markdown such as ** or #.',
+  'Relevant app features you can suggest: Hold SOS, Voice-Activated SOS, Fake Call, Safety Check-In Timer, Journey Monitoring, Live Location Sharing, and the Safe Route Map.',
   'Indian emergency helplines: 112 (National Emergency), 1091 (Women Helpline), 100 (Police), 108 (Ambulance).',
   'Never claim that you have already contacted police or sent an SOS automatically—tell the user which button to tap.',
   'If the user appears to be in immediate danger, prioritize calling 112/1091, triggering SOS, moving to a well-lit public place, or using Fake Call.',
@@ -29,7 +31,7 @@ function suggestActions(text) {
   }
   if (lower.includes('police') || lower.includes('hospital') || lower.includes('fire') || lower.includes('nearby')) {
     return [
-      { label: 'Nearby Help', action: 'nearby_services' },
+      { label: 'Call 100 Police', action: 'call_100' },
       { label: 'Call 112', action: 'call_112' },
       { label: 'Open Safety Map', action: 'open_map' },
     ];
@@ -50,7 +52,7 @@ function suggestActions(text) {
   }
   return [
     { label: 'Open Safety Map', action: 'open_map' },
-    { label: 'Nearby Help', action: 'nearby_services' },
+    { label: 'Safety Check-In', action: 'start_companion' },
     { label: 'Emergency Contacts', action: 'contacts' },
   ];
 }
@@ -72,7 +74,7 @@ function buildFallbackReply(message, fallbackReason) {
       aiProvider: 'fallback',
       isFallback: true,
       fallbackReason,
-      title: '🚨 Emergency Safety Guidance (Fallback)',
+      title: '',
       reply:
         'If you feel threatened or unsafe right now:\n' +
         '1. Open the SOS tab (hold 3 seconds) or tap SOS on Home to alert your emergency contacts with GPS.\n' +
@@ -90,7 +92,7 @@ function buildFallbackReply(message, fallbackReason) {
       aiProvider: 'fallback',
       isFallback: true,
       fallbackReason,
-      title: '⚖️ Safety Rights & Helplines (Fallback)',
+      title: '',
       reply:
         '• Zero FIR: You can report a cognizable offence at any police station regardless of jurisdiction.\n' +
         '• 24/7 Helplines: National Emergency 112, Women Helpline 1091, Police 100, Ambulance 108.\n' +
@@ -106,9 +108,9 @@ function buildFallbackReply(message, fallbackReason) {
       aiProvider: 'fallback',
       isFallback: true,
       fallbackReason,
-      title: '🏥 Nearby Emergency Services (Fallback)',
+      title: '',
       reply:
-        'Use Nearby Help on the Map tab (or tap below) to locate nearby police stations, hospitals, and fire stations with distances and directions. In an immediate emergency, dial 112.',
+        'For police dial 100, for an ambulance dial 108, and for any emergency dial 112. Share your live location with a trusted contact while you go.',
       actions: suggestActions(lower),
     };
   }
@@ -119,11 +121,21 @@ function buildFallbackReply(message, fallbackReason) {
     aiProvider: 'fallback',
     isFallback: true,
     fallbackReason,
-    title: '🛡️ GuardianX Safety Fallback',
+    title: '',
     reply:
-      'Live Gemini AI is currently unavailable, so this is a built-in safety fallback. You can check safe routes on the Map tab, start a Safety Check-In or Journey Monitor, find Nearby Help, or trigger SOS anytime.',
+      'Live Gemini AI is currently unavailable, so this is a built-in safety fallback. You can check safe routes on the Map tab, start a Safety Check-In or Journey Monitor, or trigger SOS anytime.',
     actions: suggestActions(lower),
   };
+}
+
+// Gemini sometimes adds markdown or a heading line; the app shows plain text.
+function cleanReply(text) {
+  return String(text || '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/^#+\s*/gm, '')
+    .replace(/^\s*[*-]\s+/gm, '• ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 async function generateSafetyChatReply({ message, latitude, longitude, nearbyZoneSummary }) {
@@ -165,7 +177,7 @@ async function generateSafetyChatReply({ message, latitude, longitude, nearbyZon
         ],
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 450,
+          maxOutputTokens: 300,
         },
       }),
       signal: AbortSignal.timeout(12000),
@@ -199,8 +211,8 @@ async function generateSafetyChatReply({ message, latitude, longitude, nearbyZon
       aiProvider: 'gemini',
       isFallback: false,
       model,
-      title: '✨ GuardianX Gemini AI',
-      reply,
+      title: '',
+      reply: cleanReply(reply),
       actions: suggestActions(`${message}\n${reply}`),
     };
   } catch (err) {

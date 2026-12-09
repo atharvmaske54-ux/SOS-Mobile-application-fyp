@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
+import { ErrorBoundaryProps, Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { AuthProvider, useAuth } from '../context/AuthContext';
@@ -9,7 +10,7 @@ import AIChatbotFloating from '../components/AIChatbotFloating';
 import { fetchServerHealth } from '../services/api';
 
 // The free server sleeps after 15 idle minutes and takes ~30-60 s to wake. Pinging it as soon as
-// the app opens means it is usually awake by the time the user taps SOS, Nearby or the assistant.
+// the app opens means it is usually awake by the time the user taps SOS or the assistant.
 let serverWarmUpSent = false;
 function warmUpServer() {
   if (serverWarmUpSent) return;
@@ -31,6 +32,7 @@ function InnerLayout() {
   const onSplash = (segments as string[]).length === 0;
   const onMap = (segments as string[]).includes('map');
   const onIncomingCall = (segments as string[]).includes('incoming-call');
+  const onGroup = (segments as string[]).includes('group');
 
   // Route guard: logged-out users can only see the auth screens. This also handles an
   // expired session (the API layer logs the user out, and this sends them to Login).
@@ -57,13 +59,31 @@ function InnerLayout() {
         <Stack.Screen name="check-in" options={{ ...header, title: 'Safety Check-In' }} />
         <Stack.Screen name="share-location" options={{ ...header, title: 'Live Location' }} />
         <Stack.Screen name="journey" options={{ ...header, title: 'Journey Monitor' }} />
-        <Stack.Screen name="nearby-services" options={{ ...header, title: 'Nearby Emergency Services' }} />
-        <Stack.Screen name="report-incident" options={{ ...header, title: 'Report Safety Incident' }} />
       </Stack>
       {/* The assistant is only for logged-in users, never over the login screens, and not on the
-          Map tab or Incoming Call screen where its floating button would cover action buttons. */}
-      {status === 'signedIn' && !inAuthArea && !onSplash && !onMap && !onIncomingCall ? <AIChatbotFloating /> : null}
+          Map tab, Group tab or Incoming Call screen where its floating button would cover action buttons. */}
+      {status === 'signedIn' && !inAuthArea && !onSplash && !onMap && !onGroup && !onIncomingCall ? <AIChatbotFloating /> : null}
     </>
+  );
+}
+
+// If any screen throws while drawing, show this instead of letting Android close the app.
+// SOS stays reachable: Try again reloads the screen, and 112 can be dialled from here.
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32, backgroundColor: '#0E0E12' }}>
+      <Text style={{ color: '#FFFFFF', fontSize: 20, fontWeight: '700', marginBottom: 8 }}>Something went wrong</Text>
+      <Text style={{ color: '#B8B8C4', fontSize: 15, textAlign: 'center', marginBottom: 24 }}>
+        This screen hit an error. Your data is safe.
+      </Text>
+      <Pressable
+        onPress={() => void retry()}
+        style={{ backgroundColor: '#7C5CFC', paddingVertical: 14, paddingHorizontal: 32, borderRadius: 14 }}
+        accessibilityRole="button"
+      >
+        <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '700' }}>Try again</Text>
+      </Pressable>
+    </View>
   );
 }
 

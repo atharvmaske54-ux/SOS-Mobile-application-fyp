@@ -13,7 +13,6 @@ export const StorageKeys = {
   activeJourney: 'activeJourney',
   scheduledFakeCall: 'scheduledFakeCall',
   voiceSosSettings: 'voiceSosSettings',
-  groupMembers: 'groupMembers',
 } as const;
 
 type Key = (typeof StorageKeys)[keyof typeof StorageKeys];

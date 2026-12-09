@@ -210,7 +210,6 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
-      <ActionRow icon="hospital" title="Nearby Emergency Services" subtitle="Police stations, hospitals & fire stations" onPress={() => router.push('/nearby-services')} />
       <ActionRow icon="phone-alt" title="Simulate Fake Call" onPress={() => router.push('/fake-call')} />
       <ActionRow
         icon="microphone"
@@ -221,7 +220,6 @@ export default function HomeScreen() {
       <ActionRow icon="stopwatch" title="Safety Check-In Timer" onPress={() => router.push('/check-in')} />
       <ActionRow icon="broadcast-tower" title="Share Live Location" onPress={() => router.push('/share-location')} />
       <ActionRow icon="route" title="Journey Monitoring" onPress={() => router.push('/journey')} />
-      <ActionRow icon="flag" title="Report Safety Incident" subtitle="Log hazards or unsafe areas" onPress={() => router.push('/report-incident')} />
       <ActionRow icon="users" title="Create / Manage Group" onPress={() => router.push('/(tabs)/group')} />
     </Screen>
   );
