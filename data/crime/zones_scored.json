@@ -1,0 +1,7130 @@
+[
+ {
+  "id": "PS-001",
+  "zoneId": "PS-001",
+  "name": "Colaba Police Station",
+  "policeStation": "Colaba Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.830983,
+    18.922437
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 63479,
+   "unlitShare": 0.471834774496325,
+   "narrowShare": 0.6575105488140602,
+   "industrialShare": 0.022675736961451247,
+   "policeWithin1km": 1,
+   "lateOpenCount": 26
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.2,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.5,
+   "narrowLanes": 9.9,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 41,
+  "newsAdjustment": 0,
+  "baseRiskScore": 43,
+  "riskScore": 43,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-002",
+  "zoneId": "PS-002",
+  "name": "Cuffe Parade Police Station",
+  "policeStation": "Cuffe Parade Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.818746,
+    18.911915
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 51359,
+   "unlitShare": 0.4866232731600789,
+   "narrowShare": 0.8528134660739062,
+   "industrialShare": 0.024943310657596373,
+   "policeWithin1km": 2,
+   "lateOpenCount": 8
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.6,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.5,
+   "narrowLanes": 12.8,
+   "fewLateOpenPlaces": 6
+  },
+  "surroundingsScore": 42,
+  "newsAdjustment": 0,
+  "baseRiskScore": 43,
+  "riskScore": 43,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-003",
+  "zoneId": "PS-003",
+  "name": "Azad Maidan Police Station",
+  "policeStation": "Azad Maidan Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.832942,
+    18.941556
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 106380,
+   "unlitShare": 0.4874302568620163,
+   "narrowShare": 0.6015436472590177,
+   "industrialShare": 0.14965986394557823,
+   "policeWithin1km": 3,
+   "lateOpenCount": 23
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.6,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 3,
+   "narrowLanes": 9,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 27,
+  "newsAdjustment": 0,
+  "baseRiskScore": 38,
+  "riskScore": 38,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-004",
+  "zoneId": "PS-004",
+  "name": "M.R.A. Marg Police Station",
+  "policeStation": "M.R.A. Marg Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.83185,
+    18.932531
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 83453,
+   "unlitShare": 0.4755662087244648,
+   "narrowShare": 0.5813977817722724,
+   "industrialShare": 0.07029478458049887,
+   "policeWithin1km": 2,
+   "lateOpenCount": 35
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.3,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 1.4,
+   "narrowLanes": 8.7,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 33,
+  "newsAdjustment": 0,
+  "baseRiskScore": 40,
+  "riskScore": 40,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region"
+  ],
+  "reason": "Average crime region",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-005",
+  "zoneId": "PS-005",
+  "name": "Dongri Police Station",
+  "policeStation": "Dongri Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.839049,
+    18.96214
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 131967,
+   "unlitShare": 0.48497730919526044,
+   "narrowShare": 0.7421127306412415,
+   "industrialShare": 0.20408163265306123,
+   "policeWithin1km": 2,
+   "lateOpenCount": 13
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.5,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 4.1,
+   "narrowLanes": 11.1,
+   "fewLateOpenPlaces": 3.5
+  },
+  "surroundingsScore": 42,
+  "newsAdjustment": 0,
+  "baseRiskScore": 43,
+  "riskScore": 43,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-006",
+  "zoneId": "PS-006",
+  "name": "Sir J.J. Marg Police Station",
+  "policeStation": "Sir J.J. Marg Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.832291,
+    18.963006
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 165953,
+   "unlitShare": 0.4933428761073783,
+   "narrowShare": 0.7590406206550692,
+   "industrialShare": 0.07256235827664399,
+   "policeWithin1km": 4,
+   "lateOpenCount": 17
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 1.5,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 1.5
+  },
+  "surroundingsScore": 29,
+  "newsAdjustment": 0,
+  "baseRiskScore": 39,
+  "riskScore": 39,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-007",
+  "zoneId": "PS-007",
+  "name": "Marine Drive Police Station",
+  "policeStation": "Marine Drive Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.824346,
+    18.930262
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 71549,
+   "unlitShare": 0.47106072808574956,
+   "narrowShare": 0.6111351493384805,
+   "industrialShare": 0.006802721088435374,
+   "policeWithin1km": 2,
+   "lateOpenCount": 30
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.1,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.1,
+   "narrowLanes": 9.2,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 32,
+  "newsAdjustment": 0,
+  "baseRiskScore": 40,
+  "riskScore": 40,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-008",
+  "zoneId": "PS-008",
+  "name": "Pydhonie Police Station",
+  "policeStation": "Pydhonie Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.83204,
+    18.954207
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 151411,
+   "unlitShare": 0.49183043531355347,
+   "narrowShare": 0.7031331623832537,
+   "industrialShare": 0.11564625850340136,
+   "policeWithin1km": 4,
+   "lateOpenCount": 17
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 2.3,
+   "narrowLanes": 10.5,
+   "fewLateOpenPlaces": 1.5
+  },
+  "surroundingsScore": 29,
+  "newsAdjustment": 0,
+  "baseRiskScore": 39,
+  "riskScore": 39,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-009",
+  "zoneId": "PS-009",
+  "name": "L.T.Marg Police Station",
+  "policeStation": "L.T.Marg Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.830331,
+    18.945371
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 125350,
+   "unlitShare": 0.4856813282458914,
+   "narrowShare": 0.6211855503178001,
+   "industrialShare": 0.10430839002267574,
+   "policeWithin1km": 4,
+   "lateOpenCount": 20
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.6,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 2.1,
+   "narrowLanes": 9.3,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 26,
+  "newsAdjustment": 0,
+  "baseRiskScore": 38,
+  "riskScore": 38,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-010",
+  "zoneId": "PS-010",
+  "name": "V.P.Road Police Station",
+  "policeStation": "V.P.Road Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.817908,
+    18.954317
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 123342,
+   "unlitShare": 0.48138802101584954,
+   "narrowShare": 0.6547608991231307,
+   "industrialShare": 0.0022675736961451248,
+   "policeWithin1km": 2,
+   "lateOpenCount": 35
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.4,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0,
+   "narrowLanes": 9.8,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 33,
+  "newsAdjustment": 0,
+  "baseRiskScore": 40,
+  "riskScore": 40,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-011",
+  "zoneId": "PS-011",
+  "name": "Dr.D.B.Marg Police Station",
+  "policeStation": "Dr.D.B.Marg Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.817067,
+    18.960821
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 143709,
+   "unlitShare": 0.4868180330661778,
+   "narrowShare": 0.6810142892877934,
+   "industrialShare": 0.006802721088435374,
+   "policeWithin1km": 2,
+   "lateOpenCount": 46
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.6,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.1,
+   "narrowLanes": 10.2,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 33,
+  "newsAdjustment": 0,
+  "baseRiskScore": 40,
+  "riskScore": 40,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-012",
+  "zoneId": "PS-012",
+  "name": "Gamdevi Police Station",
+  "policeStation": "Gamdevi Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.812359,
+    18.960523
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 132992,
+   "unlitShare": 0.4780967448670874,
+   "narrowShare": 0.6375751117843764,
+   "industrialShare": 0.0022675736961451248,
+   "policeWithin1km": 2,
+   "lateOpenCount": 45
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.3,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0,
+   "narrowLanes": 9.6,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 32,
+  "newsAdjustment": 0,
+  "baseRiskScore": 40,
+  "riskScore": 40,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-013",
+  "zoneId": "PS-013",
+  "name": "Malabar Hill Police Station",
+  "policeStation": "Malabar Hill Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.803366,
+    18.958162
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 86448,
+   "unlitShare": 0.4699280462254491,
+   "narrowShare": 0.5874289675167228,
+   "industrialShare": 0,
+   "policeWithin1km": 1,
+   "lateOpenCount": 36
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.1,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0,
+   "narrowLanes": 8.8,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 40,
+  "newsAdjustment": 0,
+  "baseRiskScore": 42,
+  "riskScore": 42,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km"
+  ],
+  "reason": "Average crime region + few police posts within 1 km",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-014",
+  "zoneId": "PS-014",
+  "name": "Yellow Gate Police Station",
+  "policeStation": "Yellow Gate Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.839133,
+    18.936651
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 64637,
+   "unlitShare": 0.49477500871640273,
+   "narrowShare": 0.5346359533005474,
+   "industrialShare": 0.14512471655328799,
+   "policeWithin1km": 2,
+   "lateOpenCount": 19
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 2.9,
+   "narrowLanes": 8,
+   "fewLateOpenPlaces": 0.5
+  },
+  "surroundingsScore": 35,
+  "newsAdjustment": 0,
+  "baseRiskScore": 41,
+  "riskScore": 41,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region"
+  ],
+  "reason": "Average crime region",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-015",
+  "zoneId": "PS-015",
+  "name": "Wadala Police Station",
+  "policeStation": "Wadala Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.875934,
+    19.026919
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 88016,
+   "unlitShare": 0.4621207882105675,
+   "narrowShare": 0.7282639409189526,
+   "industrialShare": 0.18820861678004536,
+   "policeWithin1km": 0,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.9,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 3.8,
+   "narrowLanes": 10.9,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 64,
+  "newsAdjustment": 0,
+  "baseRiskScore": 49,
+  "riskScore": 49,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-016",
+  "zoneId": "PS-016",
+  "name": "Sewree Police Station",
+  "policeStation": "Sewree Police Station",
+  "type": "police_station",
+  "region": "South",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.854422,
+    18.99878
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 731,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 43,
+  "surroundingsMeasures": {
+   "roadLengthM": 90941,
+   "unlitShare": 0.45438910570539703,
+   "narrowShare": 0.7140740225454958,
+   "industrialShare": 0.2290249433106576,
+   "policeWithin1km": 0,
+   "lateOpenCount": 4
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.6,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 4.6,
+   "narrowLanes": 10.7,
+   "fewLateOpenPlaces": 8
+  },
+  "surroundingsScore": 62,
+  "newsAdjustment": 0,
+  "baseRiskScore": 49,
+  "riskScore": 49,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-017",
+  "zoneId": "PS-017",
+  "name": "Tardeo Police Station",
+  "policeStation": "Tardeo Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.814185,
+    18.969526
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 139629,
+   "unlitShare": 0.4685206741807677,
+   "narrowShare": 0.6283899302508948,
+   "industrialShare": 0.015873015873015872,
+   "policeWithin1km": 1,
+   "lateOpenCount": 39
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.1,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.3,
+   "narrowLanes": 9.4,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 40,
+  "newsAdjustment": 0,
+  "baseRiskScore": 50,
+  "riskScore": 50,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-018",
+  "zoneId": "PS-018",
+  "name": "Nagpada Police Station",
+  "policeStation": "Nagpada Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.829239,
+    18.96703
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 149545,
+   "unlitShare": 0.5,
+   "narrowShare": 0.7507969771789449,
+   "industrialShare": 0.015873015873015872,
+   "policeWithin1km": 3,
+   "lateOpenCount": 19
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 0.3,
+   "narrowLanes": 11.3,
+   "fewLateOpenPlaces": 0.5
+  },
+  "surroundingsScore": 27,
+  "newsAdjustment": 0,
+  "baseRiskScore": 46,
+  "riskScore": 46,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-019",
+  "zoneId": "PS-019",
+  "name": "Agripada Police Station",
+  "policeStation": "Agripada Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.825056,
+    18.97504
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 128454,
+   "unlitShare": 0.49325228510763747,
+   "narrowShare": 0.6875229178741148,
+   "industrialShare": 0.022675736961451247,
+   "policeWithin1km": 2,
+   "lateOpenCount": 18
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.5,
+   "narrowLanes": 10.3,
+   "fewLateOpenPlaces": 1
+  },
+  "surroundingsScore": 35,
+  "newsAdjustment": 0,
+  "baseRiskScore": 49,
+  "riskScore": 49,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-020",
+  "zoneId": "PS-020",
+  "name": "Byculla Police Station",
+  "policeStation": "Byculla Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.833994,
+    18.973278
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 136803,
+   "unlitShare": 0.48863751797313737,
+   "narrowShare": 0.7267708079604883,
+   "industrialShare": 0.09297052154195011,
+   "policeWithin1km": 2,
+   "lateOpenCount": 15
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.7,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 1.9,
+   "narrowLanes": 10.9,
+   "fewLateOpenPlaces": 2.5
+  },
+  "surroundingsScore": 38,
+  "newsAdjustment": 0,
+  "baseRiskScore": 50,
+  "riskScore": 50,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-021",
+  "zoneId": "PS-021",
+  "name": "Worli Police Station",
+  "policeStation": "Worli Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.817387,
+    19.005162
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 112852,
+   "unlitShare": 0.4438260368456113,
+   "narrowShare": 0.6157326929480688,
+   "industrialShare": 0.04081632653061224,
+   "policeWithin1km": 1,
+   "lateOpenCount": 25
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.3,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.8,
+   "narrowLanes": 9.2,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 40,
+  "newsAdjustment": 0,
+  "baseRiskScore": 50,
+  "riskScore": 50,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-022",
+  "zoneId": "PS-022",
+  "name": "N.M.Joshi Marg Police Station",
+  "policeStation": "N.M.Joshi Marg Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.830977,
+    18.991413
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 120183,
+   "unlitShare": 0.5,
+   "narrowShare": 0.6612380879752673,
+   "industrialShare": 0.15419501133786848,
+   "policeWithin1km": 1,
+   "lateOpenCount": 14
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 3.1,
+   "narrowLanes": 9.9,
+   "fewLateOpenPlaces": 3
+  },
+  "surroundingsScore": 48,
+  "newsAdjustment": 0,
+  "baseRiskScore": 53,
+  "riskScore": 53,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-023",
+  "zoneId": "PS-023",
+  "name": "Bhoiwada Police Station",
+  "policeStation": "Bhoiwada Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.846061,
+    19.005098
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 135996,
+   "unlitShare": 0.45808302407790136,
+   "narrowShare": 0.6870302661100264,
+   "industrialShare": 0.1564625850340136,
+   "policeWithin1km": 0,
+   "lateOpenCount": 17
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.7,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 3.1,
+   "narrowLanes": 10.3,
+   "fewLateOpenPlaces": 1.5
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 54,
+  "riskScore": 54,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-024",
+  "zoneId": "PS-024",
+  "name": "Kalachowki Police Station",
+  "policeStation": "Kalachowki Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.842885,
+    18.989727
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 116560,
+   "unlitShare": 0.4777421427254579,
+   "narrowShare": 0.6975368899769944,
+   "industrialShare": 0.30612244897959184,
+   "policeWithin1km": 0,
+   "lateOpenCount": 2
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.3,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 6.1,
+   "narrowLanes": 10.5,
+   "fewLateOpenPlaces": 9
+  },
+  "surroundingsScore": 65,
+  "newsAdjustment": 0,
+  "baseRiskScore": 58,
+  "riskScore": 58,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-025",
+  "zoneId": "PS-025",
+  "name": "Matunga Police Station",
+  "policeStation": "Matunga Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.857879,
+    19.031116
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 150945,
+   "unlitShare": 0.49850608946733566,
+   "narrowShare": 0.7711662574688647,
+   "industrialShare": 0.05895691609977324,
+   "policeWithin1km": 2,
+   "lateOpenCount": 20
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 1.2,
+   "narrowLanes": 11.6,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 36,
+  "newsAdjustment": 0,
+  "baseRiskScore": 49,
+  "riskScore": 49,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-026",
+  "zoneId": "PS-026",
+  "name": "R.A.K. Marg Police Station",
+  "policeStation": "R.A.K. Marg Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.853966,
+    19.005253
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 117683,
+   "unlitShare": 0.44178256650808445,
+   "narrowShare": 0.6923108729261886,
+   "industrialShare": 0.2018140589569161,
+   "policeWithin1km": 0,
+   "lateOpenCount": 11
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.3,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 4,
+   "narrowLanes": 10.4,
+   "fewLateOpenPlaces": 4.5
+  },
+  "surroundingsScore": 57,
+  "newsAdjustment": 0,
+  "baseRiskScore": 55,
+  "riskScore": 55,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-027",
+  "zoneId": "PS-027",
+  "name": "Sion Police Station",
+  "policeStation": "Sion Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.857588,
+    19.031323
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 150648,
+   "unlitShare": 0.4983736431081497,
+   "narrowShare": 0.7744886818256133,
+   "industrialShare": 0.05895691609977324,
+   "policeWithin1km": 2,
+   "lateOpenCount": 20
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 1.2,
+   "narrowLanes": 11.6,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 36,
+  "newsAdjustment": 0,
+  "baseRiskScore": 49,
+  "riskScore": 49,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-028",
+  "zoneId": "PS-028",
+  "name": "Antop Hill Police Station",
+  "policeStation": "Antop Hill Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.86695,
+    19.030181
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 142880,
+   "unlitShare": 0.48885882886359977,
+   "narrowShare": 0.7576400818100685,
+   "industrialShare": 0.06575963718820861,
+   "policeWithin1km": 2,
+   "lateOpenCount": 16
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.7,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 1.3,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 2
+  },
+  "surroundingsScore": 38,
+  "newsAdjustment": 0,
+  "baseRiskScore": 50,
+  "riskScore": 50,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-029",
+  "zoneId": "PS-029",
+  "name": "Wadala Truck Terminal Police Station",
+  "policeStation": "Wadala Truck Terminal Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.876743,
+    19.034764
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 95770,
+   "unlitShare": 0.47304962825124086,
+   "narrowShare": 0.7643034082052068,
+   "industrialShare": 0.30839002267573695,
+   "policeWithin1km": 0,
+   "lateOpenCount": 2
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.2,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 6.2,
+   "narrowLanes": 11.5,
+   "fewLateOpenPlaces": 9
+  },
+  "surroundingsScore": 66,
+  "newsAdjustment": 0,
+  "baseRiskScore": 58,
+  "riskScore": 58,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-030",
+  "zoneId": "PS-030",
+  "name": "Dadar Police Station",
+  "policeStation": "Dadar Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.835454,
+    19.015022
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 133750,
+   "unlitShare": 0.43693821080951517,
+   "narrowShare": 0.6732500289506635,
+   "industrialShare": 0.09750566893424037,
+   "policeWithin1km": 1,
+   "lateOpenCount": 40
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.1,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 2,
+   "narrowLanes": 10.1,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 42,
+  "newsAdjustment": 0,
+  "baseRiskScore": 51,
+  "riskScore": 51,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-031",
+  "zoneId": "PS-031",
+  "name": "Shivaji park Police Station",
+  "policeStation": "Shivaji park Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.840918,
+    19.023262
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 131756,
+   "unlitShare": 0.43860464066537597,
+   "narrowShare": 0.700470227733553,
+   "industrialShare": 0.061224489795918366,
+   "policeWithin1km": 1,
+   "lateOpenCount": 35
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.2,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.2,
+   "narrowLanes": 10.5,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 42,
+  "newsAdjustment": 0,
+  "baseRiskScore": 51,
+  "riskScore": 51,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-032",
+  "zoneId": "PS-032",
+  "name": "Mahim Police Station",
+  "policeStation": "Mahim Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.839834,
+    19.042314
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 97902,
+   "unlitShare": 0.37867394230504836,
+   "narrowShare": 0.617348807092461,
+   "industrialShare": 0.018140589569160998,
+   "policeWithin1km": 0,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 11.4,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.4,
+   "narrowLanes": 9.3,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 53,
+  "newsAdjustment": 0,
+  "baseRiskScore": 54,
+  "riskScore": 54,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-033",
+  "zoneId": "PS-033",
+  "name": "Shahu Nagar Police Station",
+  "policeStation": "Shahu Nagar Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.848486,
+    19.038816
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 121600,
+   "unlitShare": 0.46539791048643936,
+   "narrowShare": 0.7260858721120762,
+   "industrialShare": 0.05668934240362812,
+   "policeWithin1km": 0,
+   "lateOpenCount": 14
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 1.1,
+   "narrowLanes": 10.9,
+   "fewLateOpenPlaces": 3
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 54,
+  "riskScore": 54,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-034",
+  "zoneId": "PS-034",
+  "name": "Kurla Police Station",
+  "policeStation": "Kurla Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.876583,
+    19.068603
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 125530,
+   "unlitShare": 0.44426296240535784,
+   "narrowShare": 0.7453114749691697,
+   "industrialShare": 0.07256235827664399,
+   "policeWithin1km": 1,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.3,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.5,
+   "narrowLanes": 11.2,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 48,
+  "newsAdjustment": 0,
+  "baseRiskScore": 53,
+  "riskScore": 53,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-035",
+  "zoneId": "PS-035",
+  "name": "Vinoba Bhave Nagar Police Station",
+  "policeStation": "Vinoba Bhave Nagar Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.884227,
+    19.071717
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 128932,
+   "unlitShare": 0.45116875471028434,
+   "narrowShare": 0.795220742225085,
+   "industrialShare": 0.05668934240362812,
+   "policeWithin1km": 1,
+   "lateOpenCount": 12
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.5,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.1,
+   "narrowLanes": 11.9,
+   "fewLateOpenPlaces": 4
+  },
+  "surroundingsScore": 47,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-036",
+  "zoneId": "PS-036",
+  "name": "Dharavi Police Station",
+  "policeStation": "Dharavi Police Station",
+  "type": "police_station",
+  "region": "Central",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.8575,
+    19.043266
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 920,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 55,
+  "surroundingsMeasures": {
+   "roadLengthM": 119036,
+   "unlitShare": 0.4856501515121973,
+   "narrowShare": 0.6732378714928505,
+   "industrialShare": 0.05215419501133787,
+   "policeWithin1km": 1,
+   "lateOpenCount": 14
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.6,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1,
+   "narrowLanes": 10.1,
+   "fewLateOpenPlaces": 3
+  },
+  "surroundingsScore": 45,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-037",
+  "zoneId": "PS-037",
+  "name": "Chembur Police Station",
+  "policeStation": "Chembur Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.900825,
+    19.063949
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 147816,
+   "unlitShare": 0.463600292035056,
+   "narrowShare": 0.7160425088743216,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 3,
+   "lateOpenCount": 15
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.9,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 0.1,
+   "narrowLanes": 10.7,
+   "fewLateOpenPlaces": 2.5
+  },
+  "surroundingsScore": 27,
+  "newsAdjustment": 0,
+  "baseRiskScore": 43,
+  "riskScore": 43,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-038",
+  "zoneId": "PS-038",
+  "name": "Nehru Nagar Police Station",
+  "policeStation": "Nehru Nagar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.880543,
+    19.058796
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 130696,
+   "unlitShare": 0.47098481629745814,
+   "narrowShare": 0.7574526137758153,
+   "industrialShare": 0.09297052154195011,
+   "policeWithin1km": 1,
+   "lateOpenCount": 5
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.1,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.9,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 7.5
+  },
+  "surroundingsScore": 52,
+  "newsAdjustment": 0,
+  "baseRiskScore": 51,
+  "riskScore": 51,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-039",
+  "zoneId": "PS-039",
+  "name": "Trombay Police Station",
+  "policeStation": "Trombay Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.945256,
+    19.038016
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 23477,
+   "unlitShare": 0.5,
+   "narrowShare": 1,
+   "industrialShare": 0.1746031746031746,
+   "policeWithin1km": 2,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 3.5,
+   "narrowLanes": 15,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 52,
+  "newsAdjustment": 0,
+  "baseRiskScore": 51,
+  "riskScore": 51,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-040",
+  "zoneId": "PS-040",
+  "name": "R.C.F. Police Station",
+  "policeStation": "R.C.F. Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.902303,
+    19.04233
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 113923,
+   "unlitShare": 0.4659242840565946,
+   "narrowShare": 0.7509674389382697,
+   "industrialShare": 0.02947845804988662,
+   "policeWithin1km": 0,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.6,
+   "narrowLanes": 11.3,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 58,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-041",
+  "zoneId": "PS-041",
+  "name": "Deonar Police Station",
+  "policeStation": "Deonar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.90519,
+    19.04755
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 126291,
+   "unlitShare": 0.4745877925278358,
+   "narrowShare": 0.7340372601706325,
+   "industrialShare": 0.02040816326530612,
+   "policeWithin1km": 1,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.2,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.4,
+   "narrowLanes": 11,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 48,
+  "newsAdjustment": 0,
+  "baseRiskScore": 49,
+  "riskScore": 49,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-042",
+  "zoneId": "PS-042",
+  "name": "Shivaji nagar Police Station",
+  "policeStation": "Shivaji nagar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.916808,
+    19.063471
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 121472,
+   "unlitShare": 0.48261647906335503,
+   "narrowShare": 0.7612992032111895,
+   "industrialShare": 0.08163265306122448,
+   "policeWithin1km": 3,
+   "lateOpenCount": 15
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.5,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 1.6,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 2.5
+  },
+  "surroundingsScore": 30,
+  "newsAdjustment": 0,
+  "baseRiskScore": 44,
+  "riskScore": 44,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-043",
+  "zoneId": "PS-043",
+  "name": "Tilak Nagar Police Station",
+  "policeStation": "Tilak Nagar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.895998,
+    19.065286
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 147396,
+   "unlitShare": 0.46825132066852587,
+   "narrowShare": 0.7389483253718184,
+   "industrialShare": 0.036281179138321996,
+   "policeWithin1km": 3,
+   "lateOpenCount": 11
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 0.7,
+   "narrowLanes": 11.1,
+   "fewLateOpenPlaces": 4.5
+  },
+  "surroundingsScore": 30,
+  "newsAdjustment": 0,
+  "baseRiskScore": 44,
+  "riskScore": 44,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-044",
+  "zoneId": "PS-044",
+  "name": "Chunabhatti Police Station",
+  "policeStation": "Chunabhatti Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.867414,
+    19.052089
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 103398,
+   "unlitShare": 0.47566922402184814,
+   "narrowShare": 0.658731492860555,
+   "industrialShare": 0.07482993197278912,
+   "policeWithin1km": 0,
+   "lateOpenCount": 11
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.3,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 1.5,
+   "narrowLanes": 9.9,
+   "fewLateOpenPlaces": 4.5
+  },
+  "surroundingsScore": 55,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-045",
+  "zoneId": "PS-045",
+  "name": "Mankhurd Police Station",
+  "policeStation": "Mankhurd Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.931714,
+    19.048209
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 85215,
+   "unlitShare": 0.5,
+   "narrowShare": 0.7917403985855059,
+   "industrialShare": 0.045351473922902494,
+   "policeWithin1km": 3,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 0.9,
+   "narrowLanes": 11.9,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 36,
+  "newsAdjustment": 0,
+  "baseRiskScore": 46,
+  "riskScore": 46,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-046",
+  "zoneId": "PS-046",
+  "name": "Govandi Police Station",
+  "policeStation": "Govandi Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.917545,
+    19.048682
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 108971,
+   "unlitShare": 0.47324647336449266,
+   "narrowShare": 0.7026901623029784,
+   "industrialShare": 0.08616780045351474,
+   "policeWithin1km": 1,
+   "lateOpenCount": 8
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.2,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.7,
+   "narrowLanes": 10.5,
+   "fewLateOpenPlaces": 6
+  },
+  "surroundingsScore": 49,
+  "newsAdjustment": 0,
+  "baseRiskScore": 50,
+  "riskScore": 50,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-047",
+  "zoneId": "PS-047",
+  "name": "Ghatkopar Police Station",
+  "policeStation": "Ghatkopar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.904803,
+    19.089744
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 134035,
+   "unlitShare": 0.4997461497925917,
+   "narrowShare": 0.8936154893666532,
+   "industrialShare": 0.036281179138321996,
+   "policeWithin1km": 0,
+   "lateOpenCount": 14
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.7,
+   "narrowLanes": 13.4,
+   "fewLateOpenPlaces": 3
+  },
+  "surroundingsScore": 57,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-048",
+  "zoneId": "PS-048",
+  "name": "Pant Nagar Police Station",
+  "policeStation": "Pant Nagar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.911504,
+    19.08333
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 131202,
+   "unlitShare": 0.49976143930619216,
+   "narrowShare": 0.8399562177992859,
+   "industrialShare": 0.024943310657596373,
+   "policeWithin1km": 0,
+   "lateOpenCount": 16
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.5,
+   "narrowLanes": 12.6,
+   "fewLateOpenPlaces": 2
+  },
+  "surroundingsScore": 55,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-049",
+  "zoneId": "PS-049",
+  "name": "Vikhroli Police Station",
+  "policeStation": "Vikhroli Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.937325,
+    19.118719
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 70851,
+   "unlitShare": 0.49987726358748036,
+   "narrowShare": 0.8063379935840422,
+   "industrialShare": 0.031746031746031744,
+   "policeWithin1km": 1,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.6,
+   "narrowLanes": 12.1,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 51,
+  "riskScore": 51,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-050",
+  "zoneId": "PS-050",
+  "name": "Kanjurmarg Police Station",
+  "policeStation": "Kanjurmarg Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.937256,
+    19.129803
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 78462,
+   "unlitShare": 0.49988917426144336,
+   "narrowShare": 0.7965355905002693,
+   "industrialShare": 0.045351473922902494,
+   "policeWithin1km": 0,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.9,
+   "narrowLanes": 11.9,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 61,
+  "newsAdjustment": 0,
+  "baseRiskScore": 53,
+  "riskScore": 53,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-051",
+  "zoneId": "PS-051",
+  "name": "Navghar Police Station",
+  "policeStation": "Navghar Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.959337,
+    19.169432
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 123160,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8737373973519318,
+   "industrialShare": 0.049886621315192746,
+   "policeWithin1km": 0,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 1,
+   "narrowLanes": 13.1,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 63,
+  "newsAdjustment": 0,
+  "baseRiskScore": 54,
+  "riskScore": 54,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-052",
+  "zoneId": "PS-052",
+  "name": "Bhandup Police Station",
+  "policeStation": "Bhandup Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (OSM item named after station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.937768,
+    19.15071
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 105070,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8916714628993618,
+   "industrialShare": 0.14058956916099774,
+   "policeWithin1km": 0,
+   "lateOpenCount": 7
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 2.8,
+   "narrowLanes": 13.4,
+   "fewLateOpenPlaces": 6.5
+  },
+  "surroundingsScore": 63,
+  "newsAdjustment": 0,
+  "baseRiskScore": 54,
+  "riskScore": 54,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-053",
+  "zoneId": "PS-053",
+  "name": "Mulund Police Station",
+  "policeStation": "Mulund Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.951694,
+    19.177298
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 143117,
+   "unlitShare": 0.4952301556601707,
+   "narrowShare": 0.8922144829727716,
+   "industrialShare": 0.09297052154195011,
+   "policeWithin1km": 1,
+   "lateOpenCount": 11
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.9,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.9,
+   "narrowLanes": 13.4,
+   "fewLateOpenPlaces": 4.5
+  },
+  "surroundingsScore": 51,
+  "newsAdjustment": 0,
+  "baseRiskScore": 50,
+  "riskScore": 50,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-054",
+  "zoneId": "PS-054",
+  "name": "Parksite Police Station",
+  "policeStation": "Parksite Police Station",
+  "type": "police_station",
+  "region": "East",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.912896,
+    19.105147
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 845,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 50,
+  "surroundingsMeasures": {
+   "roadLengthM": 88913,
+   "unlitShare": 0.4996173509954758,
+   "narrowShare": 0.87143869000461,
+   "industrialShare": 0.14058956916099774,
+   "policeWithin1km": 0,
+   "lateOpenCount": 28
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 2.8,
+   "narrowLanes": 13.1,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 56,
+  "newsAdjustment": 0,
+  "baseRiskScore": 52,
+  "riskScore": 52,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "Average crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-055",
+  "zoneId": "PS-055",
+  "name": "Vakola Police Station",
+  "policeStation": "Vakola Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (OSM item named after station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.847137,
+    19.079858
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 142310,
+   "unlitShare": 0.4454971826804434,
+   "narrowShare": 0.7600475382130726,
+   "industrialShare": 0,
+   "policeWithin1km": 0,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.4,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 55,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-056",
+  "zoneId": "PS-056",
+  "name": "Vile Parle Police Station",
+  "policeStation": "Vile Parle Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.844004,
+    19.09991
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 122933,
+   "unlitShare": 0.46234749322584046,
+   "narrowShare": 0.7594714604380047,
+   "industrialShare": 0.011337868480725623,
+   "policeWithin1km": 0,
+   "lateOpenCount": 30
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.9,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.2,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 50,
+  "newsAdjustment": 0,
+  "baseRiskScore": 67,
+  "riskScore": 67,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-057",
+  "zoneId": "PS-057",
+  "name": "Kherwadi Police Station",
+  "policeStation": "Kherwadi Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.850183,
+    19.065945
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 129266,
+   "unlitShare": 0.43727309836770434,
+   "narrowShare": 0.7489438792115906,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 2,
+   "lateOpenCount": 21
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 13.1,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.1,
+   "narrowLanes": 11.2,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 33,
+  "newsAdjustment": 0,
+  "baseRiskScore": 61,
+  "riskScore": 61,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + mostly narrow lanes"
+  ],
+  "reason": "High crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-058",
+  "zoneId": "PS-058",
+  "name": "B.K.C. Police Station",
+  "policeStation": "B.K.C. Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.860341,
+    19.064515
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 104479,
+   "unlitShare": 0.42382241725443726,
+   "narrowShare": 0.6726531129600594,
+   "industrialShare": 0.009070294784580499,
+   "policeWithin1km": 1,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 12.7,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.2,
+   "narrowLanes": 10.1,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 47,
+  "newsAdjustment": 0,
+  "baseRiskScore": 65,
+  "riskScore": 65,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-060",
+  "zoneId": "PS-060",
+  "name": "Sahar Police Station",
+  "policeStation": "Sahar Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.86693,
+    19.10068
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 68406,
+   "unlitShare": 0.4919242251369855,
+   "narrowShare": 0.6592023804014483,
+   "industrialShare": 0.022675736961451247,
+   "policeWithin1km": 0,
+   "lateOpenCount": 8
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.5,
+   "narrowLanes": 9.9,
+   "fewLateOpenPlaces": 6
+  },
+  "surroundingsScore": 56,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-061",
+  "zoneId": "PS-061",
+  "name": "Airport Police Station",
+  "policeStation": "Airport Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.863822,
+    19.090138
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 45638,
+   "unlitShare": 0.4906280309285696,
+   "narrowShare": 0.6970449079712359,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 0,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.7,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.1,
+   "narrowLanes": 10.5,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 59,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-062",
+  "zoneId": "PS-062",
+  "name": "Bandra Police Station",
+  "policeStation": "Bandra Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.83574,
+    19.05591
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 132803,
+   "unlitShare": 0.283650826215934,
+   "narrowShare": 0.7055730713725099,
+   "industrialShare": 0.011337868480725623,
+   "policeWithin1km": 3,
+   "lateOpenCount": 56
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 8.5,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 0.2,
+   "narrowLanes": 10.6,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 19,
+  "newsAdjustment": 0,
+  "baseRiskScore": 57,
+  "riskScore": 57,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + mostly narrow lanes"
+  ],
+  "reason": "High crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-063",
+  "zoneId": "PS-063",
+  "name": "Khar Police Station",
+  "policeStation": "Khar Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.837653,
+    19.072887
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 159708,
+   "unlitShare": 0.380359217025504,
+   "narrowShare": 0.8140985436449036,
+   "industrialShare": 0,
+   "policeWithin1km": 1,
+   "lateOpenCount": 30
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 11.4,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0,
+   "narrowLanes": 12.2,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 40,
+  "newsAdjustment": 0,
+  "baseRiskScore": 64,
+  "riskScore": 64,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-064",
+  "zoneId": "PS-064",
+  "name": "Santacruz Police Station",
+  "policeStation": "Santacruz Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.835066,
+    19.084142
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 130382,
+   "unlitShare": 0.3994079516264874,
+   "narrowShare": 0.7921595527656232,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 1,
+   "lateOpenCount": 14
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 12,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.1,
+   "narrowLanes": 11.9,
+   "fewLateOpenPlaces": 3
+  },
+  "surroundingsScore": 44,
+  "newsAdjustment": 0,
+  "baseRiskScore": 65,
+  "riskScore": 65,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-065",
+  "zoneId": "PS-065",
+  "name": "Juhu Police Station",
+  "policeStation": "Juhu Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.832712,
+    19.103166
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 100905,
+   "unlitShare": 0.3831056176290498,
+   "narrowShare": 0.7935178940762119,
+   "industrialShare": 0.009070294784580499,
+   "policeWithin1km": 2,
+   "lateOpenCount": 29
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 11.5,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.2,
+   "narrowLanes": 11.9,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 32,
+  "newsAdjustment": 0,
+  "baseRiskScore": 61,
+  "riskScore": 61,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + mostly narrow lanes"
+  ],
+  "reason": "High crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-066",
+  "zoneId": "PS-066",
+  "name": "D.N. Nagar Police Station",
+  "policeStation": "D.N. Nagar Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.83,
+    19.122585
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 129634,
+   "unlitShare": 0.4277910995796721,
+   "narrowShare": 0.8115687198936011,
+   "industrialShare": 0.06575963718820861,
+   "policeWithin1km": 3,
+   "lateOpenCount": 48
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 12.8,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 1.3,
+   "narrowLanes": 12.2,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 26,
+  "newsAdjustment": 0,
+  "baseRiskScore": 59,
+  "riskScore": 59,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + mostly narrow lanes"
+  ],
+  "reason": "High crime region + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-067",
+  "zoneId": "PS-067",
+  "name": "Versova Police Station",
+  "policeStation": "Versova Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.804488,
+    19.142974
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 42840,
+   "unlitShare": 0.49383362871509817,
+   "narrowShare": 0.9361776772887026,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 1,
+   "lateOpenCount": 4
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.1,
+   "narrowLanes": 14,
+   "fewLateOpenPlaces": 8
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-068",
+  "zoneId": "PS-068",
+  "name": "Oshiwara Police Station",
+  "policeStation": "Oshiwara Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.831663,
+    19.147603
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 127093,
+   "unlitShare": 0.48750256204778497,
+   "narrowShare": 0.8424175538795322,
+   "industrialShare": 0.034013605442176874,
+   "policeWithin1km": 1,
+   "lateOpenCount": 55
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.6,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.7,
+   "narrowLanes": 12.6,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 45,
+  "newsAdjustment": 0,
+  "baseRiskScore": 65,
+  "riskScore": 65,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-069",
+  "zoneId": "PS-069",
+  "name": "Amboli Police Station",
+  "policeStation": "Amboli Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.849859,
+    19.132229
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 143705,
+   "unlitShare": 0.499392353963253,
+   "narrowShare": 0.8282900419260479,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 0,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.1,
+   "narrowLanes": 12.4,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 58,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-070",
+  "zoneId": "PS-070",
+  "name": "Meghwadi Police Station",
+  "policeStation": "Meghwadi Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.855207,
+    19.142934
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 113566,
+   "unlitShare": 0.5,
+   "narrowShare": 0.7646585949517316,
+   "industrialShare": 0.031746031746031744,
+   "policeWithin1km": 0,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.6,
+   "narrowLanes": 11.5,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 59,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-071",
+  "zoneId": "PS-071",
+  "name": "Sakinaka Police Station",
+  "policeStation": "Sakinaka Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (OSM item named after station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.895655,
+    19.109987
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 112504,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8719205737594967,
+   "industrialShare": 0.036281179138321996,
+   "policeWithin1km": 0,
+   "lateOpenCount": 23
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.7,
+   "narrowLanes": 13.1,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-072",
+  "zoneId": "PS-072",
+  "name": "Powai Police Station",
+  "policeStation": "Powai Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (OSM item named after station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.899403,
+    19.119633
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 101116,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8614890770028543,
+   "industrialShare": 0.036281179138321996,
+   "policeWithin1km": 0,
+   "lateOpenCount": 33
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.7,
+   "narrowLanes": 12.9,
+   "fewLateOpenPlaces": 0
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-073",
+  "zoneId": "PS-073",
+  "name": "M.I.D.C. Police Station",
+  "policeStation": "M.I.D.C. Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.866086,
+    19.111252
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 114775,
+   "unlitShare": 0.49518714355173193,
+   "narrowShare": 0.7118449920954454,
+   "industrialShare": 0.06802721088435375,
+   "policeWithin1km": 0,
+   "lateOpenCount": 15
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.9,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 1.4,
+   "narrowLanes": 10.7,
+   "fewLateOpenPlaces": 2.5
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-074",
+  "zoneId": "PS-074",
+  "name": "Andheri Police Station",
+  "policeStation": "Andheri Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (OSM item named after station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.848475,
+    19.120393
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 158206,
+   "unlitShare": 0.48980258684083167,
+   "narrowShare": 0.7863168832163439,
+   "industrialShare": 0.02040816326530612,
+   "policeWithin1km": 0,
+   "lateOpenCount": 11
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.7,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.4,
+   "narrowLanes": 11.8,
+   "fewLateOpenPlaces": 4.5
+  },
+  "surroundingsScore": 56,
+  "newsAdjustment": 0,
+  "baseRiskScore": 68,
+  "riskScore": 68,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-075",
+  "zoneId": "PS-075",
+  "name": "Jogeshwari Police Station",
+  "policeStation": "Jogeshwari Police Station",
+  "type": "police_station",
+  "region": "West",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (OSM item named after station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.855065,
+    19.139567
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1240,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 74,
+  "surroundingsMeasures": {
+   "roadLengthM": 122956,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8153028104149211,
+   "industrialShare": 0.031746031746031744,
+   "policeWithin1km": 0,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.6,
+   "narrowLanes": 12.2,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 60,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-076",
+  "zoneId": "PS-076",
+  "name": "Bangur Nagar Police Station",
+  "policeStation": "Bangur Nagar Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.831932,
+    19.175242
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 86729,
+   "unlitShare": 0.5,
+   "narrowShare": 0.859492693517879,
+   "industrialShare": 0,
+   "policeWithin1km": 1,
+   "lateOpenCount": 2
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0,
+   "narrowLanes": 12.9,
+   "fewLateOpenPlaces": 9
+  },
+  "surroundingsScore": 54,
+  "newsAdjustment": 0,
+  "baseRiskScore": 71,
+  "riskScore": 71,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-077",
+  "zoneId": "PS-077",
+  "name": "Goregaon Police Station",
+  "policeStation": "Goregaon Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.84547,
+    19.157315
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 147442,
+   "unlitShare": 0.4973198997643025,
+   "narrowShare": 0.8277432444772028,
+   "industrialShare": 0.013605442176870748,
+   "policeWithin1km": 1,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.9,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.3,
+   "narrowLanes": 12.4,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 53,
+  "newsAdjustment": 0,
+  "baseRiskScore": 71,
+  "riskScore": 71,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-078",
+  "zoneId": "PS-078",
+  "name": "Malad Police Station",
+  "policeStation": "Malad Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.844506,
+    19.183497
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 138676,
+   "unlitShare": 0.4949114740505706,
+   "narrowShare": 0.8259198500169012,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 1,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.1,
+   "narrowLanes": 12.4,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 49,
+  "newsAdjustment": 0,
+  "baseRiskScore": 70,
+  "riskScore": 70,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-079",
+  "zoneId": "PS-079",
+  "name": "Malvani Police Station",
+  "policeStation": "Malvani Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.819133,
+    19.181422
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 62038,
+   "unlitShare": 0.5,
+   "narrowShare": 1,
+   "industrialShare": 0.15419501133786848,
+   "policeWithin1km": 0,
+   "lateOpenCount": 2
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 3.1,
+   "narrowLanes": 15,
+   "fewLateOpenPlaces": 9
+  },
+  "surroundingsScore": 67,
+  "newsAdjustment": 0,
+  "baseRiskScore": 75,
+  "riskScore": 75,
+  "riskLevel": "Critical",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-080",
+  "zoneId": "PS-080",
+  "name": "Borivali Police Station",
+  "policeStation": "Borivali Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.855933,
+    19.229555
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 173240,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8002916992725928,
+   "industrialShare": 0.024943310657596373,
+   "policeWithin1km": 1,
+   "lateOpenCount": 17
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.5,
+   "narrowLanes": 12,
+   "fewLateOpenPlaces": 1.5
+  },
+  "surroundingsScore": 46,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-081",
+  "zoneId": "PS-081",
+  "name": "Kandivali Police Station",
+  "policeStation": "Kandivali Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.85014,
+    19.209583
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 125787,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8125621653344164,
+   "industrialShare": 0.061224489795918366,
+   "policeWithin1km": 1,
+   "lateOpenCount": 13
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.2,
+   "narrowLanes": 12.2,
+   "fewLateOpenPlaces": 3.5
+  },
+  "surroundingsScore": 49,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-082",
+  "zoneId": "PS-082",
+  "name": "Charkop Police Station",
+  "policeStation": "Charkop Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.825865,
+    19.214119
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 118053,
+   "unlitShare": 0.500650681383082,
+   "narrowShare": 0.86710993738652,
+   "industrialShare": 0.05668934240362812,
+   "policeWithin1km": 0,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 1.1,
+   "narrowLanes": 13,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 60,
+  "newsAdjustment": 0,
+  "baseRiskScore": 73,
+  "riskScore": 73,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-083",
+  "zoneId": "PS-083",
+  "name": "M.H.B. Colony Police Station",
+  "policeStation": "M.H.B. Colony Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.847138,
+    19.229813
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 157112,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8141447379288198,
+   "industrialShare": 0.009070294784580499,
+   "policeWithin1km": 1,
+   "lateOpenCount": 13
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.2,
+   "narrowLanes": 12.2,
+   "fewLateOpenPlaces": 3.5
+  },
+  "surroundingsScore": 48,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-084",
+  "zoneId": "PS-084",
+  "name": "Gorai Police Station",
+  "policeStation": "Gorai Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.825866,
+    19.228375
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 61054,
+   "unlitShare": 0.5012581356718486,
+   "narrowShare": 0.8916317968540296,
+   "industrialShare": 0.0045351473922902496,
+   "policeWithin1km": 0,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.1,
+   "narrowLanes": 13.4,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 62,
+  "newsAdjustment": 0,
+  "baseRiskScore": 73,
+  "riskScore": 73,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-085",
+  "zoneId": "PS-085",
+  "name": "Vanrai Police Station",
+  "policeStation": "Vanrai Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.857126,
+    19.154289
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 94295,
+   "unlitShare": 0.5,
+   "narrowShare": 0.7591747948661031,
+   "industrialShare": 0.034013605442176874,
+   "policeWithin1km": 1,
+   "lateOpenCount": 1
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.7,
+   "narrowLanes": 11.4,
+   "fewLateOpenPlaces": 9.5
+  },
+  "surroundingsScore": 53,
+  "newsAdjustment": 0,
+  "baseRiskScore": 71,
+  "riskScore": 71,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-086",
+  "zoneId": "PS-086",
+  "name": "Dindoshi Police Station",
+  "policeStation": "Dindoshi Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.857733,
+    19.178949
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 126276,
+   "unlitShare": 0.49441172042830167,
+   "narrowShare": 0.8305447870508994,
+   "industrialShare": 0.027210884353741496,
+   "policeWithin1km": 1,
+   "lateOpenCount": 12
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.5,
+   "narrowLanes": 12.5,
+   "fewLateOpenPlaces": 4
+  },
+  "surroundingsScore": 49,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-087",
+  "zoneId": "PS-087",
+  "name": "Kurar Police Station",
+  "policeStation": "Kurar Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.856318,
+    19.186022
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 125181,
+   "unlitShare": 0.49436295263719643,
+   "narrowShare": 0.8371648545022449,
+   "industrialShare": 0.02040816326530612,
+   "policeWithin1km": 1,
+   "lateOpenCount": 8
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.8,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.4,
+   "narrowLanes": 12.6,
+   "fewLateOpenPlaces": 6
+  },
+  "surroundingsScore": 50,
+  "newsAdjustment": 0,
+  "baseRiskScore": 70,
+  "riskScore": 70,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-088",
+  "zoneId": "PS-088",
+  "name": "Samta Nagar Police Station",
+  "policeStation": "Samta Nagar Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.861415,
+    19.199839
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 116692,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8577368661067061,
+   "industrialShare": 0.06349206349206349,
+   "policeWithin1km": 1,
+   "lateOpenCount": 7
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 1.3,
+   "narrowLanes": 12.9,
+   "fewLateOpenPlaces": 6.5
+  },
+  "surroundingsScore": 52,
+  "newsAdjustment": 0,
+  "baseRiskScore": 71,
+  "riskScore": 71,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-089",
+  "zoneId": "PS-089",
+  "name": "Kasturba Marg Police Station",
+  "policeStation": "Kasturba Marg Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.862992,
+    19.23045
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 154841,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8058440369669125,
+   "industrialShare": 0.015873015873015872,
+   "policeWithin1km": 1,
+   "lateOpenCount": 12
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.3,
+   "narrowLanes": 12.1,
+   "fewLateOpenPlaces": 4
+  },
+  "surroundingsScore": 48,
+  "newsAdjustment": 0,
+  "baseRiskScore": 69,
+  "riskScore": 69,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-090",
+  "zoneId": "PS-090",
+  "name": "Dahisar Police Station",
+  "policeStation": "Dahisar Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "approx (area centre, Nominatim)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.85963,
+    19.249357
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 182818,
+   "unlitShare": 0.5,
+   "narrowShare": 0.8228191891684254,
+   "industrialShare": 0.006802721088435374,
+   "policeWithin1km": 0,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0.1,
+   "narrowLanes": 12.3,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 59,
+  "newsAdjustment": 0,
+  "baseRiskScore": 73,
+  "riskScore": 73,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "PS-091",
+  "zoneId": "PS-091",
+  "name": "Aarey Police Station",
+  "policeStation": "Aarey Police Station",
+  "type": "police_station",
+  "region": "North",
+  "regionSource": "Praja Annexure 3 (printed p.39)",
+  "locationSource": "exact (OSM police station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.854382,
+    19.166485
+   ]
+  },
+  "radiusMeters": 1500,
+  "weightedCrime": 1320,
+  "averageW": 1011,
+  "trendFactor": 1.2,
+  "crimeScore": 78,
+  "surroundingsMeasures": {
+   "roadLengthM": 123334,
+   "unlitShare": 0.49744934724144496,
+   "narrowShare": 0.7936904552676222,
+   "industrialShare": 0.015873015873015872,
+   "policeWithin1km": 1,
+   "lateOpenCount": 4
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.9,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0.3,
+   "narrowLanes": 11.9,
+   "fewLateOpenPlaces": 8
+  },
+  "surroundingsScore": 52,
+  "newsAdjustment": 0,
+  "baseRiskScore": 70,
+  "riskScore": 70,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime region + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "8 (Table 3), 31-35 (Tables 31-39)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-01",
+  "zoneId": "RS-01",
+  "name": "CST railway station",
+  "policeStation": "South region (nearest police zone)",
+  "type": "railway_station",
+  "region": "South",
+  "regionSource": "nearest (Azad Maidan Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.835786,
+    18.940493
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1205,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 56,
+  "surroundingsMeasures": {
+   "roadLengthM": 10993,
+   "unlitShare": 0.47846842656873384,
+   "narrowShare": 0.37024496114215877,
+   "industrialShare": 0.1070615034168565,
+   "policeWithin1km": 4,
+   "lateOpenCount": 6
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14.4,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 2.1,
+   "narrowLanes": 5.6,
+   "fewLateOpenPlaces": 7
+  },
+  "surroundingsScore": 29,
+  "newsAdjustment": 0,
+  "baseRiskScore": 48,
+  "riskScore": 48,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime station + few places open late"
+  ],
+  "reason": "Average crime station + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-02",
+  "zoneId": "RS-02",
+  "name": "Dadar railway station",
+  "policeStation": "Central region (nearest police zone)",
+  "type": "railway_station",
+  "region": "Central",
+  "regionSource": "nearest (Shivaji park Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.842848,
+    19.019227
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1697,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 79,
+  "surroundingsMeasures": {
+   "roadLengthM": 16625,
+   "unlitShare": 0.41750601528821335,
+   "narrowShare": 0.6215758711653413,
+   "industrialShare": 0,
+   "policeWithin1km": 2,
+   "lateOpenCount": 9
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 12.5,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0,
+   "narrowLanes": 9.3,
+   "fewLateOpenPlaces": 5.5
+  },
+  "surroundingsScore": 36,
+  "newsAdjustment": 0,
+  "baseRiskScore": 66,
+  "riskScore": 66,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime station + mostly narrow lanes"
+  ],
+  "reason": "High crime station + mostly narrow lanes",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-03",
+  "zoneId": "RS-03",
+  "name": "Kurla railway station",
+  "policeStation": "Central region (nearest police zone)",
+  "type": "railway_station",
+  "region": "Central",
+  "regionSource": "nearest (Kurla Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.87938,
+    19.06528
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1855,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 87,
+  "surroundingsMeasures": {
+   "roadLengthM": 13961,
+   "unlitShare": 0.5,
+   "narrowShare": 0.9303771816622619,
+   "industrialShare": 0,
+   "policeWithin1km": 2,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0,
+   "narrowLanes": 14,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 47,
+  "newsAdjustment": 0,
+  "baseRiskScore": 75,
+  "riskScore": 75,
+  "riskLevel": "Critical",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime station + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime station + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-04",
+  "zoneId": "RS-04",
+  "name": "Wadala railway station",
+  "policeStation": "Central region (nearest police zone)",
+  "type": "railway_station",
+  "region": "Central",
+  "regionSource": "nearest (R.A.K. Marg Police Station)",
+  "locationSource": "exact (Nominatim railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.858944,
+    19.016068
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1280,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 60,
+  "surroundingsMeasures": {
+   "roadLengthM": 16524,
+   "unlitShare": 0.5,
+   "narrowShare": 0.7199797172596464,
+   "industrialShare": 0.06150341685649203,
+   "policeWithin1km": 0,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 1.2,
+   "narrowLanes": 10.8,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 62,
+  "newsAdjustment": 0,
+  "baseRiskScore": 61,
+  "riskScore": 61,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime station + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime station + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-05",
+  "zoneId": "RS-05",
+  "name": "Churchgate railway station",
+  "policeStation": "South region (nearest police zone)",
+  "type": "railway_station",
+  "region": "South",
+  "regionSource": "nearest (M.R.A. Marg Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.827174,
+    18.93548
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 503,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 24,
+  "surroundingsMeasures": {
+   "roadLengthM": 13913,
+   "unlitShare": 0.46738408775102486,
+   "narrowShare": 0.45385324664575016,
+   "industrialShare": 0,
+   "policeWithin1km": 3,
+   "lateOpenCount": 4
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 14,
+   "noPoliceWithin1km": 0,
+   "industrialArea": 0,
+   "narrowLanes": 6.8,
+   "fewLateOpenPlaces": 8
+  },
+  "surroundingsScore": 29,
+  "newsAdjustment": 0,
+  "baseRiskScore": 25,
+  "riskScore": 25,
+  "riskLevel": "Low",
+  "sourceYear": 2022,
+  "reasons": [
+   "Low crime station + few places open late"
+  ],
+  "reason": "Low crime station + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-06",
+  "zoneId": "RS-06",
+  "name": "MCT railway station",
+  "policeStation": "Central region (nearest police zone)",
+  "type": "railway_station",
+  "region": "Central",
+  "regionSource": "nearest (Tardeo Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.819315,
+    18.969586
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1080,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 51,
+  "surroundingsMeasures": {
+   "roadLengthM": 15113,
+   "unlitShare": 0.5,
+   "narrowShare": 0.6415929576476868,
+   "industrialShare": 0.002277904328018223,
+   "policeWithin1km": 2,
+   "lateOpenCount": 3
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0,
+   "narrowLanes": 9.6,
+   "fewLateOpenPlaces": 8.5
+  },
+  "surroundingsScore": 42,
+  "newsAdjustment": 0,
+  "baseRiskScore": 48,
+  "riskScore": 48,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime station + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime station + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-07",
+  "zoneId": "RS-07",
+  "name": "Bandra railway station",
+  "policeStation": "West region (nearest police zone)",
+  "type": "railway_station",
+  "region": "West",
+  "regionSource": "nearest (Bandra Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.84022,
+    19.054979
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1055,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 49,
+  "surroundingsMeasures": {
+   "roadLengthM": 13905,
+   "unlitShare": 0.3452734975551784,
+   "narrowShare": 0.6406575444618505,
+   "industrialShare": 0.015945330296127564,
+   "policeWithin1km": 2,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 10.4,
+   "noPoliceWithin1km": 8.3,
+   "industrialArea": 0.3,
+   "narrowLanes": 9.6,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 39,
+  "newsAdjustment": 0,
+  "baseRiskScore": 46,
+  "riskScore": 46,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime station + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime station + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-08",
+  "zoneId": "RS-08",
+  "name": "Andheri railway station",
+  "policeStation": "West region (nearest police zone)",
+  "type": "railway_station",
+  "region": "West",
+  "regionSource": "nearest (Andheri Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.84642,
+    19.119698
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1110,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 52,
+  "surroundingsMeasures": {
+   "roadLengthM": 18626,
+   "unlitShare": 0.4984341892087674,
+   "narrowShare": 0.6451571289850204,
+   "industrialShare": 0,
+   "policeWithin1km": 0,
+   "lateOpenCount": 2
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 25,
+   "industrialArea": 0,
+   "narrowLanes": 9.7,
+   "fewLateOpenPlaces": 9
+  },
+  "surroundingsScore": 59,
+  "newsAdjustment": 0,
+  "baseRiskScore": 54,
+  "riskScore": 54,
+  "riskLevel": "Medium",
+  "sourceYear": 2022,
+  "reasons": [
+   "Average crime station + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "Average crime station + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ },
+ {
+  "id": "RS-09",
+  "zoneId": "RS-09",
+  "name": "Borivali railway station",
+  "policeStation": "North region (nearest police zone)",
+  "type": "railway_station",
+  "region": "North",
+  "regionSource": "nearest (Borivali Police Station)",
+  "locationSource": "exact (OSM railway station)",
+  "location": {
+   "type": "Point",
+   "coordinates": [
+    72.857363,
+    19.229068
+   ]
+  },
+  "radiusMeters": 500,
+  "weightedCrime": 1743,
+  "averageW": 1281,
+  "trendFactor": 1.2,
+  "crimeScore": 82,
+  "surroundingsMeasures": {
+   "roadLengthM": 19465,
+   "unlitShare": 0.5,
+   "narrowShare": 0.7338460014320649,
+   "industrialShare": 0,
+   "policeWithin1km": 1,
+   "lateOpenCount": 0
+  },
+  "surroundingsBreakdown": {
+   "poorLighting": 15,
+   "noPoliceWithin1km": 16.7,
+   "industrialArea": 0,
+   "narrowLanes": 11,
+   "fewLateOpenPlaces": 10
+  },
+  "surroundingsScore": 53,
+  "newsAdjustment": 0,
+  "baseRiskScore": 73,
+  "riskScore": 73,
+  "riskLevel": "High",
+  "sourceYear": 2022,
+  "reasons": [
+   "High crime station + few police posts within 1 km + mostly narrow lanes + few places open late"
+  ],
+  "reason": "High crime station + few police posts within 1 km + mostly narrow lanes + few places open late",
+  "sources": [
+   {
+    "name": "Praja Foundation",
+    "year": "2021-2022",
+    "file": "praja_mumbai_policing_report.pdf",
+    "page": "37-38 (Table 42)"
+   },
+   {
+    "name": "Mumbai Police",
+    "year": "Oct 2026 trend",
+    "file": "mumbai_police_oct-2026.pdf + mumbai_police_oct-2025.pdf",
+    "page": "1"
+   },
+   {
+    "name": "OpenStreetMap",
+    "year": "2026-12-11",
+    "file": "data/osm/*.geojson",
+    "page": "-"
+   }
+  ],
+  "sourceLine": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "source": "Praja Foundation (2021-2022 data), Mumbai Police (Oct 2026 trend), OpenStreetMap",
+  "scoringVersion": 2,
+  "verified": true,
+  "lastUpdated": "2026-12-11T16:13:16.920Z"
+ }
+]

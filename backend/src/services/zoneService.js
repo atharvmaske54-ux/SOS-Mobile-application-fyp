@@ -1,6 +1,6 @@
 const RiskZone = require('../models/RiskZone');
 const { isMongoDBConnected } = require('../config/db');
-const { scoreZones } = require('./riskScoring');
+const { scoreZones, applyTimeToStoredZones } = require('./riskScoring');
 
 // Reads the raw zone data (crime counts + surroundings) from MongoDB and scores it with the
 // GuardianX formula at request time, so the time factor is always for "now".
@@ -29,6 +29,42 @@ function toRawZone(doc) {
   };
 }
 
+// Zones written by scripts/importZones.js (scoringVersion 2) already hold their crime and
+// surroundings scores, calculated from Praja / Mumbai Police / OpenStreetMap data.
+// Here we only turn them into the shape the app uses; the time factor is added afterwards.
+function toStoredZone(doc) {
+  const [longitude, latitude] = doc.location.coordinates;
+  return {
+    id: doc.zoneId || doc.id || String(doc._id),
+    name: doc.name,
+    center: { latitude, longitude },
+    radiusMeters: doc.radiusMeters,
+    policeStation: doc.policeStation,
+    type: doc.type,
+    region: doc.region,
+    weightedCrime: doc.weightedCrime,
+    cityAverageW: doc.averageW,
+    crimeScore: doc.crimeScore,
+    surroundingsScore: doc.surroundingsScore,
+    baseScore: doc.baseRiskScore, // before the time factor
+    reason: doc.reason,
+    source: doc.sourceLine || doc.source,
+    locationSource: doc.locationSource,
+    isSample: doc.verified !== true,
+  };
+}
+
+// Scores every zone for the given time. Pure function (no database) so it can be unit-tested.
+function scoreStoredDocs(docs, date = new Date()) {
+  const valid = docs.filter(d => d.location?.coordinates?.length === 2);
+  const real = valid.filter(d => d.scoringVersion === 2);
+  const old = valid.filter(d => d.scoringVersion !== 2);
+  return [
+    ...applyTimeToStoredZones(real.map(toStoredZone), date),
+    ...(old.length ? scoreZones(old.map(toRawZone), date) : []),
+  ];
+}
+
 async function getScoredZones(date = new Date()) {
   if (!isMongoDBConnected()) {
     const error = new Error('Risk-zone data is unavailable because the database is offline.');
@@ -36,7 +72,7 @@ async function getScoredZones(date = new Date()) {
     throw error;
   }
   const docs = await RiskZone.find({}).lean();
-  return scoreZones(docs.filter(d => d.location?.coordinates?.length === 2).map(toRawZone), date);
+  return scoreStoredDocs(docs, date);
 }
 
-module.exports = { getScoredZones };
+module.exports = { getScoredZones, scoreStoredDocs };

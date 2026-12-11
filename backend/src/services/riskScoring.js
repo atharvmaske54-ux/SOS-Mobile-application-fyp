@@ -135,6 +135,98 @@ function scoreZones(rawZones, date = new Date()) {
   });
 }
 
+// =====================================================================================
+// Real-data scoring (used by scripts/importZones.js). Every input comes from a file in
+// data/crime or data/osm; these functions only do the arithmetic.
+// =====================================================================================
+
+// (b) City trend factor T = this year's weighted crime (year to date) divided by the same
+// period last year, kept between 0.8 and 1.2 so one unusual year cannot swing every zone too far.
+function trendFactor(currentW, previousW) {
+  if (!(previousW > 0)) return 1;
+  return Math.min(1.2, Math.max(0.8, currentW / previousW));
+}
+
+// (c) Police-station zones. A region's weighted crime is shared equally by its police stations,
+// then compared with the average region:
+//   crime = min(100, 50 × (W_region / stations_in_region) / average) × T   (capped at 100)
+// regions: [{ region, w, stations }]  ->  { [region]: { perStation, average, crime } }
+function regionCrimeScores(regions, T = 1) {
+  const perStation = regions.map(r => r.w / r.stations);
+  const average = perStation.reduce((a, b) => a + b, 0) / perStation.length;
+  return Object.fromEntries(
+    regions.map((r, i) => [r.region, {
+      perStation: perStation[i],
+      average,
+      crime: Math.min(100, Math.min(100, (50 * perStation[i]) / average) * T),
+    }])
+  );
+}
+
+// (c) Railway-station zones: W of each station = average of its latest two years, compared with
+// the average station:   crime = min(100, 50 × W_station / average W of all stations) × T
+// stations: [{ station, w }]  ->  { [station]: { w, average, crime } }
+function railwayCrimeScores(stations, T = 1) {
+  const average = stations.reduce((a, s) => a + s.w, 0) / stations.length;
+  return Object.fromEntries(
+    stations.map(s => [s.station, { w: s.w, average, crime: Math.min(100, Math.min(100, (50 * s.w) / average) * T) }])
+  );
+}
+
+// (d) Surroundings, each factor measured inside the zone's circle (see importZones.js):
+//   lighting:   share of road length NOT lit (lit=no counts fully, no lit tag counts as half)
+//   police:     number of police points within 1 km of the zone centre
+//   industrial: share of the zone's area that is industrial land
+//   narrow:     share of road length that is not a main road
+//   lateOpen:   number of places open 24/7 or after 22:00
+function surroundingsFactors({ unlitShare, policeWithin1km, industrialShare, narrowShare, lateOpenCount }) {
+  const clamp01 = x => Math.min(1, Math.max(0, Number(x) || 0));
+  return {
+    poorLighting: 30 * clamp01(unlitShare),
+    noPoliceWithin1km: 25 * clamp01((3 - policeWithin1km) / 3), // 0 police -> 25, 3 or more -> 0
+    industrialArea: 20 * clamp01(industrialShare),
+    narrowLanes: 15 * clamp01(narrowShare),
+    fewLateOpenPlaces: 10 * clamp01((20 - lateOpenCount) / 20), // none -> 10, 20 or more -> 0
+  };
+}
+
+// (h) Optional local adjustment from news reports: +5 per incident in the last 24 months, at most +15.
+function newsAdjustment(incidentDates, today = new Date()) {
+  const cutoff = new Date(today);
+  cutoff.setMonth(cutoff.getMonth() - 24);
+  const recent = incidentDates.filter(d => d >= cutoff && d <= today).length;
+  return Math.min(15, 5 * recent);
+}
+
+// Short reason shown in the zone popup, e.g. "High crime region + poorly lit roads".
+// A surroundings factor is mentioned when it reaches at least 60% of its maximum.
+function zoneReason({ type, crimeScore: crime, factors, newsPoints = 0 }) {
+  const place = type === 'railway_station' ? 'station' : 'region';
+  const parts = [crime >= 60 ? `High crime ${place}` : crime >= 35 ? `Average crime ${place}` : `Low crime ${place}`];
+  const labels = {
+    poorLighting: 'poorly lit roads',
+    noPoliceWithin1km: 'few police posts within 1 km',
+    industrialArea: 'industrial area',
+    narrowLanes: 'mostly narrow lanes',
+    fewLateOpenPlaces: 'few places open late',
+  };
+  for (const [key, label] of Object.entries(labels)) {
+    if (factors[key] >= 0.6 * SURROUNDING_LIMITS[key]) parts.push(label);
+  }
+  if (newsPoints > 0) parts.push('recent news reports');
+  return parts.join(' + ');
+}
+
+// Zones imported from real data already carry their crime, surroundings and base risk score.
+// At request time we only apply the time factor (it depends on the current time).
+function applyTimeToStoredZones(zones, date = new Date()) {
+  return zones.map(z => {
+    const time = timeFactor(date, z.center);
+    const score = Math.round(Math.min(100, z.baseScore * time.factor));
+    return { ...z, timeFactor: time.factor, timePeriod: time.period, riskScore: score, riskLevel: riskLevel(score) };
+  });
+}
+
 module.exports = {
   weightedCrime,
   crimeScore,
@@ -145,4 +237,11 @@ module.exports = {
   riskLevel,
   scoreZones,
   SURROUNDING_LIMITS,
+  trendFactor,
+  regionCrimeScores,
+  railwayCrimeScores,
+  surroundingsFactors,
+  newsAdjustment,
+  zoneReason,
+  applyTimeToStoredZones,
 };

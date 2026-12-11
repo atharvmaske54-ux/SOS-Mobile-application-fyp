@@ -1,0 +1,379 @@
+station_name,year,crime_head,cases,source_file,page,pdf_page,table
+CST,2017,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2017,Dacoity/Robbery,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2017,All Thefts,1616,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2017,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2017,Molestation,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2017,Other IPC,28,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2017,Total,1658,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,Dacoity/Robbery,36,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,All Thefts,2495,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,Molestation,8,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,Other IPC,44,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2018,Total,2584,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,Dacoity/Robbery,57,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,All Thefts,1991,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,Molestation,6,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,Other IPC,78,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2019,Total,2132,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,Dacoity/Robbery,48,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,All Thefts,558,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,Molestation,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,Other IPC,21,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2020,Total,629,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,Dacoity/Robbery,31,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,All Thefts,437,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,Molestation,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,Other IPC,17,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2021,Total,488,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,Dacoity/Robbery,32,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,All Thefts,677,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,Molestation,4,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,Other IPC,19,praja_mumbai_policing_report.pdf,37,38,Table 42
+CST,2022,Total,732,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,Dacoity/Robbery,62,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,All Thefts,2075,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,Molestation,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,Other IPC,42,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2017,Total,2187,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,Dacoity/Robbery,183,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,All Thefts,2574,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,Molestation,11,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,Other IPC,31,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2018,Total,2799,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,Dacoity/Robbery,203,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,All Thefts,2172,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,Molestation,14,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,Other IPC,37,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2019,Total,2427,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,Dacoity/Robbery,40,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,All Thefts,579,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,Molestation,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,Other IPC,12,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2020,Total,632,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,Dacoity/Robbery,37,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,All Thefts,599,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,Molestation,3,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,Other IPC,15,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2021,Total,654,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,Dacoity/Robbery,41,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,All Thefts,989,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,Molestation,8,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,Other IPC,12,praja_mumbai_policing_report.pdf,37,38,Table 42
+Dadar,2022,Total,1051,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,Dacoity/Robbery,84,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,All Thefts,3134,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,Molestation,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,Other IPC,53,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2017,Total,3279,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,Dacoity/Robbery,201,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,All Thefts,5043,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,Molestation,11,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,Other IPC,69,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2018,Total,5326,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,Dacoity/Robbery,266,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,All Thefts,4112,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,Rape,3,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,Molestation,14,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,Other IPC,91,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2019,Total,4487,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,Dacoity/Robbery,48,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,All Thefts,887,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,Molestation,5,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,Other IPC,22,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2020,Total,962,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,Dacoity/Robbery,50,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,All Thefts,424,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,Molestation,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,Other IPC,14,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2021,Total,490,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,Dacoity/Robbery,48,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,All Thefts,1295,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,Molestation,9,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,Other IPC,24,praja_mumbai_policing_report.pdf,37,38,Table 42
+Kurla,2022,Total,1378,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,Dacoity/Robbery,65,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,All Thefts,1803,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,Molestation,4,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,Other IPC,10,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2017,Total,1884,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,Murder,2,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,Dacoity/Robbery,107,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,All Thefts,3177,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,Molestation,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,Other IPC,17,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2018,Total,3310,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,Dacoity/Robbery,196,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,All Thefts,2341,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,Molestation,13,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,Other IPC,38,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2019,Total,2589,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,Dacoity/Robbery,127,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,All Thefts,558,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,Molestation,4,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,Other IPC,11,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2020,Total,701,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,Murder,2,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,Dacoity/Robbery,83,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,All Thefts,315,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,Molestation,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,Other IPC,9,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2021,Total,409,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,Dacoity/Robbery,78,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,All Thefts,785,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,Molestation,4,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,Other IPC,14,praja_mumbai_policing_report.pdf,37,38,Table 42
+Wadala,2022,Total,881,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,Dacoity/Robbery,17,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,All Thefts,413,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,Molestation,8,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,Other IPC,2,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2017,Total,440,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,Dacoity/Robbery,8,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,All Thefts,475,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,Molestation,8,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,Other IPC,5,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2018,Total,496,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,Dacoity/Robbery,16,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,All Thefts,450,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,Molestation,5,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,Other IPC,6,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2019,Total,478,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,Dacoity/Robbery,4,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,All Thefts,122,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,Molestation,3,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,Other IPC,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2020,Total,130,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,Dacoity/Robbery,8,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,All Thefts,141,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,Molestation,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,Other IPC,3,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2021,Total,153,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,Dacoity/Robbery,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,All Thefts,333,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,Molestation,6,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,Other IPC,3,praja_mumbai_policing_report.pdf,37,38,Table 42
+Churchgate,2022,Total,349,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,Dacoity/Robbery,27,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,All Thefts,1616,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,Rape,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,Molestation,9,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,Other IPC,13,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2017,Total,1666,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,Dacoity/Robbery,60,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,All Thefts,2244,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,Molestation,11,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,Other IPC,12,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2018,Total,2328,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,Murder,1,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,Dacoity/Robbery,55,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,All Thefts,1645,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,Molestation,10,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,Other IPC,21,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2019,Total,1732,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,Dacoity/Robbery,16,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,All Thefts,418,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,Molestation,7,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,Other IPC,13,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2020,Total,454,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,Dacoity/Robbery,26,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,All Thefts,297,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,Rape,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,Molestation,2,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,Other IPC,16,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2021,Total,341,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,Murder,0,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,Dacoity/Robbery,22,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,All Thefts,688,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,Rape,2,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,Molestation,11,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,Other IPC,33,praja_mumbai_policing_report.pdf,37,38,Table 42
+MCT,2022,Total,756,praja_mumbai_policing_report.pdf,37,38,Table 42
+Bandra,2017,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2017,Dacoity/Robbery,15,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2017,All Thefts,1587,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2017,Rape,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2017,Molestation,4,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2017,Other IPC,14,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2017,Total,1621,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,Dacoity/Robbery,84,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,All Thefts,2735,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,Rape,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,Molestation,9,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,Other IPC,13,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2018,Total,2842,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,Murder,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,Dacoity/Robbery,91,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,All Thefts,1759,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,Molestation,6,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,Other IPC,22,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2019,Total,1879,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,Dacoity/Robbery,32,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,All Thefts,440,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,Molestation,5,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,Other IPC,12,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2020,Total,489,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,Dacoity/Robbery,30,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,All Thefts,285,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,Molestation,4,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,Other IPC,11,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2021,Total,330,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,Dacoity/Robbery,27,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,All Thefts,691,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,Molestation,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,Other IPC,17,praja_mumbai_policing_report.pdf,38,39,Table 42
+Bandra,2022,Total,736,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,Dacoity/Robbery,100,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,All Thefts,1625,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,Molestation,10,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,Other IPC,13,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2017,Total,1748,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,Dacoity/Robbery,83,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,All Thefts,2162,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,Molestation,16,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,Other IPC,22,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2018,Total,2283,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,Dacoity/Robbery,119,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,All Thefts,1929,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,Molestation,13,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,Other IPC,14,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2019,Total,2075,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,Dacoity/Robbery,33,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,All Thefts,406,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,Molestation,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,Other IPC,8,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2020,Total,448,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,Dacoity/Robbery,33,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,All Thefts,301,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,Molestation,2,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,Other IPC,15,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2021,Total,351,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,Dacoity/Robbery,30,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,All Thefts,708,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,Molestation,10,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,Other IPC,25,praja_mumbai_policing_report.pdf,38,39,Table 42
+Andheri,2022,Total,773,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,Murder,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,Dacoity/Robbery,51,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,All Thefts,3171,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,Rape,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,Molestation,4,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,Other IPC,8,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2017,Total,3236,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,Murder,2,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,Dacoity/Robbery,106,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,All Thefts,4573,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,Molestation,4,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,Other IPC,17,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2018,Total,4702,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,Dacoity/Robbery,188,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,All Thefts,2886,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,Molestation,12,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,Other IPC,31,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2019,Total,3117,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,Dacoity/Robbery,68,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,All Thefts,755,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,Rape,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,Molestation,5,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,Other IPC,5,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2020,Total,833,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,Murder,0,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,Dacoity/Robbery,56,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,All Thefts,492,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,Rape,2,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,Molestation,7,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,Other IPC,16,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2021,Total,573,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,Murder,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,Dacoity/Robbery,39,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,All Thefts,1098,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,Rape,1,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,Molestation,7,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,Other IPC,48,praja_mumbai_policing_report.pdf,38,39,Table 42
+Borivali,2022,Total,1194,praja_mumbai_policing_report.pdf,38,39,Table 42

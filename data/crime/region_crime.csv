@@ -1,0 +1,106 @@
+region,year,crime_head,cases,police_stations_in_region,source_file,page,pdf_page,table
+Central,2022,Total reported crime (all heads),14289,20,praja_mumbai_policing_report.pdf,8,9,Table 3
+East,2022,Total reported crime (all heads),11576,18,praja_mumbai_policing_report.pdf,8,9,Table 3
+North,2022,Total reported crime (all heads),15684,16,praja_mumbai_policing_report.pdf,8,9,Table 3
+South,2022,Total reported crime (all heads),9590,16,praja_mumbai_policing_report.pdf,8,9,Table 3
+West,2022,Total reported crime (all heads),18999,21,praja_mumbai_policing_report.pdf,8,9,Table 3
+Central,2021,Murder,34,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Murder,23,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Rape,115,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Rape,161,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Hurt,733,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Hurt,807,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Molestation,349,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Molestation,382,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Riots,65,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Riots,49,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Chain Snatching,41,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Chain Snatching,34,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,House Breaking (Day & Night),339,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,House Breaking (Day & Night),303,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Robbery/Dacoity,101,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Robbery/Dacoity,164,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Thefts,932,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Thefts,2824,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2021,Vehicle Stolen,624,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+Central,2022,Vehicle Stolen,544,20,praja_mumbai_policing_report.pdf,31,32,Table 31
+East,2021,Murder,43,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Murder,34,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Rape,170,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Rape,184,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Hurt,1075,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Hurt,1097,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Molestation,395,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Molestation,411,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Riots,40,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Riots,42,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Chain Snatching,35,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Chain Snatching,59,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,House Breaking (Day & Night),400,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,House Breaking (Day & Night),406,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Robbery/Dacoity,175,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Robbery/Dacoity,159,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Thefts,723,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Thefts,2221,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2021,Vehicle Stolen,692,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+East,2022,Vehicle Stolen,626,18,praja_mumbai_policing_report.pdf,32,33,Table 33
+North,2021,Murder,32,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Murder,24,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Rape,230,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Rape,246,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Hurt,1054,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Hurt,1137,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Molestation,525,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Molestation,635,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Riots,76,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Riots,73,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Chain Snatching,21,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Chain Snatching,47,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,House Breaking (Day & Night),357,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,House Breaking (Day & Night),328,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Robbery/Dacoity,147,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Robbery/Dacoity,157,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Thefts,928,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Thefts,3466,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2021,Vehicle Stolen,724,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+North,2022,Vehicle Stolen,722,16,praja_mumbai_policing_report.pdf,33,34,Table 35
+South,2021,Murder,18,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Murder,17,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Rape,44,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Rape,54,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Hurt,259,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Hurt,288,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Molestation,148,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Molestation,160,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Riots,42,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Riots,37,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Chain Snatching,7,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Chain Snatching,6,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,House Breaking (Day & Night),140,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,House Breaking (Day & Night),116,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Robbery/Dacoity,67,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Robbery/Dacoity,92,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Thefts,479,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Thefts,1582,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2021,Vehicle Stolen,214,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+South,2022,Vehicle Stolen,223,16,praja_mumbai_policing_report.pdf,34,35,Table 37
+West,2021,Murder,30,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Murder,30,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Rape,218,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Rape,256,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Hurt,1141,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Hurt,1321,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Molestation,641,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Molestation,741,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Riots,100,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Riots,81,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Chain Snatching,46,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Chain Snatching,44,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,House Breaking (Day & Night),454,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,House Breaking (Day & Night),466,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Robbery/Dacoity,237,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Robbery/Dacoity,291,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Thefts,1440,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Thefts,4702,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2021,Vehicle Stolen,1015,21,praja_mumbai_policing_report.pdf,35,36,Table 39
+West,2022,Vehicle Stolen,943,21,praja_mumbai_policing_report.pdf,35,36,Table 39

@@ -13,3 +13,7 @@ build/
 
 # Local fallback store holds real user data
 backend/src/database/db_store.json
+
+# Raw Overpass downloads (36 MB): rebuild with data/osm/fetch_osm.py
+data/osm/raw/
+__pycache__/

@@ -1,0 +1,100 @@
+zone_id,name,type,region,police_zone,lat,lng,radius_m,region_source,location_source,osm_ref
+PS-001,Colaba Police Station,police_station,South,Zone-1,18.922437,72.830983,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w207417322 'Colaba Police Station'
+PS-002,Cuffe Parade Police Station,police_station,South,Zone-1,18.911915,72.818746,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w353758584 'Cuffe Parade Police Station'
+PS-003,Azad Maidan Police Station,police_station,South,Zone-1,18.941556,72.832942,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w207376649 'Azad Maidan Police Station'
+PS-004,M.R.A. Marg Police Station,police_station,South,Zone-1,18.932531,72.83185,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n13514237453 'Mata Ramabai Ambedkar Marg Police Thaane'
+PS-005,Dongri Police Station,police_station,South,Zone-1,18.96214,72.839049,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n860348747 'Dongri Police Station'
+PS-006,Sir J.J. Marg Police Station,police_station,South,Zone-1,18.963006,72.832291,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n861239805 'Sir JJ Marg Police Station'
+PS-007,Marine Drive Police Station,police_station,South,Zone-1,18.930262,72.824346,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n1332582403 'Marine Drive Police Station'
+PS-008,Pydhonie Police Station,police_station,South,Zone- 2,18.954207,72.83204,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w207538317 'Pydhonie Police Station'
+PS-009,L.T.Marg Police Station,police_station,South,Zone- 2,18.945371,72.830331,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n605221901 'Lokmanya Tilak Road Police Station'
+PS-010,V.P.Road Police Station,police_station,South,Zone- 2,18.954317,72.817908,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Girgaon' -> n1640184992 (place/suburb)
+PS-011,Dr.D.B.Marg Police Station,police_station,South,Zone- 2,18.960821,72.817067,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n2449734722 'Badhamkar Mark Police Station'
+PS-012,Gamdevi Police Station,police_station,South,Zone- 2,18.960523,72.812359,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w39834520 'Gamdevi Police Station'
+PS-013,Malabar Hill Police Station,police_station,South,Zone- 2,18.958162,72.803366,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Malabar Hill' -> n469318604 (place/suburb)
+PS-014,Yellow Gate Police Station,police_station,South,Port - Zone,18.936651,72.839133,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Ballard Estate' -> n1640461311 (place/neighbourhood)
+PS-015,Wadala Police Station,police_station,South,Port - Zone,19.026919,72.875934,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Wadala' -> n700688007 (place/suburb)
+PS-016,Sewree Police Station,police_station,South,Port - Zone,18.99878,72.854422,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Sewri' -> n700886180 (railway/station)
+PS-017,Tardeo Police Station,police_station,Central,Zone-3,18.969526,72.814185,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w48754898 'Tardeo Police Station'
+PS-018,Nagpada Police Station,police_station,Central,Zone-3,18.96703,72.829239,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w1442619090 'Nagpada Police Station'
+PS-019,Agripada Police Station,police_station,Central,Zone-3,18.97504,72.825056,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Agripada' -> n495196949 (place/neighbourhood)
+PS-020,Byculla Police Station,police_station,Central,Zone-3,18.973278,72.833994,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w829610657 'Byculla Police Station'
+PS-021,Worli Police Station,police_station,Central,Zone-3,19.005162,72.817387,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w353810415 'Worli Police Station'
+PS-022,N.M.Joshi Marg Police Station,police_station,Central,Zone-3,18.991413,72.830977,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n5668284373 'NM Joshi Marg Police Station'
+PS-023,Bhoiwada Police Station,police_station,Central,Zone-4,19.005098,72.846061,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Bhoiwada' -> n5907308823 (place/neighbourhood)
+PS-024,Kalachowki Police Station,police_station,Central,Zone-4,18.989727,72.842885,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Kalachowki' -> w601141833 (place/neighbourhood)
+PS-025,Matunga Police Station,police_station,Central,Zone-4,19.031116,72.857879,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n5057817507 'Matunga Police Station'
+PS-026,R.A.K. Marg Police Station,police_station,Central,Zone-4,19.005253,72.853966,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Rafi Ahmed Kidwai Marg' -> w315422881 (highway/primary)
+PS-027,Sion Police Station,police_station,Central,Zone-4,19.031323,72.857588,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n4848773734 'Sion (E) Police Station'
+PS-028,Antop Hill Police Station,police_station,Central,Zone-4,19.030181,72.86695,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Antop Hill' -> n13284781018 (railway/station)
+PS-029,Wadala Truck Terminal Police Station,police_station,Central,Zone-4,19.034764,72.876743,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Wadala Truck Terminal' -> w49678854 (landuse/industrial)
+PS-030,Dadar Police Station,police_station,Central,Zone-5,19.015022,72.835454,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w354066127 'Dadar Police Station'
+PS-031,Shivaji park Police Station,police_station,Central,Zone-5,19.023262,72.840918,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w135732933 'Shivaji Park Police Station'
+PS-032,Mahim Police Station,police_station,Central,Zone-5,19.042314,72.839834,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Mahim' -> n631525426 (place/suburb)
+PS-033,Shahu Nagar Police Station,police_station,Central,Zone-5,19.038816,72.848486,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Shahu Nagar' -> n245663033 (place/neighbourhood)
+PS-034,Kurla Police Station,police_station,Central,Zone-5,19.068603,72.876583,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Kurla West' -> n1366008926 (place/suburb)
+PS-035,Vinoba Bhave Nagar Police Station,police_station,Central,Zone-5,19.071717,72.884227,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n2933183452 'VB Nagar Police Station'
+PS-036,Dharavi Police Station,police_station,Central,Zone-5,19.043266,72.8575,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w308016832 'Dharavi Police Station'
+PS-037,Chembur Police Station,police_station,East,Zone-6,19.063949,72.900825,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n3205956099 'chembur police station'
+PS-038,Nehru Nagar Police Station,police_station,East,Zone-6,19.058796,72.880543,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w627802514 'Nehru Nagar Kurla Police Station'
+PS-039,Trombay Police Station,police_station,East,Zone-6,19.038016,72.945256,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w816431603 'Trombay Police Station'
+PS-040,R.C.F. Police Station,police_station,East,Zone-6,19.04233,72.902303,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'RCF Colony' -> w152315259 (landuse/residential)
+PS-041,Deonar Police Station,police_station,East,Zone-6,19.04755,72.90519,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Deonar' -> n1366900301 (place/suburb)
+PS-042,Shivaji nagar Police Station,police_station,East,Zone-6,19.063471,72.916808,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w1457969605 'Shivajinagar Police Station'
+PS-043,Tilak Nagar Police Station,police_station,East,Zone-6,19.065286,72.895998,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n2930732807 'Tilak Nagar Police Station'
+PS-044,Chunabhatti Police Station,police_station,East,Zone-6,19.052089,72.867414,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Chunabhatti' -> n9788462267 (highway/bus_stop)
+PS-045,Mankhurd Police Station,police_station,East,Zone-6,19.048209,72.931714,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Mankhurd' -> n2629720841 (railway/station)
+PS-046,Govandi Police Station,police_station,East,Zone-6,19.048682,72.917545,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w179915833 'Govandi Police station'
+PS-047,Ghatkopar Police Station,police_station,East,Zone-7,19.089744,72.904803,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Ghatkopar West' -> n1640260030 (place/suburb)
+PS-048,Pant Nagar Police Station,police_station,East,Zone-7,19.08333,72.911504,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Pant Nagar' -> n12311758580 (place/neighbourhood)
+PS-049,Vikhroli Police Station,police_station,East,Zone-7,19.118719,72.937325,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n3602876220 'Vikhroli Police Station'
+PS-050,Kanjurmarg Police Station,police_station,East,Zone-7,19.129803,72.937256,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n8730298196 'Kanjurmarg Police Station'
+PS-051,Navghar Police Station,police_station,East,Zone-7,19.169432,72.959337,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Navghar Mulund' -> w1525079266 (highway/tertiary)
+PS-052,Bhandup Police Station,police_station,East,Zone-7,19.15071,72.937768,1500,Praja Annexure 3 (printed p.39),approx (OSM item named after station),OSM n4644026854 'Bhandup Police Station'
+PS-053,Mulund Police Station,police_station,East,Zone-7,19.177298,72.951694,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w317222141 'Mulund Police Station'
+PS-054,Parksite Police Station,police_station,East,Zone-7,19.105147,72.912896,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Parksite' -> n4425991294 (highway/bus_stop)
+PS-055,Vakola Police Station,police_station,West,Zone-8,19.079858,72.847137,1500,Praja Annexure 3 (printed p.39),approx (OSM item named after station),OSM n9741160315 'Vakola Police Station'
+PS-056,Vile Parle Police Station,police_station,West,Zone-8,19.09991,72.844004,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Vile Parle' -> n2630075010 (railway/station)
+PS-057,Kherwadi Police Station,police_station,West,Zone-8,19.065945,72.850183,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w1149824750 'Kherwadi Police Station'
+PS-058,B.K.C. Police Station,police_station,West,Zone-8,19.064515,72.860341,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n5506320530 'BKC Police Station'
+PS-060,Sahar Police Station,police_station,West,Zone-8,19.10068,72.86693,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Sahar Village' -> n1640851799 (place/neighbourhood)
+PS-061,Airport Police Station,police_station,West,Zone-8,19.090138,72.863822,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Chhatrapati Shivaji Maharaj International Airport' -> w22826676 (aeroway/aerodrome)
+PS-062,Bandra Police Station,police_station,West,Zone-9,19.05591,72.83574,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w1334676842 'Bandra Police Station'
+PS-063,Khar Police Station,police_station,West,Zone-9,19.072887,72.837653,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n9730701801 'Khar Police Station'
+PS-064,Santacruz Police Station,police_station,West,Zone-9,19.084142,72.835066,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w196092411 'Santacruz Police Station'
+PS-065,Juhu Police Station,police_station,West,Zone-9,19.103166,72.832712,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n10296626442 'Juhu Police Station'
+PS-066,D.N. Nagar Police Station,police_station,West,Zone-9,19.122585,72.83,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n1697431324 'D.N. Nagar Police Station'
+PS-067,Versova Police Station,police_station,West,Zone-9,19.142974,72.804488,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n5614984680 'Versova Police Station'
+PS-068,Oshiwara Police Station,police_station,West,Zone-9,19.147603,72.831663,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w417320262 'Oshiwara Police Station'
+PS-069,Amboli Police Station,police_station,West,Zone-9,19.132229,72.849859,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Amboli' -> w486561069 (highway/tertiary)
+PS-070,Meghwadi Police Station,police_station,West,Zone-10,19.142934,72.855207,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Jogeshwari East' -> n5220954743 (railway/stop)
+PS-071,Sakinaka Police Station,police_station,West,Zone-10,19.109987,72.895655,1500,Praja Annexure 3 (printed p.39),approx (OSM item named after station),OSM w353149771 'Saki Naka Police Station'
+PS-072,Powai Police Station,police_station,West,Zone-10,19.119633,72.899403,1500,Praja Annexure 3 (printed p.39),approx (OSM item named after station),OSM w353190678 'Powai Police Station'
+PS-073,M.I.D.C. Police Station,police_station,West,Zone-10,19.111252,72.866086,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'MIDC Andheri East' -> n4364302047 (tourism/hostel)
+PS-074,Andheri Police Station,police_station,West,Zone-10,19.120393,72.848475,1500,Praja Annexure 3 (printed p.39),approx (OSM item named after station),OSM w353376339 'Andheri East Police Station / Police Quarters'
+PS-075,Jogeshwari Police Station,police_station,West,Zone-10,19.139567,72.855065,1500,Praja Annexure 3 (printed p.39),approx (OSM item named after station),OSM n14213578569 'Jogeshwari Police Station'
+PS-076,Bangur Nagar Police Station,police_station,North,Zone-11,19.175242,72.831932,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w1523903435 'Bangur Nagar Link Road Police Station'
+PS-077,Goregaon Police Station,police_station,North,Zone-11,19.157315,72.84547,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w621696888 'Goregaon Police Station'
+PS-078,Malad Police Station,police_station,North,Zone-11,19.183497,72.844506,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n8170852418 'Malad Police Station'
+PS-079,Malvani Police Station,police_station,North,Zone-11,19.181422,72.819133,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Malvani' -> w123257638 (landuse/industrial)
+PS-080,Borivali Police Station,police_station,North,Zone-11,19.229555,72.855933,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM w312763210 'Borivali Police Station'
+PS-081,Kandivali Police Station,police_station,North,Zone-11,19.209583,72.85014,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n5116459526 'Kandivali Police Station'
+PS-082,Charkop Police Station,police_station,North,Zone-11,19.214119,72.825865,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Charkop' -> n1375170587 (place/suburb)
+PS-083,M.H.B. Colony Police Station,police_station,North,Zone-11,19.229813,72.847138,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Borivali West' -> n702054649 (amenity/hospital)
+PS-084,Gorai Police Station,police_station,North,Zone-11,19.228375,72.825866,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Gorai' -> n12871650510 (place/quarter)
+PS-085,Vanrai Police Station,police_station,North,Zone-12,19.154289,72.857126,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Vanrai' -> n626537216 (highway/bus_stop)
+PS-086,Dindoshi Police Station,police_station,North,Zone-12,19.178949,72.857733,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n2308138695 'Dindoshi Police station'
+PS-087,Kurar Police Station,police_station,North,Zone-12,19.186022,72.856318,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Malad East' -> n1640203468 (place/suburb)
+PS-088,Samta Nagar Police Station,police_station,North,Zone-12,19.199839,72.861415,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n5667043327 'Samatanagar Police Station'
+PS-089,Kasturba Marg Police Station,police_station,North,Zone-12,19.23045,72.862992,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Kasturba Road Borivali' -> n7076379938 (amenity/hospital)
+PS-090,Dahisar Police Station,police_station,North,Zone-12,19.249357,72.85963,1500,Praja Annexure 3 (printed p.39),"approx (area centre, Nominatim)",Nominatim 'Dahisar' -> n213030669 (railway/station)
+PS-091,Aarey Police Station,police_station,North,Zone-12,19.166485,72.854382,1500,Praja Annexure 3 (printed p.39),exact (OSM police station),OSM n985121037 'Aarey Police Station'
+RS-01,CST railway station,railway_station,South,,18.940493,72.835786,500,nearest (Azad Maidan Police Station),exact (OSM railway station),OSM n12176277888 'Mumbai CSMT'
+RS-02,Dadar railway station,railway_station,Central,,19.019227,72.842848,500,nearest (Shivaji park Police Station),exact (OSM railway station),OSM n2630075004 'Dadar'
+RS-03,Kurla railway station,railway_station,Central,,19.06528,72.87938,500,nearest (Kurla Police Station),exact (OSM railway station),OSM n2663447640 'Kurla'
+RS-04,Wadala railway station,railway_station,Central,,19.016068,72.858944,500,nearest (R.A.K. Marg Police Station),exact (Nominatim railway station),Nominatim 'Wadala Road' -> n7510862065 (railway/stop)
+RS-05,Churchgate railway station,railway_station,South,,18.93548,72.827174,500,nearest (M.R.A. Marg Police Station),exact (OSM railway station),OSM n4260136290 'Churchgate'
+RS-06,MCT railway station,railway_station,Central,,18.969586,72.819315,500,nearest (Tardeo Police Station),exact (OSM railway station),OSM n2630075008 'Mumbai Central'
+RS-07,Bandra railway station,railway_station,West,,19.054979,72.84022,500,nearest (Bandra Police Station),exact (OSM railway station),OSM n2630075000 'Bandra'
+RS-08,Andheri railway station,railway_station,West,,19.119698,72.84642,500,nearest (Andheri Police Station),exact (OSM railway station),OSM n5696928866 'Andheri'
+RS-09,Borivali railway station,railway_station,North,,19.229068,72.857363,500,nearest (Borivali Police Station),exact (OSM railway station),OSM n3347009325 'Borivali'
