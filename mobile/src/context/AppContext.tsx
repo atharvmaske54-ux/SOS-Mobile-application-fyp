@@ -172,6 +172,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const manualSosInFlightRef = useRef(false);
   const [manualSosLoading, setManualSosLoading] = useState(false);
   const proximityWatcherRef = useRef<Location.LocationSubscription | null>(null);
+  const proximityStartingRef = useRef(false);
 
   const liveSharingEndTime = liveSharingSession ? new Date(liveSharingSession.expiresAt).getTime() : null;
   const liveSharingLink = liveSharingSession?.trackingUrl ?? null;
@@ -1258,8 +1259,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const startProximityWatcher = useCallback(async () => {
+    // Only one start at a time, so two quick calls cannot leave two watchers running.
+    if (proximityStartingRef.current) return;
     stopProximityWatcher();
     if (authStatus !== 'signedIn' || AppState.currentState !== 'active') return;
+    proximityStartingRef.current = true;
     try {
       const perm = await Location.getForegroundPermissionsAsync();
       if (!perm.granted) return;
@@ -1274,7 +1278,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               { latitude: pos.coords.latitude, longitude: pos.coords.longitude },
               zonesRes.data
             );
-            if (created.length > 0) {
+            // Never show a popup while the app is in the background (Android crashes with BadTokenException).
+            if (created.length > 0 && AppState.currentState === 'active') {
               const first = created[0];
               Alert.alert(
                 `${first.riskLevel} risk area nearby`,
@@ -1286,6 +1291,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     } catch {
       // Ignore foreground watcher failures so core SOS/UI never breaks.
+    } finally {
+      proximityStartingRef.current = false;
     }
   }, [authStatus, stopProximityWatcher]);
 
@@ -1295,11 +1302,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else {
       stopProximityWatcher();
     }
+    // expo-location already pauses watchers in the background and resumes them on return, so we do
+    // NOT stop/start ours on every app switch: doing that at the same moment as Android's own pause
+    // crashed the app (ConcurrentModificationException). We only start it if it is not running yet,
+    // e.g. the user has just allowed location in phone Settings.
     const sub = AppState.addEventListener('change', state => {
-      if (state === 'active' && authStatus === 'signedIn') {
+      if (state === 'active' && authStatus === 'signedIn' && !proximityWatcherRef.current) {
         void startProximityWatcher();
-      } else if (state !== 'active') {
-        stopProximityWatcher();
       }
     });
     return () => {

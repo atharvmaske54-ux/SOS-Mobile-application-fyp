@@ -13,8 +13,12 @@ export type LiveLocation =
 export function useLiveLocation() {
   const [location, setLocation] = useState<LiveLocation>({ status: 'loading' });
   const subscription = useRef<Location.LocationSubscription | null>(null);
+  const starting = useRef(false); // only one start at a time
+  const mounted = useRef(true);
 
   const start = useCallback(async () => {
+    if (starting.current) return;
+    starting.current = true;
     subscription.current?.remove();
     subscription.current = null;
     try {
@@ -33,28 +37,39 @@ export function useLiveLocation() {
           if (!gotPreciseFix) setLocation({ status: 'ready', coords: { latitude: pos.coords.latitude, longitude: pos.coords.longitude } });
         })
         .catch(() => {});
-      subscription.current = await Location.watchPositionAsync(
+      const watcher = await Location.watchPositionAsync(
         { accuracy: Location.Accuracy.High, distanceInterval: 10, timeInterval: 5000 },
         pos => {
           gotPreciseFix = true;
           setLocation({ status: 'ready', coords: { latitude: pos.coords.latitude, longitude: pos.coords.longitude } });
         }
       );
+      // The screen may have closed while we were waiting: then stop the watcher straight away.
+      if (mounted.current) subscription.current = watcher;
+      else watcher.remove();
     } catch {
       setLocation({ status: 'error', message: "Couldn't get your location. Tap to try again." });
+    } finally {
+      starting.current = false;
     }
   }, []);
 
   useEffect(() => {
+    mounted.current = true;
     // start() only sets state after awaiting the permission check, so this cannot loop.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     start();
+    // expo-location pauses and resumes the watcher itself when the app goes to the background.
+    // Restarting it on every return crashed the app (ConcurrentModificationException), so we only
+    // start again when no watcher is running, e.g. after the user turned location on in Settings.
     const sub = AppState.addEventListener('change', s => {
-      if (s === 'active') start();
+      if (s === 'active' && !subscription.current) start();
     });
     return () => {
+      mounted.current = false;
       sub.remove();
       subscription.current?.remove();
+      subscription.current = null;
     };
   }, [start]);
 

@@ -1,0 +1,37 @@
+diff --git a/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt b/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt
+index b286ea2..bca6393 100644
+--- a/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt
++++ b/node_modules/expo-location/android/src/main/java/expo/modules/location/LocationModule.kt
+@@ -65,6 +65,7 @@ import expo.modules.location.records.ReverseGeocodeResponse
+ import expo.modules.location.taskConsumers.GeofencingTaskConsumer
+ import expo.modules.location.taskConsumers.LocationTaskConsumer
+ import java.util.Locale
++import java.util.concurrent.ConcurrentHashMap
+ import kotlin.coroutines.resume
+ import kotlin.coroutines.resumeWithException
+ import kotlin.coroutines.suspendCoroutine
+@@ -72,8 +73,10 @@ import kotlin.math.abs
+ 
+ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+   private var mGeofield: GeomagneticField? = null
+-  private val mLocationCallbacks = HashMap<Int, LocationCallback>()
+-  private val mLocationRequests = HashMap<Int, LocationRequest>()
++  // GuardianX patch: thread-safe maps. The app pausing (main thread) and JS adding/removing a
++  // watcher (module thread) touched a plain HashMap at once -> ConcurrentModificationException crash.
++  private val mLocationCallbacks = ConcurrentHashMap<Int, LocationCallback>()
++  private val mLocationRequests = ConcurrentHashMap<Int, LocationRequest>()
+   private var mPendingLocationRequests = ArrayList<LocationActivityResultListener>()
+   private lateinit var mContext: Context
+   private lateinit var mSensorManager: SensorManager
+@@ -740,8 +743,9 @@ class LocationModule : Module(), SensorEventListener, ActivityEventListener {
+ 
+   private fun resumeLocationUpdates() {
+     for (requestId in mLocationCallbacks.keys) {
+-      val locationCallback = mLocationCallbacks[requestId] ?: return
+-      val locationRequest = mLocationRequests[requestId] ?: return
++      // GuardianX patch: skip a watcher removed meanwhile instead of stopping the whole resume loop.
++      val locationCallback = mLocationCallbacks[requestId] ?: continue
++      val locationRequest = mLocationRequests[requestId] ?: continue
+       try {
+         mLocationProvider.requestLocationUpdates(locationRequest, locationCallback, Looper.myLooper())
+       } catch (e: SecurityException) {
