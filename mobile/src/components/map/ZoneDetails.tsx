@@ -14,7 +14,7 @@ export function ZoneDetails({ zone, onClose }: { zone: RiskZone | null; onClose:
   const tint = riskColors[zone.riskLevel];
 
   const rows: [string, string][] = [
-    ['Weighted crime (W)', `${zone.weightedCrime}  (city average ${zone.cityAverageW})`],
+    ['Weighted crime (W)', `${zone.weightedCrime}  (average ${zone.cityAverageW})`],
     ['Crime score', `${zone.crimeScore} / 100`],
     ['Surroundings score', `${zone.surroundingsScore} / 100`],
     ['0.7 × crime + 0.3 × surroundings', `${zone.baseScore}`],
@@ -32,7 +32,8 @@ export function ZoneDetails({ zone, onClose }: { zone: RiskZone | null; onClose:
             </Text>
             <Badge label={zone.riskLevel} color={tint.color} background={tint.bg} />
           </View>
-          {zone.policeStation ? <Text style={{ color: colors.textSecondary, fontSize: fontSize.small, marginBottom: spacing.md }}>{zone.policeStation}</Text> : null}
+          {zone.policeStation ? <Text style={{ color: colors.textSecondary, fontSize: fontSize.small, marginBottom: zone.reason ? spacing.xs : spacing.md }}>{zone.policeStation}</Text> : null}
+          {zone.reason ? <Text style={{ color: colors.text, fontSize: fontSize.small, marginBottom: spacing.md }}>{zone.reason}</Text> : null}
 
           {rows.map(([label, value]) => (
             <View key={label} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: spacing.xs, borderBottomWidth: 1, borderBottomColor: colors.border, gap: spacing.sm }}>
@@ -47,6 +48,12 @@ export function ZoneDetails({ zone, onClose }: { zone: RiskZone | null; onClose:
             </Text>
           ) : zone.source ? (
             <Text style={{ color: colors.textSecondary, fontSize: fontSize.caption, marginTop: spacing.sm }}>Source: {zone.source}</Text>
+          ) : null}
+          {/* Our rule: label anything approximate. Some zone centres are an area centre, not the station itself. */}
+          {zone.locationSource?.startsWith('approx') ? (
+            <Text style={{ color: colors.textSecondary, fontSize: fontSize.caption, marginTop: spacing.xs }}>
+              Zone location is approximate ({zone.locationSource.replace(/^approx \(|\)$/g, '')}).
+            </Text>
           ) : null}
 
           <AppButton title="Close" variant="secondary" size="medium" onPress={onClose} style={{ marginTop: spacing.md }} />

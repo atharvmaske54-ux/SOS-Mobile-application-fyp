@@ -297,6 +297,10 @@ function printReport({ scored, trend, regions, railway }) {
   const line = z => `  ${z.zoneId.padEnd(7)} ${z.name.slice(0, 34).padEnd(34)} ${z.region.padEnd(8)} crime ${String(z.crimeScore).padStart(3)}  surr ${String(z.surroundingsScore).padStart(3)}  risk ${String(z.riskScore).padStart(3)} ${z.riskLevel.padEnd(8)} ${z.reason}`;
   console.log(`\nAll ${sorted.length} zones by daytime risk score:`);
   sorted.forEach(z => console.log(line(z)));
+  console.log('\n10 highest:');
+  sorted.slice(0, 10).forEach(z => console.log(line(z)));
+  console.log('\n10 lowest:');
+  sorted.slice(-10).forEach(z => console.log(line(z)));
   console.log('\nLevels:', JSON.stringify(sorted.reduce((a, z) => ({ ...a, [z.riskLevel]: (a[z.riskLevel] || 0) + 1 }), {})));
 }
 

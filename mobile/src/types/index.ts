@@ -52,6 +52,10 @@ export type RiskZone = {
   riskScore: number; // 0–100, after the time factor
   riskLevel: RiskLevel;
   source?: string;
+  // Short reason, e.g. "High crime region + poorly lit roads" (real-data zones only).
+  reason?: string;
+  // e.g. "exact (OSM police station)" or "approx (area centre from Nominatim)".
+  locationSource?: string;
   // True until the zone's numbers are checked against a real source.
   isSample: boolean;
 };
