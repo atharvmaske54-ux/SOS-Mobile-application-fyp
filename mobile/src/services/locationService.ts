@@ -17,8 +17,10 @@ export async function getCurrentLocation(): Promise<LocationResult> {
       return { ok: false, reason: 'off', error: 'Turn on location on your phone.' };
     }
 
-    const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-    const coords = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+    // A fresh GPS fix can take forever indoors, which left Home and Settings stuck on
+    // "Detecting location…". Use the recent last-known position, else a fresh fix capped at 10 s.
+    const coords = await getFastPosition({ maxAgeMs: 2 * 60 * 1000, timeoutMs: 10000 });
+    if (!coords) return { ok: false, reason: 'error', error: "Couldn't get your location. Try again outdoors." };
     return { ok: true, coords, address: await reverseGeocode(coords) };
   } catch {
     return { ok: false, reason: 'error', error: "Couldn't get your location. Try again outdoors." };
@@ -64,7 +66,8 @@ export async function getFastPosition({ maxAgeMs = 2 * 60 * 1000, timeoutMs = 40
 // "Area, City" from coordinates; falls back to the raw coordinates when offline.
 export async function reverseGeocode(coords: LatLng): Promise<string> {
   try {
-    const [place] = await Location.reverseGeocodeAsync(coords);
+    // The phone's address lookup can hang with a weak connection: give it at most 5 s.
+    const [place] = await withTimeout(Location.reverseGeocodeAsync(coords), 5000, [] as Location.LocationGeocodedAddress[]);
     const parts = [place?.district || place?.name || place?.street, place?.city || place?.subregion].filter(Boolean);
     if (parts.length) return parts.join(', ');
   } catch {}
