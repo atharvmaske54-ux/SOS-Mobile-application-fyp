@@ -1,8 +1,8 @@
 import * as Location from 'expo-location';
-import * as SMS from 'expo-sms';
 import { EmergencyContact, LatLng, ServiceResult, SosSession } from '../types';
 import { apiRequest } from './api';
 import { getFastPosition, reverseGeocode, withTimeout } from './locationService';
+import { openSmsComposer } from './smsService';
 
 export type LatestLocationInfo = {
   coords: LatLng | null;
@@ -76,20 +76,16 @@ export async function dispatchEmergencySOS(options: {
   let smsAttempted = false;
   if (options.contacts.length > 0) {
     try {
-      const isAvailable = await SMS.isAvailableAsync();
-      if (isAvailable) {
-        const message =
-          options.mode === 'timer_expired'
-            ? `EMERGENCY! My Safety Check-In timer expired without confirmation. My latest location: ${location.mapsLink}`
-            : options.mode === 'voice'
-              ? `EMERGENCY VOICE SOS! I triggered my emergency voice phrase. My current location: ${location.mapsLink}`
-              : `EMERGENCY! I need help. My current location: ${location.mapsLink}`;
-        await SMS.sendSMSAsync(
-          options.contacts.map(c => c.phone),
-          message
-        );
-        smsAttempted = true;
-      }
+      const message =
+        options.mode === 'timer_expired'
+          ? `EMERGENCY! My Safety Check-In timer expired without confirmation. My latest location: ${location.mapsLink}`
+          : options.mode === 'voice'
+            ? `EMERGENCY VOICE SOS! I triggered my emergency voice phrase. My current location: ${location.mapsLink}`
+            : `EMERGENCY! I need help. My current location: ${location.mapsLink}`;
+      // Opens the messaging app (with a fallback). It answers within a few seconds, so SOS
+      // never hangs waiting for the user to come back from the messaging app.
+      const sms = await openSmsComposer(options.contacts.map(c => c.phone), message);
+      smsAttempted = sms.ok;
     } catch {
       // Keep going so backend SOS status is still reported cleanly.
     }

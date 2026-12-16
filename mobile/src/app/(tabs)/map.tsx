@@ -24,11 +24,8 @@ import { recordProximityRiskAlerts } from "../../services/alertHistoryService";
 import { getFastPosition } from "../../services/locationService";
 import { useRiskZones } from "../../hooks/useRiskZones";
 import { useTheme, useThemedStyles } from "../../hooks/useTheme";
-import {
-  getSafeRoutes,
-  openInGoogleMaps,
-  searchPlaces,
-} from "../../services/routingService";
+import { setNavigationTrip } from "../../services/navigationTrip";
+import { getSafeRoutes, searchPlaces } from "../../services/routingService";
 import { Place, RiskLevel, RiskZone, SafeRoute, TravelMode } from "../../types";
 import {
   fontSize,
@@ -151,13 +148,12 @@ export default function MapScreen() {
     setSearch({ status: "idle" });
   };
 
-  const start = async (route: SafeRoute) => {
-    const opened = await openInGoogleMaps(route, mode);
-    if (!opened)
-      Alert.alert(
-        "Cannot open Google Maps",
-        "Install or enable Google Maps to start navigation.",
-      );
+  // Opens in-app turn-by-turn navigation for the chosen route.
+  // (Google Maps is still available from the ⋮ menu on the Navigation screen.)
+  const start = (route: SafeRoute) => {
+    if (!destination) return;
+    setNavigationTrip({ route, destination, mode });
+    router.push("/navigate");
   };
 
   const routeList = routes.status === "done" ? routes.routes : [];

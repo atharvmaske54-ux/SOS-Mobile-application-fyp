@@ -52,7 +52,7 @@ export function RouteCard({ route, selected, onSelect, onStart }: Props) {
         {selected ? <Text style={{ fontSize: fontSize.small, color: colors.text, marginTop: spacing.sm, lineHeight: 20 }}>{route.explanation}</Text> : null}
       </Pressable>
 
-      {selected ? <AppButton title="Start in Google Maps" icon="location-arrow" size="medium" onPress={onStart} style={{ marginTop: spacing.sm }} /> : null}
+      {selected ? <AppButton title="Start" icon="location-arrow" size="medium" onPress={onStart} style={{ marginTop: spacing.sm }} /> : null}
     </View>
   );
 }

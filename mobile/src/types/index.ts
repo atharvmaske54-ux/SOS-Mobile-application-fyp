@@ -76,6 +76,18 @@ export type SafeRoute = {
   via?: LatLng;
   // Rule-based text; replaced by the Gemini explanation when that succeeds (Phase 6).
   explanation: string;
+  // Turn-by-turn steps from OSRM (steps=true), used by the in-app Navigation screen.
+  steps?: NavStep[];
+};
+
+// One OSRM manoeuvre, e.g. { type: 'turn', modifier: 'left', name: 'MG Road' }.
+export type NavStep = {
+  type: string;
+  modifier: string;
+  name: string;
+  exit?: number;
+  distanceM: number;
+  location: LatLng;
 };
 
 export type Place = LatLng & { id: string; name: string; address: string };

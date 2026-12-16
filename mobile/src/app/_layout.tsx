@@ -59,6 +59,7 @@ function InnerLayout() {
         <Stack.Screen name="check-in" options={{ ...header, title: 'Safety Check-In' }} />
         <Stack.Screen name="share-location" options={{ ...header, title: 'Live Location' }} />
         <Stack.Screen name="journey" options={{ ...header, title: 'Journey Monitor' }} />
+        <Stack.Screen name="navigate" options={{ headerShown: false, gestureEnabled: false }} />
       </Stack>
       {/* The assistant is only for logged-in users, never over the login screens, and not on the
           Map tab, Group tab or Incoming Call screen where its floating button would cover action buttons. */}

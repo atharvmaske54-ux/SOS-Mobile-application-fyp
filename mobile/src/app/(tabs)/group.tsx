@@ -1,13 +1,13 @@
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import * as SMS from 'expo-sms';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppContext } from '../../context/AppContext';
 import { useTheme, useThemedStyles } from '../../hooks/useTheme';
 import { fontSize, fontWeight, layout, Palette, radius, Shadows, spacing } from '../../constants/theme';
 import { getFastPosition } from '../../services/locationService';
+import { openSmsComposer } from '../../services/smsService';
 
 export default function GroupScreen() {
   const styles = useThemedStyles(makeStyles);
@@ -57,12 +57,9 @@ export default function GroupScreen() {
       const message = `GROUP UPDATE: I am safe and checking in with my trusted contacts.${locationMsg}`;
       const phoneNumbers = contacts.map(c => c.phone);
 
-      const isAvailable = await SMS.isAvailableAsync();
-      if (isAvailable) {
-        await SMS.sendSMSAsync(phoneNumbers, message);
-      } else {
-        Alert.alert('SMS Unavailable', 'SMS is not available on this device.');
-      }
+      // Opens the messaging app (with a fallback) and always reports if it could not.
+      const result = await openSmsComposer(phoneNumbers, message);
+      if (!result.ok) Alert.alert('SMS not sent', result.error);
     } catch {
       Alert.alert('Error', 'Failed to prepare the group SMS.');
     }
@@ -96,7 +93,7 @@ export default function GroupScreen() {
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Contact Roster</Text>        <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>Contact Roster</Text>
+        <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>Contact Roster</Text>
 
         {contacts.length === 0 ? (
           <View style={styles.emptyWrap}>

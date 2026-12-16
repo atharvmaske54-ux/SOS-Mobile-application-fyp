@@ -1,5 +1,5 @@
 import { Linking } from 'react-native';
-import { LatLng, Place, RiskZone, SafeRoute, ServiceResult, TravelMode } from '../types';
+import { LatLng, NavStep, Place, RiskZone, SafeRoute, ServiceResult, TravelMode } from '../types';
 import { USE_MOCK } from '../config';
 import { detourPoints, distanceMeters, evaluateRoute, rankRoutes } from '../logic/riskEngine';
 import { apiRequest } from './api';
@@ -54,16 +54,35 @@ const OSRM_URL: Record<TravelMode, string> = {
 
 async function fetchOsrm(stops: LatLng[], mode: TravelMode, alternatives: boolean) {
   const coords = stops.map(p => `${p.longitude},${p.latitude}`).join(';');
-  const res = await fetch(`${OSRM_URL[mode]}/${coords}?alternatives=${alternatives ? 3 : 'false'}&overview=full&geometries=geojson`, {
+  const res = await fetch(`${OSRM_URL[mode]}/${coords}?alternatives=${alternatives ? 3 : 'false'}&overview=full&geometries=geojson&steps=true`, {
     signal: AbortSignal.timeout(12000),
   }).catch(() => null);
   const data = res ? await res.json().catch(() => null) : null;
   if (!data || data.code !== 'Ok') throw new Error(data?.code === 'NoRoute' ? 'No route found between these places.' : 'The routing service is not available right now.');
-  return (data.routes as { geometry: { coordinates: [number, number][] }; distance: number; duration: number }[]).map(r => ({
+  return (data.routes as { geometry: { coordinates: [number, number][] }; distance: number; duration: number; legs?: OsrmLeg[] }[]).map(r => ({
     coordinates: r.geometry.coordinates.map(([longitude, latitude]) => ({ latitude, longitude })),
     distanceKm: Math.round(r.distance / 10) / 100,
     durationMin: Math.max(1, Math.round(r.duration / 60)),
+    steps: osrmSteps(r.legs ?? []),
   }));
+}
+
+type OsrmLeg = { steps?: { distance: number; name?: string; maneuver: { type: string; modifier?: string; exit?: number; location: [number, number] } }[] };
+
+// Same as backend safeRouting.js#osrmSteps: one flat step list; the stop at a detour point is dropped.
+function osrmSteps(legs: OsrmLeg[]): NavStep[] {
+  return legs.flatMap((leg, legIndex) =>
+    (leg.steps ?? [])
+      .filter(s => !(s.maneuver.type === 'arrive' && legIndex < legs.length - 1) && !(s.maneuver.type === 'depart' && legIndex > 0))
+      .map(s => ({
+        type: s.maneuver.type,
+        modifier: s.maneuver.modifier ?? '',
+        name: s.name ?? '',
+        exit: s.maneuver.exit,
+        distanceM: Math.round(s.distance),
+        location: { latitude: s.maneuver.location[1], longitude: s.maneuver.location[0] },
+      })),
+  );
 }
 
 async function calculateLocally(origin: LatLng, destination: LatLng, mode: TravelMode, zones: RiskZone[]) {

@@ -120,7 +120,8 @@ function explainRoute(route, all, safest, fastest) {
 async function fetchOsrmRoutes(stops, mode, alternatives) {
   const base = OSRM_URL[mode] || OSRM_URL.walking;
   const coords = stops.map(p => `${p.longitude},${p.latitude}`).join(';');
-  const url = `${base}/${coords}?alternatives=${alternatives ? MAX_ROUTES : 'false'}&overview=full&geometries=geojson`;
+  // steps=true also returns the turn-by-turn instructions used by in-app navigation.
+  const url = `${base}/${coords}?alternatives=${alternatives ? MAX_ROUTES : 'false'}&overview=full&geometries=geojson&steps=true`;
   const res = await fetch(url, { headers: { 'User-Agent': 'GuardianX-student-project/1.0' }, signal: AbortSignal.timeout(12000) });
   const data = await res.json().catch(() => null);
   if (!res.ok || !data || data.code !== 'Ok') {
@@ -132,7 +133,32 @@ async function fetchOsrmRoutes(stops, mode, alternatives) {
     coordinates: r.geometry.coordinates.map(([longitude, latitude]) => ({ latitude, longitude })),
     distanceKm: Math.round(r.distance / 10) / 100,
     durationMin: Math.max(1, Math.round(r.duration / 60)),
+    steps: osrmSteps(r.legs || []),
   }));
+}
+
+// Turns OSRM's legs into one flat list of navigation steps. A detour route has two legs
+// (start → detour point → destination); the "arrive" and "depart" at the detour point are
+// dropped, because the user does not stop there.
+function osrmSteps(legs) {
+  const steps = [];
+  legs.forEach((leg, legIndex) => {
+    for (const s of leg.steps || []) {
+      const type = s.maneuver?.type;
+      if (type === 'arrive' && legIndex < legs.length - 1) continue;
+      if (type === 'depart' && legIndex > 0) continue;
+      const [longitude, latitude] = s.maneuver.location;
+      steps.push({
+        type,                                   // e.g. depart, turn, roundabout, arrive
+        modifier: s.maneuver.modifier || '',    // e.g. left, slight right, straight
+        name: s.name || '',                     // street name ('' if the road has no name)
+        exit: s.maneuver.exit,                  // roundabout exit number, if any
+        distanceM: Math.round(s.distance),      // length of this step, in metres
+        location: { latitude, longitude },      // where the manoeuvre happens
+      });
+    }
+  });
+  return steps;
 }
 
 // Two points beside a zone, on either side of the straight start→destination line,
