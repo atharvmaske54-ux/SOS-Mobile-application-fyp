@@ -13,11 +13,16 @@ export type LocationResult =
 // 46 s on a real phone, which made the screen blink, lagged the app and grew memory until
 // Android killed it. So: always CHECK first (no pop-up); only ASK when it is missing, Android
 // still allows asking, and `ask` is true (a user action), never on an automatic reload.
+// Every step has a time limit: on the faulty phones a permission call could hang forever,
+// which left Home stuck on "Detecting location…".
 export async function ensureLocationPermission(ask: boolean): Promise<boolean> {
-  const current = await Location.getForegroundPermissionsAsync();
+  const current = await withTimeout(Location.getForegroundPermissionsAsync(), 5000, null);
+  if (!current) return false;
   if (current.granted) return true;
   if (!ask || !current.canAskAgain) return false;
-  return (await Location.requestForegroundPermissionsAsync()).granted;
+  // 60 s: enough time for the user to read the pop-up and tap Allow.
+  const asked = await withTimeout(Location.requestForegroundPermissionsAsync(), 60000, null);
+  return asked?.granted === true;
 }
 
 // Gets permission if needed (only asks when `ask` is true), then returns the current position
@@ -27,7 +32,7 @@ export async function getCurrentLocation({ ask = true }: { ask?: boolean } = {})
     if (!(await ensureLocationPermission(ask))) {
       return { ok: false, reason: 'denied', error: 'Location permission is off.' };
     }
-    if (!(await Location.hasServicesEnabledAsync())) {
+    if (!(await withTimeout(Location.hasServicesEnabledAsync(), 5000, true))) {
       return { ok: false, reason: 'off', error: 'Turn on location on your phone.' };
     }
 
@@ -66,7 +71,7 @@ export async function getFastPosition({ maxAgeMs = 2 * 60 * 1000, timeoutMs = 40
   const toLatLng = (pos: Location.LocationObject | null): LatLng | null =>
     pos ? { latitude: pos.coords.latitude, longitude: pos.coords.longitude } : null;
 
-  const last = await Location.getLastKnownPositionAsync().catch(() => null);
+  const last = await withTimeout(Location.getLastKnownPositionAsync(), 3000, null);
   if (last && Date.now() - last.timestamp <= maxAgeMs) return toLatLng(last);
 
   const fresh = await withTimeout(

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import * as Location from 'expo-location';
 import { LatLng } from '../types';
-import { ensureLocationPermission } from '../services/locationService';
+import { ensureLocationPermission, withTimeout } from '../services/locationService';
 
 export type LiveLocation =
   | { status: 'loading' }
@@ -26,9 +26,9 @@ export function useLiveLocation() {
     subscription.current = null;
     try {
       if (!(await ensureLocationPermission(ask))) return setLocation({ status: 'denied', message: 'GuardianX is not allowed to use location. Tap to allow it in Settings.' });
-      if (!(await Location.hasServicesEnabledAsync())) return setLocation({ status: 'off', message: 'Location is turned off. Tap to turn it on.' });
+      if (!(await withTimeout(Location.hasServicesEnabledAsync(), 5000, true))) return setLocation({ status: 'off', message: 'Location is turned off. Tap to turn it on.' });
       // Show the phone's last known position at once (no GPS wait); the watch below refines it.
-      const last = await Location.getLastKnownPositionAsync().catch(() => null);
+      const last = await withTimeout(Location.getLastKnownPositionAsync(), 3000, null);
       if (last) setLocation({ status: 'ready', coords: { latitude: last.coords.latitude, longitude: last.coords.longitude } });
       // Backup: indoors a high-accuracy satellite fix may never arrive, which left the Map and
       // Nearby screens stuck. A Wi-Fi/mobile-network position usually arrives within seconds.
