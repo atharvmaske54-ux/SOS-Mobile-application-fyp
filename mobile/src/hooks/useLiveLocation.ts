@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import * as Location from 'expo-location';
 import { LatLng } from '../types';
+import { ensureLocationPermission } from '../services/locationService';
 
 export type LiveLocation =
   | { status: 'loading' }
@@ -16,14 +17,15 @@ export function useLiveLocation() {
   const starting = useRef(false); // only one start at a time
   const mounted = useRef(true);
 
-  const start = useCallback(async () => {
+  // `ask` = may show the permission pop-up (first open, or the user tapped). When the app just
+  // comes back to the front we only CHECK, otherwise the pop-up could loop (see ensureLocationPermission).
+  const start = useCallback(async (ask: boolean = true) => {
     if (starting.current) return;
     starting.current = true;
     subscription.current?.remove();
     subscription.current = null;
     try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return setLocation({ status: 'denied', message: 'GuardianX is not allowed to use location. Tap to allow it in Settings.' });
+      if (!(await ensureLocationPermission(ask))) return setLocation({ status: 'denied', message: 'GuardianX is not allowed to use location. Tap to allow it in Settings.' });
       if (!(await Location.hasServicesEnabledAsync())) return setLocation({ status: 'off', message: 'Location is turned off. Tap to turn it on.' });
       // Show the phone's last known position at once (no GPS wait); the watch below refines it.
       const last = await Location.getLastKnownPositionAsync().catch(() => null);
@@ -63,7 +65,7 @@ export function useLiveLocation() {
     // Restarting it on every return crashed the app (ConcurrentModificationException), so we only
     // start again when no watcher is running, e.g. after the user turned location on in Settings.
     const sub = AppState.addEventListener('change', s => {
-      if (s === 'active' && !subscription.current) start();
+      if (s === 'active' && !subscription.current) start(false);
     });
     return () => {
       mounted.current = false;
@@ -82,10 +84,10 @@ export function useLiveLocation() {
     const id = setInterval(async () => {
       const perm = await Location.getForegroundPermissionsAsync().catch(() => null);
       const on = await Location.hasServicesEnabledAsync().catch(() => false);
-      if (perm?.granted && on) start();
+      if (perm?.granted && on) start(false);
     }, 3000);
     return () => clearInterval(id);
   }, [blocked, start]);
 
-  return { location, retry: start };
+  return { location, retry: () => start(true) };
 }

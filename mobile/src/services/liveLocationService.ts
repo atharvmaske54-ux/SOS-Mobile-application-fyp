@@ -2,6 +2,7 @@ import * as Location from 'expo-location';
 import { LatLng, LiveShareSession, ServiceResult } from '../types';
 import { LiveShareDuration, isValidLiveShareDuration } from '../logic/trackingTimers';
 import { apiRequest } from './api';
+import { ensureLocationPermission } from './locationService';
 
 export type GpsAcquireResult =
   | { ok: true; coords: LatLng; accuracy?: number }
@@ -10,8 +11,10 @@ export type GpsAcquireResult =
 // Requests foreground location permission and obtains actual GPS coordinates.
 export async function acquireCurrentGps(): Promise<GpsAcquireResult> {
   try {
-    const { status, canAskAgain } = await Location.requestForegroundPermissionsAsync();
-    if (status !== 'granted') {
+    // Check first, ask only if missing (asking when already granted flashes a pop-up on some phones).
+    const granted = await ensureLocationPermission(true);
+    const { canAskAgain } = await Location.getForegroundPermissionsAsync();
+    if (!granted) {
       return {
         ok: false,
         reason: 'denied',

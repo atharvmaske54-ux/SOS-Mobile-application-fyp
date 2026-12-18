@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Animated,
+  Keyboard,
   KeyboardAvoidingView,
   Linking,
   Modal,
@@ -12,29 +13,36 @@ import {
   TextInput,
   TouchableOpacity,
   View,
-} from 'react-native';
-import * as Location from 'expo-location';
-import { FontAwesome5 } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { useTheme, useThemedStyles } from '../hooks/useTheme';
-import { apiRequest } from '../services/api';
-import { fontSize, fontWeight, Palette, radius, Shadows, spacing } from '../constants/theme';
+} from "react-native";
+import * as Location from "expo-location";
+import { FontAwesome5 } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useTheme, useThemedStyles } from "../hooks/useTheme";
+import { apiRequest } from "../services/api";
+import {
+  fontSize,
+  fontWeight,
+  Palette,
+  radius,
+  Shadows,
+  spacing,
+} from "../constants/theme";
 
 export type ChatMessage = {
   id: string;
-  sender: 'user' | 'ai';
+  sender: "user" | "ai";
   title?: string;
   text: string;
   timestamp: string;
   isFallback?: boolean;
-  aiProvider?: 'gemini' | 'fallback';
+  aiProvider?: "gemini" | "fallback";
   actions?: { label: string; action: string }[];
 };
 
 type ChatApiResponse = {
   success: boolean;
   source?: string;
-  aiProvider?: 'gemini' | 'fallback';
+  aiProvider?: "gemini" | "fallback";
   isFallback?: boolean;
   fallbackReason?: string;
   title?: string;
@@ -43,12 +51,12 @@ type ChatApiResponse = {
 };
 
 const FALLBACK_REASON_LABEL: Record<string, string> = {
-  missing_api_key: 'Offline Fallback (AI service not configured)',
-  rate_limited: 'Offline Fallback (Rate limited)',
-  api_error: 'Offline Fallback (AI service error)',
-  timeout: 'Offline Fallback (Request timed out)',
-  network_error: 'Offline Fallback (Network unavailable)',
-  empty_response: 'Offline Fallback (Empty AI response)',
+  missing_api_key: "Offline Fallback (AI service not configured)",
+  rate_limited: "Offline Fallback (Rate limited)",
+  api_error: "Offline Fallback (AI service error)",
+  timeout: "Offline Fallback (Request timed out)",
+  network_error: "Offline Fallback (Network unavailable)",
+  empty_response: "Offline Fallback (Empty AI response)",
 };
 
 let chatMessageCounter = 0;
@@ -62,20 +70,47 @@ export default function AIChatbotFloating() {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
-  const [inputMsg, setInputMsg] = useState('');
+  // Android: a pop-up (Modal) window is not pushed up by the keyboard on Android 15
+  // (edge-to-edge), so the keyboard covered the typing box. We measure how much of the
+  // chat the keyboard really covers and lift the chat by that much. On phones that already
+  // resize the window by themselves, the measured overlap is 0, so nothing moves twice.
+  const [keyboardOverlap, setKeyboardOverlap] = useState(0);
+  const backdropRef = useRef<View>(null);
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const show = Keyboard.addListener("keyboardDidShow", (e) => {
+      backdropRef.current?.measureInWindow((_x, y, _w, h) => {
+        setKeyboardOverlap(
+          Math.max(0, Math.round(y + h - e.endCoordinates.screenY)),
+        );
+      });
+    });
+    const hide = Keyboard.addListener("keyboardDidHide", () =>
+      setKeyboardOverlap(0),
+    );
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  const [inputMsg, setInputMsg] = useState("");
   const [loading, setLoading] = useState(false);
-  const [providerLabel, setProviderLabel] = useState<string>('Safety Assistant');
+  const [providerLabel, setProviderLabel] =
+    useState<string>("Safety Assistant");
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
-      id: 'msg-welcome',
-      sender: 'ai',
-      text: 'Hi! Ask me about area safety, SOS, fake calls or safe travel tips.',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      id: "msg-welcome",
+      sender: "ai",
+      text: "Hi! Ask me about area safety, SOS, fake calls or safe travel tips.",
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
       actions: [
-        { label: 'Open Safety Map', action: 'open_map' },
-        { label: 'How to trigger SOS?', action: 'sos_info' },
-        { label: 'Legal Rights & Helplines', action: 'legal_info' },
+        { label: "Open Safety Map", action: "open_map" },
+        { label: "How to trigger SOS?", action: "sos_info" },
+        { label: "Legal Rights & Helplines", action: "legal_info" },
       ],
     },
   ]);
@@ -96,7 +131,7 @@ export default function AIChatbotFloating() {
           duration: 1400,
           useNativeDriver: true,
         }),
-      ])
+      ]),
     );
     anim.start();
     return () => anim.stop();
@@ -110,13 +145,19 @@ export default function AIChatbotFloating() {
     }
   }, [messages, isOpen]);
 
-  const readOptionalCoords = async (): Promise<{ latitude?: number; longitude?: number }> => {
+  const readOptionalCoords = async (): Promise<{
+    latitude?: number;
+    longitude?: number;
+  }> => {
     try {
       const perm = await Location.getForegroundPermissionsAsync();
       if (!perm.granted) return {};
       const last = await Location.getLastKnownPositionAsync();
       if (last?.coords) {
-        return { latitude: last.coords.latitude, longitude: last.coords.longitude };
+        return {
+          latitude: last.coords.latitude,
+          longitude: last.coords.longitude,
+        };
       }
     } catch {}
     return {};
@@ -127,20 +168,23 @@ export default function AIChatbotFloating() {
     if (!text || loading) return;
 
     const userMsg: ChatMessage = {
-      id: nextMessageId('usr'),
-      sender: 'user',
+      id: nextMessageId("usr"),
+      sender: "user",
       text,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
     };
 
-    setMessages(prev => [...prev, userMsg]);
-    if (!textToSend) setInputMsg('');
+    setMessages((prev) => [...prev, userMsg]);
+    if (!textToSend) setInputMsg("");
     setLoading(true);
 
     try {
       const coords = await readOptionalCoords();
-      const res = await apiRequest<ChatApiResponse>('/risk/chat', {
-        method: 'POST',
+      const res = await apiRequest<ChatApiResponse>("/risk/chat", {
+        method: "POST",
         body: {
           message: text,
           ...coords,
@@ -148,60 +192,80 @@ export default function AIChatbotFloating() {
       });
 
       if (res.ok) {
-        const isFallback = res.data.isFallback === true || res.data.aiProvider === 'fallback';
-        const reasonText = res.data.fallbackReason ? FALLBACK_REASON_LABEL[res.data.fallbackReason] : undefined;
-        setProviderLabel(isFallback ? (reasonText || 'Offline Fallback') : 'Online');
+        const isFallback =
+          res.data.isFallback === true || res.data.aiProvider === "fallback";
+        const reasonText = res.data.fallbackReason
+          ? FALLBACK_REASON_LABEL[res.data.fallbackReason]
+          : undefined;
+        setProviderLabel(
+          isFallback ? reasonText || "Offline Fallback" : "Online",
+        );
         const aiMsg: ChatMessage = {
-          id: nextMessageId('ai'),
-          sender: 'ai',
+          id: nextMessageId("ai"),
+          sender: "ai",
           title: undefined,
-          text: res.data.reply || 'I am here to assist with your safety.',
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          text: res.data.reply || "I am here to assist with your safety.",
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
           isFallback,
           aiProvider: res.data.aiProvider,
           actions: res.data.actions || [],
         };
-        setMessages(prev => [...prev, aiMsg]);
+        setMessages((prev) => [...prev, aiMsg]);
         return;
       }
 
       throw new Error(res.error);
     } catch {
-      setProviderLabel('Offline Fallback');
+      setProviderLabel("Offline Fallback");
       const lower = text.toLowerCase();
       let replyText =
-        'Unable to reach the GuardianX server right now. This is an offline fallback: you can open SOS, Check-In Timer, Fake Call, or call 112 directly.';
+        "Unable to reach the GuardianX server right now. This is an offline fallback: you can open SOS, Check-In Timer, Fake Call, or call 112 directly.";
       let actions: { label: string; action: string }[] = [
-        { label: 'Trigger SOS', action: 'sos' },
-        { label: 'Safety Check-In', action: 'start_companion' },
+        { label: "Trigger SOS", action: "sos" },
+        { label: "Safety Check-In", action: "start_companion" },
       ];
 
-      if (lower.includes('risk') || lower.includes('safe') || lower.includes('map')) {
-        replyText = 'Offline fallback: open the Safety Map to view saved risk zones or plan a route.';
-        actions = [{ label: 'Open Safety Map', action: 'open_map' }];
-      } else if (lower.includes('sos') || lower.includes('emergency') || lower.includes('help')) {
+      if (
+        lower.includes("risk") ||
+        lower.includes("safe") ||
+        lower.includes("map")
+      ) {
         replyText =
-          'Emergency Fallback:\n1. Open the SOS tab and hold for 3 seconds (or tap SOS on Home).\n2. Use Fake Call to disengage safely.\n3. Dial 112 (Emergency) or 1091 (Women Helpline).';
+          "Offline fallback: open the Safety Map to view saved risk zones or plan a route.";
+        actions = [{ label: "Open Safety Map", action: "open_map" }];
+      } else if (
+        lower.includes("sos") ||
+        lower.includes("emergency") ||
+        lower.includes("help")
+      ) {
+        replyText =
+          "Emergency Fallback:\n1. Open the SOS tab and hold for 3 seconds (or tap SOS on Home).\n2. Use Fake Call to disengage safely.\n3. Dial 112 (Emergency) or 1091 (Women Helpline).";
         actions = [
-          { label: 'Trigger SOS', action: 'sos' },
-          { label: 'Call 112', action: 'call_112' },
+          { label: "Trigger SOS", action: "sos" },
+          { label: "Call 112", action: "call_112" },
         ];
-      } else if (lower.includes('legal') || lower.includes('right')) {
+      } else if (lower.includes("legal") || lower.includes("right")) {
         replyText =
-          'Offline fallback — Legal Rights:\n• Zero FIR: File a police complaint at any police station.\n• Helplines: 112 (National Emergency), 1091 (Women Helpline).';
-        actions = [{ label: 'Call 1091 Helpline', action: 'call_1091' }];
+          "Offline fallback — Legal Rights:\n• Zero FIR: File a police complaint at any police station.\n• Helplines: 112 (National Emergency), 1091 (Women Helpline).";
+        actions = [{ label: "Call 1091 Helpline", action: "call_1091" }];
       }
 
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         {
-          id: nextMessageId('ai-fallback'),
-          sender: 'ai',
+          id: nextMessageId("ai-fallback"),
+          sender: "ai",
           title: undefined,
           text: replyText,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
           isFallback: true,
-          aiProvider: 'fallback',
+          aiProvider: "fallback",
           actions,
         },
       ]);
@@ -212,46 +276,46 @@ export default function AIChatbotFloating() {
 
   const handleActionClick = (act: string) => {
     switch (act) {
-      case 'sos':
-      case 'sos_info':
+      case "sos":
+      case "sos_info":
         setIsOpen(false);
-        router.push('/(tabs)/sos');
+        router.push("/(tabs)/sos");
         break;
-      case 'fake_call':
+      case "fake_call":
         setIsOpen(false);
-        router.push('/fake-call');
+        router.push("/fake-call");
         break;
-      case 'open_map':
-      case 'check_risk':
+      case "open_map":
+      case "check_risk":
         setIsOpen(false);
-        router.push('/(tabs)/map');
+        router.push("/(tabs)/map");
         break;
-      case 'start_companion':
+      case "start_companion":
         setIsOpen(false);
-        router.push('/check-in');
+        router.push("/check-in");
         break;
-      case 'start_journey':
+      case "start_journey":
         setIsOpen(false);
-        router.push('/journey');
+        router.push("/journey");
         break;
-      case 'contacts':
+      case "contacts":
         setIsOpen(false);
-        router.push('/contacts');
+        router.push("/contacts");
         break;
-      case 'call_112':
-        void Linking.openURL('tel:112');
+      case "call_112":
+        void Linking.openURL("tel:112");
         break;
-      case 'call_100':
-        void Linking.openURL('tel:100');
+      case "call_100":
+        void Linking.openURL("tel:100");
         break;
-      case 'call_1091':
-        void Linking.openURL('tel:1091');
+      case "call_1091":
+        void Linking.openURL("tel:1091");
         break;
-      case 'legal_info':
-        void handleSend('Tell me about legal rights and emergency helplines');
+      case "legal_info":
+        void handleSend("Tell me about legal rights and emergency helplines");
         break;
       default:
-        void handleSend('What safety tools are available in GuardianX?');
+        void handleSend("What safety tools are available in GuardianX?");
         break;
     }
   };
@@ -273,123 +337,231 @@ export default function AIChatbotFloating() {
         </Animated.View>
       </View>
 
-      <Modal visible={isOpen} animationType="slide" transparent onRequestClose={() => setIsOpen(false)}>
-        <KeyboardAvoidingView
-          style={styles.modalBackdrop}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
-          <View style={styles.chatWindow}>
-            <View style={styles.chatHeader}>
-              <View style={styles.headerLeft}>
-                <View style={styles.headerIcon}>
-                  <FontAwesome5 name="shield-alt" size={16} color={colors.white} />
-                </View>
-                <View>
-                  <Text style={styles.headerTitle}>GuardianX Safety Assistant</Text>
-                  <View style={styles.statusRow}>
-                    <View
-                      style={[
-                        styles.headerOnlineDot,
-                        { backgroundColor: providerLabel.startsWith('Offline Fallback') ? colors.medium : colors.safe },
-                      ]}
+      <Modal
+        visible={isOpen}
+        animationType="slide"
+        transparent
+        onRequestClose={() => setIsOpen(false)}
+      >
+        {/* Plain View wrapper so we can measure where the chat sits on screen (see keyboardOverlap). */}
+        <View ref={backdropRef} collapsable={false} style={{ flex: 1 }}>
+          <KeyboardAvoidingView
+            style={[styles.modalBackdrop, { paddingBottom: keyboardOverlap }]}
+            behavior={Platform.OS === "ios" ? "padding" : undefined}
+          >
+            <View
+              style={[
+                styles.chatWindow,
+                keyboardOverlap > 0 && { height: "92%" },
+              ]}
+            >
+              <View style={styles.chatHeader}>
+                <View style={styles.headerLeft}>
+                  <View style={styles.headerIcon}>
+                    <FontAwesome5
+                      name="shield-alt"
+                      size={16}
+                      color={colors.white}
                     />
-                    <Text style={styles.headerSubtitle}>{providerLabel}</Text>
+                  </View>
+                  <View>
+                    <Text style={styles.headerTitle}>
+                      GuardianX Safety Assistant
+                    </Text>
+                    <View style={styles.statusRow}>
+                      <View
+                        style={[
+                          styles.headerOnlineDot,
+                          {
+                            backgroundColor: providerLabel.startsWith(
+                              "Offline Fallback",
+                            )
+                              ? colors.medium
+                              : colors.safe,
+                          },
+                        ]}
+                      />
+                      <Text style={styles.headerSubtitle}>{providerLabel}</Text>
+                    </View>
                   </View>
                 </View>
+
+                <TouchableOpacity
+                  style={styles.closeBtn}
+                  onPress={() => setIsOpen(false)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Close safety assistant"
+                >
+                  <FontAwesome5
+                    name="times"
+                    size={16}
+                    color={colors.textSecondary}
+                  />
+                </TouchableOpacity>
               </View>
 
-              <TouchableOpacity
-                style={styles.closeBtn}
-                onPress={() => setIsOpen(false)}
-                accessibilityRole="button"
-                accessibilityLabel="Close safety assistant"
-              >
-                <FontAwesome5 name="times" size={16} color={colors.textSecondary} />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.quickChipsBar}>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
-                <TouchableOpacity style={styles.chipBtn} onPress={() => void handleSend('Is my current area safe?')}>
-                  <Text style={styles.chipText}>Area Safety</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.chipBtn} onPress={() => void handleSend('How do I trigger emergency SOS?')}>
-                  <Text style={styles.chipText}>Emergency SOS</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.chipBtn} onPress={() => void handleSend('Legal rights and emergency helpline numbers')}>
-                  <Text style={styles.chipText}>Legal & Helplines</Text>
-                </TouchableOpacity>
-              </ScrollView>
-            </View>
-
-            <ScrollView
-              ref={scrollViewRef}
-              style={styles.messagesScroll}
-              contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xl }}
-            >
-              {messages.map(msg => (
-                <View
-                  key={msg.id}
-                  style={[styles.msgWrapper, msg.sender === 'user' ? styles.userMsgWrapper : styles.aiMsgWrapper]}
+              <View style={styles.quickChipsBar}>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ gap: 6 }}
                 >
-                  <View style={[styles.msgBubble, msg.sender === 'user' ? styles.userBubble : styles.aiBubble]}>
-                    {msg.title ? (
-                      <Text style={[styles.msgTitle, msg.isFallback && { color: colors.medium }]}>{msg.title}</Text>
-                    ) : null}
-                    <Text style={[styles.msgText, msg.sender === 'user' && styles.userMsgText]}>{msg.text}</Text>
-                    <Text style={[styles.msgTime, msg.sender === 'user' && { color: 'rgba(255,255,255,0.75)' }]}>
-                      {msg.timestamp}
-                    </Text>
+                  <TouchableOpacity
+                    style={styles.chipBtn}
+                    onPress={() => void handleSend("Is my current area safe?")}
+                  >
+                    <Text style={styles.chipText}>Area Safety</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.chipBtn}
+                    onPress={() =>
+                      void handleSend("How do I trigger emergency SOS?")
+                    }
+                  >
+                    <Text style={styles.chipText}>Emergency SOS</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.chipBtn}
+                    onPress={() =>
+                      void handleSend(
+                        "Legal rights and emergency helpline numbers",
+                      )
+                    }
+                  >
+                    <Text style={styles.chipText}>Legal & Helplines</Text>
+                  </TouchableOpacity>
+                </ScrollView>
+              </View>
 
-                    {msg.actions && msg.actions.length > 0 ? (
-                      <View style={styles.actionsBox}>
-                        {msg.actions.map((act, idx) => (
-                          <TouchableOpacity
-                            key={`${msg.id}-act-${idx}`}
-                            style={styles.msgActionBtn}
-                            onPress={() => handleActionClick(act.action)}
-                          >
-                            <Text style={styles.msgActionText}>{act.label}</Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                    ) : null}
-                  </View>
-                </View>
-              ))}
-
-              {loading ? (
-                <View style={[styles.msgWrapper, styles.aiMsgWrapper]}>
-                  <View style={[styles.msgBubble, styles.aiBubble, { flexDirection: 'row', alignItems: 'center', gap: 8 }]}>
-                    <ActivityIndicator size="small" color={colors.primary} />
-                    <Text style={{ color: colors.textSecondary, fontSize: fontSize.small }}>Getting safety guidance…</Text>
-                  </View>
-                </View>
-              ) : null}
-            </ScrollView>
-
-            <View style={styles.inputBar}>
-              <TextInput
-                style={styles.textInput}
-                placeholder="Ask about safety, routes, or emergency help..."
-                placeholderTextColor={colors.textSecondary}
-                value={inputMsg}
-                onChangeText={setInputMsg}
-                onSubmitEditing={() => void handleSend()}
-                returnKeyType="send"
-              />
-              <TouchableOpacity
-                style={[styles.sendBtn, (!inputMsg.trim() || loading) && { backgroundColor: colors.border }]}
-                onPress={() => void handleSend()}
-                disabled={!inputMsg.trim() || loading}
-                accessibilityRole="button"
-                accessibilityLabel="Send message"
+              <ScrollView
+                ref={scrollViewRef}
+                style={styles.messagesScroll}
+                contentContainerStyle={{
+                  padding: spacing.md,
+                  paddingBottom: spacing.xl,
+                }}
               >
-                <FontAwesome5 name="paper-plane" size={14} color={colors.white} />
-              </TouchableOpacity>
+                {messages.map((msg) => (
+                  <View
+                    key={msg.id}
+                    style={[
+                      styles.msgWrapper,
+                      msg.sender === "user"
+                        ? styles.userMsgWrapper
+                        : styles.aiMsgWrapper,
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.msgBubble,
+                        msg.sender === "user"
+                          ? styles.userBubble
+                          : styles.aiBubble,
+                      ]}
+                    >
+                      {msg.title ? (
+                        <Text
+                          style={[
+                            styles.msgTitle,
+                            msg.isFallback && { color: colors.medium },
+                          ]}
+                        >
+                          {msg.title}
+                        </Text>
+                      ) : null}
+                      <Text
+                        style={[
+                          styles.msgText,
+                          msg.sender === "user" && styles.userMsgText,
+                        ]}
+                      >
+                        {msg.text}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.msgTime,
+                          msg.sender === "user" && {
+                            color: "rgba(255,255,255,0.75)",
+                          },
+                        ]}
+                      >
+                        {msg.timestamp}
+                      </Text>
+
+                      {msg.actions && msg.actions.length > 0 ? (
+                        <View style={styles.actionsBox}>
+                          {msg.actions.map((act, idx) => (
+                            <TouchableOpacity
+                              key={`${msg.id}-act-${idx}`}
+                              style={styles.msgActionBtn}
+                              onPress={() => handleActionClick(act.action)}
+                            >
+                              <Text style={styles.msgActionText}>
+                                {act.label}
+                              </Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      ) : null}
+                    </View>
+                  </View>
+                ))}
+
+                {loading ? (
+                  <View style={[styles.msgWrapper, styles.aiMsgWrapper]}>
+                    <View
+                      style={[
+                        styles.msgBubble,
+                        styles.aiBubble,
+                        { flexDirection: "row", alignItems: "center", gap: 8 },
+                      ]}
+                    >
+                      <ActivityIndicator size="small" color={colors.primary} />
+                      <Text
+                        style={{
+                          color: colors.textSecondary,
+                          fontSize: fontSize.small,
+                        }}
+                      >
+                        Getting safety guidance…
+                      </Text>
+                    </View>
+                  </View>
+                ) : null}
+              </ScrollView>
+
+              <View style={styles.inputBar}>
+                <TextInput
+                  style={styles.textInput}
+                  placeholder="Ask about safety, routes, or emergency help..."
+                  placeholderTextColor={colors.textSecondary}
+                  value={inputMsg}
+                  onChangeText={setInputMsg}
+                  onSubmitEditing={() => void handleSend()}
+                  returnKeyType="send"
+                />
+                <TouchableOpacity
+                  style={[
+                    styles.sendBtn,
+                    (!inputMsg.trim() || loading) && {
+                      backgroundColor: colors.border,
+                    },
+                  ]}
+                  onPress={() => void handleSend()}
+                  disabled={!inputMsg.trim() || loading}
+                  accessibilityRole="button"
+                  accessibilityLabel="Send message"
+                >
+                  <FontAwesome5
+                    name="paper-plane"
+                    size={14}
+                    color={colors.white}
+                  />
+                </TouchableOpacity>
+              </View>
             </View>
-          </View>
-        </KeyboardAvoidingView>
+          </KeyboardAvoidingView>
+        </View>
       </Modal>
     </>
   );
@@ -398,7 +570,7 @@ export default function AIChatbotFloating() {
 const makeStyles = (c: Palette, s: Shadows) =>
   StyleSheet.create({
     floatingContainer: {
-      position: 'absolute',
+      position: "absolute",
       bottom: 78,
       right: 18,
       zIndex: 9999,
@@ -408,12 +580,12 @@ const makeStyles = (c: Palette, s: Shadows) =>
       height: 54,
       borderRadius: 27,
       backgroundColor: c.primary,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
       ...s.primaryGlow,
     },
     onlineBadge: {
-      position: 'absolute',
+      position: "absolute",
       top: 2,
       right: 2,
       width: 12,
@@ -426,29 +598,29 @@ const makeStyles = (c: Palette, s: Shadows) =>
     modalBackdrop: {
       flex: 1,
       backgroundColor: c.overlay,
-      justifyContent: 'flex-end',
+      justifyContent: "flex-end",
     },
     chatWindow: {
-      height: '78%',
+      height: "78%",
       backgroundColor: c.background,
       borderTopLeftRadius: radius.xxl,
       borderTopRightRadius: radius.xxl,
       borderWidth: 1,
       borderColor: c.border,
-      overflow: 'hidden',
+      overflow: "hidden",
     },
     chatHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       padding: spacing.md,
       backgroundColor: c.card,
       borderBottomWidth: 1,
       borderBottomColor: c.border,
     },
     headerLeft: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: spacing.sm,
     },
     headerIcon: {
@@ -456,8 +628,8 @@ const makeStyles = (c: Palette, s: Shadows) =>
       height: 34,
       borderRadius: 17,
       backgroundColor: c.primary,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
     },
     headerTitle: {
       fontSize: fontSize.body,
@@ -465,8 +637,8 @@ const makeStyles = (c: Palette, s: Shadows) =>
       color: c.text,
     },
     statusRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 5,
       marginTop: 2,
     },
@@ -505,13 +677,13 @@ const makeStyles = (c: Palette, s: Shadows) =>
     },
     msgWrapper: {
       marginBottom: spacing.sm,
-      maxWidth: '86%',
+      maxWidth: "86%",
     },
     userMsgWrapper: {
-      alignSelf: 'flex-end',
+      alignSelf: "flex-end",
     },
     aiMsgWrapper: {
-      alignSelf: 'flex-start',
+      alignSelf: "flex-start",
     },
     msgBubble: {
       padding: spacing.sm,
@@ -545,11 +717,11 @@ const makeStyles = (c: Palette, s: Shadows) =>
       fontSize: 10,
       color: c.textSecondary,
       marginTop: 4,
-      alignSelf: 'flex-end',
+      alignSelf: "flex-end",
     },
     actionsBox: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
+      flexDirection: "row",
+      flexWrap: "wrap",
       marginTop: spacing.xs,
       gap: 6,
     },
@@ -565,8 +737,8 @@ const makeStyles = (c: Palette, s: Shadows) =>
       color: c.primary,
     },
     inputBar: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       padding: spacing.sm,
       borderTopWidth: 1,
       borderTopColor: c.border,
@@ -589,7 +761,7 @@ const makeStyles = (c: Palette, s: Shadows) =>
       height: 42,
       borderRadius: 21,
       backgroundColor: c.primary,
-      justifyContent: 'center',
-      alignItems: 'center',
+      justifyContent: "center",
+      alignItems: "center",
     },
   });

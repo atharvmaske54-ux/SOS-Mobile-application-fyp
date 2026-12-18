@@ -6,11 +6,25 @@ export type LocationResult =
   // 'denied' = permission refused, 'off' = phone location turned off, 'error' = no GPS fix.
   | { ok: false; reason: 'denied' | 'off' | 'error'; error: string };
 
-// Asks for permission if needed, then returns the current position and a readable address.
-export async function getCurrentLocation(): Promise<LocationResult> {
+// Location permission, without the endless pop-up loop.
+// On some phones (seen on ColorOS / Android 15) *asking* for a permission that is already
+// granted still flashes Android's permission screen. That sends the app to the background for
+// a moment; screens that reload "when the app comes back" then asked again — 263 times in
+// 46 s on a real phone, which made the screen blink, lagged the app and grew memory until
+// Android killed it. So: always CHECK first (no pop-up); only ASK when it is missing, Android
+// still allows asking, and `ask` is true (a user action), never on an automatic reload.
+export async function ensureLocationPermission(ask: boolean): Promise<boolean> {
+  const current = await Location.getForegroundPermissionsAsync();
+  if (current.granted) return true;
+  if (!ask || !current.canAskAgain) return false;
+  return (await Location.requestForegroundPermissionsAsync()).granted;
+}
+
+// Gets permission if needed (only asks when `ask` is true), then returns the current position
+// and a readable address.
+export async function getCurrentLocation({ ask = true }: { ask?: boolean } = {}): Promise<LocationResult> {
   try {
-    const { status } = await Location.requestForegroundPermissionsAsync();
-    if (status !== 'granted') {
+    if (!(await ensureLocationPermission(ask))) {
       return { ok: false, reason: 'denied', error: 'Location permission is off.' };
     }
     if (!(await Location.hasServicesEnabledAsync())) {
