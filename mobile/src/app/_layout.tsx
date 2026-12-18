@@ -4,7 +4,7 @@ import { ErrorBoundaryProps, Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { AuthProvider, useAuth } from '../context/AuthContext';
-import { AppProvider, useAppContext } from '../context/AppContext';
+import { AppProvider } from '../context/AppContext';
 import { useTheme } from '../hooks/useTheme';
 import AIChatbotFloating from '../components/AIChatbotFloating';
 import { fetchServerHealth } from '../services/api';
@@ -21,8 +21,7 @@ function warmUpServer() {
 function InnerLayout() {
   useEffect(warmUpServer, []);
 
-  const { theme } = useAppContext();
-  const { colors, isDark } = useTheme();
+  const { theme, colors, isDark } = useTheme();
   const { status } = useAuth();
   const segments = useSegments();
   const router = useRouter();

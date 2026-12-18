@@ -109,6 +109,13 @@ type AppContextType = {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+// The light/dark theme lives in its own small context. Almost every component reads the
+// colours, so keeping them apart from the timers below (journey, fake call, check-in tick
+// every second) means those ticks no longer redraw the whole app.
+type ThemeContextType = { theme: ThemeName; toggleTheme: () => void };
+const ThemeContext = createContext<ThemeContextType>({ theme: 'light', toggleTheme: () => {} });
+export const useThemeContext = () => useContext(ThemeContext);
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { status: authStatus } = useAuth();
   const [theme, setTheme] = useState<ThemeName>('light');
@@ -187,12 +194,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     const next: ThemeName = theme === 'light' ? 'dark' : 'light';
     setGlobalTheme(next);
     setTheme(next);
     writeString(StorageKeys.theme, next);
-  };
+  }, [theme]);
+  const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 
   // Show the saved list at once, then refresh from the server. If the server is
   // unreachable the saved list stays, so SOS can still message everyone.
@@ -666,7 +674,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     fakeCallIntervalRef.current = setInterval(() => {
       const now = Date.now();
-      setFakeCallNow(now);
+      // The countdown shows whole seconds, so only redraw when the second changes
+      // (the ring check below still runs every 0.5 s).
+      setFakeCallNow(prev => (Math.floor(prev / 1000) === Math.floor(now / 1000) ? prev : now));
       const current = scheduledFakeCallRef.current;
       if (evaluateFakeCallSchedule(current, triggeredFakeCallIdsRef.current, now) === 'trigger' && current) {
         fireScheduledFakeCall(current);
@@ -938,9 +948,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         onStart: () => {
           setVoiceListeningState('listening_foreground');
         },
-        onResult: transcripts => {
-          const latest = transcripts[0] || '';
-          setVoiceLastTranscript(latest);
+        onResult: (transcripts, isFinal) => {
+          // Partial results arrive many times a second while the user speaks. Showing each one
+          // redrew the app constantly, so the screen text updates only when a sentence ends.
+          // Matching below still checks every partial result, so detection stays fast.
+          if (isFinal) setVoiceLastTranscript(transcripts[0] || '');
           const matched = transcripts.some(t => matchesActivationPhrase(t, voiceSosPhraseRef.current));
           if (matched) {
             beginVoiceSosConfirmation();
@@ -1374,7 +1386,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         syncActiveSosSession,
       }}
     >
-      {children}
+      <ThemeContext.Provider value={themeValue}>{children}</ThemeContext.Provider>
     </AppContext.Provider>
   );
 };

@@ -123,7 +123,7 @@ function buildFallbackReply(message, fallbackReason) {
     fallbackReason,
     title: '',
     reply:
-      'Live Gemini AI is currently unavailable, so this is a built-in safety fallback. You can check safe routes on the Map tab, start a Safety Check-In or Journey Monitor, or trigger SOS anytime.',
+      'Live AI assistant is currently unavailable, so this is a built-in safety fallback. You can check safe routes on the Map tab, start a Safety Check-In or Journey Monitor, or trigger SOS anytime.',
     actions: suggestActions(lower),
   };
 }

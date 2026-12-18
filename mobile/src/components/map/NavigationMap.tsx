@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { StyleSheet } from 'react-native';
 import MapView, { Circle, Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import { LatLng, RiskZone } from '../../types';
@@ -19,6 +19,25 @@ export type NavigationMapProps = {
 // Navigation camera: close (zoom 17), tilted 45° and turned so "up" is the way you are going.
 const ZOOM = 17;
 const TILT = 45;
+
+// Zone circles in their own memoised layer: the camera moves on every GPS update, but the
+// 99 circles only need drawing again if the zones change.
+const ZoneCircles = memo(function ZoneCircles({ zones }: { zones: RiskZone[] }) {
+  return (
+    <>
+      {zones.map(zone => (
+        <Circle
+          key={zone.id}
+          center={zone.center}
+          radius={zone.radiusMeters}
+          strokeColor={riskColors[zone.riskLevel].border}
+          fillColor={withAlpha(riskColors[zone.riskLevel].border, 0.25)}
+          strokeWidth={2}
+        />
+      ))}
+    </>
+  );
+});
 
 // The map on the Navigation screen: route line, risk zones, destination and the user's dot.
 // (NavigationMap.web.tsx is used on the web, where react-native-maps does not exist.)
@@ -44,16 +63,7 @@ export function NavigationMap({ path, zones, destination, user, heading, followi
       toolbarEnabled={false}
       onPanDrag={onUserPan}
     >
-      {zones.map(zone => (
-        <Circle
-          key={zone.id}
-          center={zone.center}
-          radius={zone.radiusMeters}
-          strokeColor={riskColors[zone.riskLevel].border}
-          fillColor={withAlpha(riskColors[zone.riskLevel].border, 0.25)}
-          strokeWidth={2}
-        />
-      ))}
+      <ZoneCircles zones={zones} />
       <Polyline coordinates={path} strokeColor={colors.primary} strokeWidth={7} zIndex={2} />
       <Marker coordinate={destination} pinColor={colors.primary} />
     </MapView>

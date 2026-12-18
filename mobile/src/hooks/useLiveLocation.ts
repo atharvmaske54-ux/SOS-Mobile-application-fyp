@@ -23,7 +23,7 @@ export function useLiveLocation() {
     subscription.current = null;
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return setLocation({ status: 'denied', message: 'Location permission is off. Tap to allow it in Settings.' });
+      if (status !== 'granted') return setLocation({ status: 'denied', message: 'GuardianX is not allowed to use location. Tap to allow it in Settings.' });
       if (!(await Location.hasServicesEnabledAsync())) return setLocation({ status: 'off', message: 'Location is turned off. Tap to turn it on.' });
       // Show the phone's last known position at once (no GPS wait); the watch below refines it.
       const last = await Location.getLastKnownPositionAsync().catch(() => null);
@@ -72,6 +72,20 @@ export function useLiveLocation() {
       subscription.current = null;
     };
   }, [start]);
+
+  // Turning Location on from the quick-settings panel (swiping down) does not count as leaving
+  // the app, so the AppState check above never runs and the Map kept saying "location is off".
+  // While location is off or not allowed, quietly check again every 3 s and start once it is fixed.
+  const blocked = location.status === 'off' || location.status === 'denied';
+  useEffect(() => {
+    if (!blocked) return;
+    const id = setInterval(async () => {
+      const perm = await Location.getForegroundPermissionsAsync().catch(() => null);
+      const on = await Location.hasServicesEnabledAsync().catch(() => false);
+      if (perm?.granted && on) start();
+    }, 3000);
+    return () => clearInterval(id);
+  }, [blocked, start]);
 
   return { location, retry: start };
 }

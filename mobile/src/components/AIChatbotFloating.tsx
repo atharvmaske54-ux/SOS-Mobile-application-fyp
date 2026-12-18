@@ -43,7 +43,7 @@ type ChatApiResponse = {
 };
 
 const FALLBACK_REASON_LABEL: Record<string, string> = {
-  missing_api_key: 'Offline Fallback (GEMINI_API_KEY not set)',
+  missing_api_key: 'Offline Fallback (AI service not configured)',
   rate_limited: 'Offline Fallback (Rate limited)',
   api_error: 'Offline Fallback (AI service error)',
   timeout: 'Offline Fallback (Request timed out)',

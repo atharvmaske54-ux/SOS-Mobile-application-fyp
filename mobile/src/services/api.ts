@@ -18,11 +18,13 @@ type Options = {
   body?: unknown;
   // false for login/register, which happen before there is a token.
   auth?: boolean;
+  // Longer wait for slow calls (route planning) so a sleeping free server has time to wake.
+  timeoutMs?: number;
 };
 
 // The only place in the app that talks to the backend. It always resolves (never throws)
 // with { ok, data } or { ok: false, error } where `error` is safe to show to the user.
-export async function apiRequest<T>(path: string, { method = 'GET', body, auth = true }: Options = {}): Promise<ServiceResult<T>> {
+export async function apiRequest<T>(path: string, { method = 'GET', body, auth = true, timeoutMs = TIMEOUT_MS }: Options = {}): Promise<ServiceResult<T>> {
   if (!BASE_URL) {
     return { ok: false, error: 'The app is not connected to a server. Set EXPO_PUBLIC_API_URL in mobile/.env.' };
   }
@@ -40,7 +42,7 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, auth =
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (e) {
     const timedOut = e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError');
@@ -63,6 +65,13 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, auth =
     return { ok: false, error: json?.message || `Something went wrong (error ${response.status}). Please try again.` };
   }
   return { ok: true, data: json as T };
+}
+
+// The free Render server sleeps after ~15 min without use and takes ~35 s to wake.
+// The Map tab calls this as soon as it opens, so the server is usually awake by the time
+// the user has typed a destination. Fire-and-forget: any error is ignored.
+export function wakeServer() {
+  if (BASE_URL) fetch(`${BASE_URL}/health`, { signal: AbortSignal.timeout(60000) }).catch(() => {});
 }
 
 // For the few public calls that need the raw HTTP status (e.g. 410 = live share ended).

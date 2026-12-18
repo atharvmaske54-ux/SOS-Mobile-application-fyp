@@ -11,7 +11,7 @@ export async function searchPlaces(query: string, near?: LatLng): Promise<Servic
   if (q.length < 3) return { ok: false, error: 'Type at least 3 letters to search.' };
   if (!USE_MOCK) {
     const params = new URLSearchParams({ q, ...(near ? { lat: String(near.latitude), lng: String(near.longitude) } : {}) });
-    const result = await apiRequest<{ places: Place[] }>(`/map/search?${params}`);
+    const result = await apiRequest<{ places: Place[] }>(`/map/search?${params}`, { timeoutMs: 60000 });
     return result.ok ? { ok: true, data: result.data.places } : result;
   }
   // USE_MOCK: call Nominatim directly (same parameters as the backend).
@@ -36,7 +36,7 @@ export async function searchPlaces(query: string, near?: LatLng): Promise<Servic
 
 export async function getSafeRoutes(origin: LatLng, destination: LatLng, mode: TravelMode, zones: RiskZone[]): Promise<ServiceResult<SafeRoute[]>> {
   if (!USE_MOCK) {
-    const result = await apiRequest<{ routes: SafeRoute[] }>('/map/safe-route', { method: 'POST', body: { origin, destination, mode } });
+    const result = await apiRequest<{ routes: SafeRoute[] }>('/map/safe-route', { method: 'POST', body: { origin, destination, mode }, timeoutMs: 60000 });
     return result.ok ? { ok: true, data: result.data.routes } : result;
   }
   try {

@@ -15,6 +15,7 @@ import {
   View,
 } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
+import * as Location from "expo-location";
 import { MapCanvas } from "../../components/map/MapCanvas";
 import { RouteCard } from "../../components/map/RouteCard";
 import { ZoneDetails } from "../../components/map/ZoneDetails";
@@ -25,6 +26,7 @@ import { getFastPosition } from "../../services/locationService";
 import { useRiskZones } from "../../hooks/useRiskZones";
 import { useTheme, useThemedStyles } from "../../hooks/useTheme";
 import { setNavigationTrip } from "../../services/navigationTrip";
+import { wakeServer } from "../../services/api";
 import { getSafeRoutes, searchPlaces } from "../../services/routingService";
 import { Place, RiskLevel, RiskZone, SafeRoute, TravelMode } from "../../types";
 import {
@@ -50,6 +52,22 @@ type Routes =
   | { status: "error"; error: string };
 
 const LEVELS: RiskLevel[] = ["Low", "Medium", "High", "Critical"];
+// Live check of the two different location problems, each with its own clear message.
+// Returns null when location can be used. (Asks for permission if Android still allows asking.)
+async function checkLocationNow(): Promise<string | null> {
+  let perm = await Location.getForegroundPermissionsAsync().catch(() => null);
+  if (perm && !perm.granted && perm.canAskAgain) perm = await Location.requestForegroundPermissionsAsync().catch(() => null);
+  if (!perm?.granted) {
+    return "GuardianX is not allowed to use location. Open phone Settings → Apps → GuardianX → Permissions → Location → Allow.";
+  }
+  if (!(await Location.hasServicesEnabledAsync().catch(() => false))) {
+    return "Your phone's Location is switched off. Turn it on from the quick-settings panel, then tap Try again.";
+  }
+  return null;
+}
+
+// One shared empty list, so the memoised map layers are not redrawn for a "new" empty array.
+const NO_ROUTES: SafeRoute[] = [];
 
 export default function MapScreen() {
   const styles = useThemedStyles(makeStyles);
@@ -86,6 +104,11 @@ export default function MapScreen() {
   const [zoneOpen, setZoneOpen] = useState<RiskZone | null>(null);
   const [recenterKey, setRecenterKey] = useState(0);
 
+  // Wake the free server now, so routes come back quickly when the user searches.
+  useEffect(() => {
+    wakeServer();
+  }, []);
+
   const runSearch = async () => {
     Keyboard.dismiss();
     setSearch({ status: "loading" });
@@ -100,20 +123,20 @@ export default function MapScreen() {
   // Routes always start from the user's live position.
   const planRoutes = async (place: Place, travelMode: TravelMode) => {
     setRoutes({ status: "loading" });
-    // The live watch may not have its first fix yet (common indoors). Ask the phone directly
-    // (recent fix, network position, or last known) instead of failing straight away.
-    const origin =
-      user ??
-      (location.status === "denied" || location.status === "off"
-        ? null
-        : await getFastPosition({ maxAgeMs: 10 * 60 * 1000, timeoutMs: 8000 }));
+    // Check location again right now instead of trusting what the Map saw when it opened:
+    // the user may have turned Location on (or allowed it) since then.
+    let origin = user;
+    if (!origin) {
+      const problem = await checkLocationNow();
+      if (problem) return setRoutes({ status: "error", error: problem });
+      // Recent fix, network position, or last known: no long wait for satellites indoors.
+      origin = await getFastPosition({ maxAgeMs: 10 * 60 * 1000, timeoutMs: 10000 });
+      if (location.status !== "ready") retryLocation(); // restart the live blue-dot tracking too
+    }
     if (!origin) {
       setRoutes({
         status: "error",
-        error:
-          location.status === "denied" || location.status === "off"
-            ? "Turn on location so GuardianX knows where you are starting from."
-            : "Still finding your location. Step near a window or outdoors and tap Try again.",
+        error: "Still finding your location. Step near a window or outdoors and tap Try again.",
       });
       return;
     }
@@ -156,7 +179,7 @@ export default function MapScreen() {
     router.push("/navigate");
   };
 
-  const routeList = routes.status === "done" ? routes.routes : [];
+  const routeList = routes.status === "done" ? routes.routes : NO_ROUTES;
   const showSample = zones.zones.some((z) => z.isSample);
   const missingMapsKey =
     Platform.OS !== "web" &&
