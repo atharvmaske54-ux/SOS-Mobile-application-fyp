@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, AppState, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Screen, AppButton, TextField, FormModal, ActionRow } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import { useAppContext } from '../../context/AppContext';
 import { getListeningStatusMeta } from '../../logic/voiceSos';
+import { useFloatingSos } from '../../hooks/useFloatingSos';
 import { useForm } from '../../hooks/useForm';
 import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import * as floatingSos from '../../services/floatingSosService';
+import { CALL_TARGETS, getCallSettings } from '../../services/sosCallService';
 import { getCurrentLocation } from '../../services/locationService';
 import { fetchServerHealth, ServerHealth } from '../../services/api';
 import { getPermission, isSmsAvailable, PermissionKind, requestOrOpenSettings } from '../../services/permissionsService';
@@ -220,6 +223,8 @@ export default function SettingsScreen() {
         />
       </View>
 
+      <FloatingSosSection />
+
       <View style={{ paddingHorizontal: layout.screenPadding, marginTop: spacing.sm, marginBottom: spacing.xxxl }}>
         <AppButton title="Log Out" icon="sign-out-alt" variant="outlineDanger" size="medium" onPress={confirmLogout} />
       </View>
@@ -257,6 +262,75 @@ async function readPermissions() {
   return { location: location.granted, microphone: microphone.granted, sms };
 }
 
+// Floating SOS bubble: both switches first need the permissions explained on the /floating-sos screen.
+function FloatingSosSection() {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
+  const router = useRouter();
+  const { state, ready, refresh } = useFloatingSos();
+  // Read again when the user comes back from the "Call after SOS" screen.
+  const [callSettings, setCallSettings] = useState(getCallSettings);
+  useFocusEffect(useCallback(() => setCallSettings(getCallSettings()), []));
+
+  const change = (on: boolean, apply: () => string | null | void) => {
+    if (on && !ready) {
+      router.push('/floating-sos');
+      return;
+    }
+    const problem = apply();
+    if (problem) Alert.alert('Could not start the bubble', problem);
+    void refresh();
+  };
+
+  return (
+    <View style={styles.section}>
+      <Text style={[styles.sectionTitle, { marginBottom: spacing.sm }]}>Floating SOS</Text>
+      {floatingSos.isSupported ? (
+        <>
+          <PermissionRow
+            icon="shield-alt"
+            title="Floating SOS bubble"
+            subtitle="SOS button on top of other apps"
+            value={state?.enabled ?? false}
+            onToggle={() => {
+              const on = !state?.enabled;
+              change(on, () => (on ? floatingSos.turnOn(colors.danger) : floatingSos.turnOff()));
+            }}
+          />
+          <PermissionRow
+            icon="route"
+            title="Start automatically when navigation begins"
+            subtitle="Shows the bubble during the trip"
+            value={state?.autoStartNavigation ?? false}
+            onToggle={() => {
+              const on = !state?.autoStartNavigation;
+              change(on, () => floatingSos.setAutoStartNavigation(on));
+            }}
+          />
+          <ActionRow
+            icon="shield-alt"
+            title="Set up Floating SOS"
+            subtitle="Permissions, battery and help"
+            onPress={() => router.push('/floating-sos')}
+            style={{ marginBottom: 0 }}
+          />
+        </>
+      ) : (
+        <Text style={styles.settingSub}>Available in the Android app build</Text>
+      )}
+      {callSettings ? (
+        <ActionRow
+          icon="phone-alt"
+          title="After SOS, call"
+          subtitle={`${callSettings.testMode ? 'TEST MODE · ' : ''}${CALL_TARGETS.find(t => t.value === callSettings.target)?.label}`}
+          onPress={() => router.push('/sos-call')}
+          style={{ marginTop: spacing.md, marginBottom: 0 }}
+        />
+      ) : null}
+    </View>
+  );
+}
+
 function InfoRow({ icon, label, value, mono }: { icon: 'home' | 'crosshairs'; label: string; value: string; mono?: boolean }) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
@@ -276,7 +350,7 @@ function InfoRow({ icon, label, value, mono }: { icon: 'home' | 'crosshairs'; la
 }
 
 // The switch mirrors the phone's real permission; changing it asks for (or opens) the setting.
-function PermissionRow(props: { icon: 'location-arrow' | 'microphone' | 'sms'; title: string; subtitle: string; value: boolean; onToggle?: () => void }) {
+function PermissionRow(props: { icon: 'location-arrow' | 'microphone' | 'sms' | 'shield-alt' | 'route'; title: string; subtitle: string; value: boolean; onToggle?: () => void }) {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   return (

@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const R = require('../src/services/riskScoring');
+const { printLevelCounts } = require('./levelCounts');
 
 const DATA = path.join(__dirname, '..', '..', 'data');
 const CRIME = path.join(DATA, 'crime');
@@ -301,7 +302,8 @@ function printReport({ scored, trend, regions, railway }) {
   sorted.slice(0, 10).forEach(z => console.log(line(z)));
   console.log('\n10 lowest:');
   sorted.slice(-10).forEach(z => console.log(line(z)));
-  console.log('\nLevels:', JSON.stringify(sorted.reduce((a, z) => ({ ...a, [z.riskLevel]: (a[z.riskLevel] || 0) + 1 }), {})));
+  // Levels are relative (percentiles); the server uses the same cut-offs and refreshes them after an import.
+  printLevelCounts(scored.map(z => z.baseRiskScore));
 }
 
 async function writeToMongo(docs) {

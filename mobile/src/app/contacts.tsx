@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Alert, FlatList, Linking, RefreshControl, Switch, Text, View } from 'react-native';
+import { Alert, FlatList, RefreshControl, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppButton, FormModal, IconButton, PersonRow, StateView, TextField } from '../components/ui';
 import { useAppContext } from '../context/AppContext';
 import { useForm } from '../hooks/useForm';
 import { useTheme } from '../hooks/useTheme';
+import { openDialer } from '../services/sosCallService';
 import { formatPhone, validateName, validatePhone } from '../utils/validation';
 import { EmergencyContact } from '../types';
 import { fontSize, fontWeight, layout, spacing } from '../constants/theme';
@@ -56,7 +57,7 @@ export default function ContactsScreen() {
     ]);
 
   const call = (phone: string) =>
-    Linking.openURL(`tel:${phone}`).catch(() => Alert.alert('Cannot call', 'This device cannot make phone calls.'));
+    void openDialer(phone).then(problem => problem && Alert.alert('Call not made', problem));
 
   const onRefresh = async () => {
     setRefreshing(true);

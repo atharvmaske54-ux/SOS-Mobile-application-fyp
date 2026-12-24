@@ -63,6 +63,29 @@ export type RiskZone = {
 export type RouteLabel = 'Safest' | 'Fastest' | 'Recommended';
 export type TravelMode = 'walking' | 'driving';
 
+// Colour of a part of the route: safe = green, alert = yellow (Medium), care = red (High/Critical).
+export type RouteBand = 'safe' | 'alert' | 'care';
+
+export type RouteStretch = {
+  band: RouteBand;
+  zoneIds: string[];
+  areaName: string;
+  startM: number; // metres from the start of the route
+  endM: number;
+  lengthM: number;
+  tip: string;
+};
+
+// A place to go to for help or company, from OpenStreetMap.
+export type SafeSpot = LatLng & {
+  id: string;
+  type: 'police' | 'hospital' | 'open_late';
+  label: string; // e.g. "Police station", "Pharmacy"
+  name: string;
+  hours?: string; // opening hours as written in OpenStreetMap
+  distanceMeters: number;
+};
+
 export type SafeRoute = {
   id: string;
   labels: RouteLabel[]; // one route can be both Safest and Fastest
@@ -71,7 +94,12 @@ export type SafeRoute = {
   durationMin: number;
   routeRisk: number;
   riskLevel: RiskLevel;
-  zonesCrossed: Pick<RiskZone, 'id' | 'name' | 'riskLevel' | 'riskScore'>[];
+  zonesCrossed: Pick<RiskZone, 'id' | 'name' | 'riskLevel' | 'riskScore' | 'center' | 'radiusMeters'>[];
+  // The four fields below come from the backend (routeInsights.js); missing in USE_MOCK mode.
+  segments?: { band: RouteBand; coordinates: LatLng[] }[];
+  stretches?: RouteStretch[];
+  policeNearby?: SafeSpot[]; // police within 500 m of the route
+  summary?: string; // e.g. "Mostly safe · 1 take-care stretch near Kurla (400 m)"
   // Set on detour routes: the point the route was sent through to avoid a zone.
   via?: LatLng;
   // Rule-based text; replaced by the Gemini explanation when that succeeds (Phase 6).

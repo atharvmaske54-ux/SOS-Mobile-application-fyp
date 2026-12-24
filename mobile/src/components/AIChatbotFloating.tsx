@@ -4,7 +4,7 @@ import {
   Animated,
   Keyboard,
   KeyboardAvoidingView,
-  Linking,
+  Alert,
   Modal,
   Platform,
   ScrollView,
@@ -19,6 +19,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useTheme, useThemedStyles } from "../hooks/useTheme";
 import { apiRequest } from "../services/api";
+import { openDialer } from "../services/sosCallService";
 import {
   fontSize,
   fontWeight,
@@ -303,13 +304,13 @@ export default function AIChatbotFloating() {
         router.push("/contacts");
         break;
       case "call_112":
-        void Linking.openURL("tel:112");
+        void openDialer("112").then((problem) => problem && Alert.alert("Call not made", problem));
         break;
       case "call_100":
-        void Linking.openURL("tel:100");
+        void openDialer("100").then((problem) => problem && Alert.alert("Call not made", problem));
         break;
       case "call_1091":
-        void Linking.openURL("tel:1091");
+        void openDialer("1091").then((problem) => problem && Alert.alert("Call not made", problem));
         break;
       case "legal_info":
         void handleSend("Tell me about legal rights and emergency helplines");

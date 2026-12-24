@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.floatingsos'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.floatingsos"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // Free Google location library, same version as expo-location already uses.
+  implementation 'com.google.android.gms:play-services-location:21.0.1'
+}

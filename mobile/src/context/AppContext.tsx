@@ -21,10 +21,13 @@ import { useAuth } from './AuthContext';
 import * as contactsService from '../services/contactsService';
 import * as liveLocationService from '../services/liveLocationService';
 import * as sosService from '../services/sosService';
+import * as floatingSosService from '../services/floatingSosService';
+import * as sosCallService from '../services/sosCallService';
 import * as journeyService from '../services/journeyService';
 import * as fakeCallService from '../services/fakeCallService';
 import * as voiceRecognitionService from '../services/voiceRecognitionService';
 import { recordProximityRiskAlerts } from '../services/alertHistoryService';
+import { proximityAlertText } from '../logic/riskText';
 import { getRiskZones } from '../services/riskZonesService';
 import { evaluateFakeCallSchedule } from '../logic/fakeCall';
 import {
@@ -117,7 +120,8 @@ const ThemeContext = createContext<ThemeContextType>({ theme: 'light', toggleThe
 export const useThemeContext = () => useContext(ThemeContext);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { status: authStatus } = useAuth();
+  const { status: authStatus, user } = useAuth();
+  const userId = user?.id;
   const [theme, setTheme] = useState<ThemeName>('light');
   const [contacts, setContacts] = useState<EmergencyContact[]>([]);
   // 'loading' until the first server answer; the cached list is shown meanwhile.
@@ -773,12 +777,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         fallbackCoords: liveShareSessionRef.current?.lastLocation ?? null,
       });
 
+      // Keep the Cancel button of the call countdown free of message boxes.
+      await sosCallService.waitForCountdown();
       if (!res.ok) {
         Alert.alert('SOS Dispatch Failed', res.error);
         return { ok: false, error: res.error };
       }
 
       if (res.data.sosSession) {
+        // The SOS record exists now, so the call can be added to it.
+        void sosCallService.uploadCallLog(res.data.sosSession.userId);
         activeSosSessionRef.current = res.data.sosSession;
         setActiveSosSession(res.data.sosSession);
         stopVoiceListener();
@@ -788,7 +796,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const contactNote =
         contactsRef.current.length === 0
           ? 'No trusted contacts saved yet — session recorded on server.'
-          : res.data.smsAttempted
+          : res.data.smsSent
+            ? `Emergency SMS sent to ${res.data.smsSent.sent} of ${res.data.smsSent.total} trusted contacts.`
+            : res.data.smsAttempted
             ? 'SMS composer opened for your trusted contacts.'
             : 'SMS is unavailable on this device, but your SOS session is recorded on server.';
 
@@ -812,6 +822,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
   }, [authStatus, stopVoiceListener]);
+
+  // SOS sent by the Floating SOS bubble or its notification: save it on the server now if the app
+  // is running, otherwise as soon as the app opens (or comes back to the front).
+  useEffect(() => {
+    if (authStatus !== 'signedIn' || !userId) return;
+    const upload = async () => {
+      if (await floatingSosService.uploadPendingSos(userId)) await syncActiveSosSession();
+      await sosCallService.uploadCallLog(userId); // after the SOS records they belong to
+    };
+    void upload();
+    void sosCallService.syncPoliceStations();
+    const stopListening = floatingSosService.onSos(() => void upload());
+    const appState = AppState.addEventListener('change', s => s === 'active' && void upload());
+    return () => {
+      stopListening();
+      appState.remove();
+    };
+  }, [authStatus, userId, syncActiveSosSession]);
 
   const executeVoiceSosDispatch = useCallback(async () => {
     clearVoiceConfirmTimer();
@@ -1293,10 +1321,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             // Never show a popup while the app is in the background (Android crashes with BadTokenException).
             if (created.length > 0 && AppState.currentState === 'active') {
               const first = created[0];
-              Alert.alert(
-                `${first.riskLevel} risk area nearby`,
-                `${first.zoneName} is approximately ${Math.round(first.distanceMeters)} m away. Stay alert and consider another route.`
-              );
+              const text = proximityAlertText(first);
+              Alert.alert(text.title, text.message);
             }
           }).catch(() => {});
         }

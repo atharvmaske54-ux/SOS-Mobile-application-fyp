@@ -1,19 +1,21 @@
 import { memo, useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { FontAwesome5 } from '@expo/vector-icons';
-import MapView, { Circle, Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
-import { LatLng, RiskZone, SafeRoute } from '../../types';
+import { StyleSheet } from 'react-native';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
+import { LatLng, RiskZone, SafeRoute, SafeSpot } from '../../types';
 import { useTheme } from '../../hooks/useTheme';
-import { riskColors } from '../../constants/theme';
 import { withAlpha } from '../../utils/color';
+import { ColouredRoute, RouteZoneLayer, SafeSpotLayer, ZoneLayer } from './layers';
 
 export type MapCanvasProps = {
   user: LatLng | null;
   zones: RiskZone[];
+  showRiskAreas: boolean; // the "Show risk areas" switch, off by default
+  spots: SafeSpot[];
   routes: SafeRoute[];
   selectedRouteId: string | null;
   destination: LatLng | null;
   onZonePress: (zone: RiskZone) => void;
+  onSpotPress: (spot: SafeSpot) => void;
   onRoutePress: (id: string) => void;
   // Increase this number to move the camera back to the user.
   recenterKey: number;
@@ -22,70 +24,25 @@ export type MapCanvasProps = {
 const MUMBAI = { latitude: 19.076, longitude: 72.8777, latitudeDelta: 0.15, longitudeDelta: 0.15 };
 const EDGE = { top: 160, right: 40, bottom: 320, left: 40 };
 
-// The 99 zone circles and their tap pins, in their own memoised layer.
-// Before, every GPS update (about every 10 m) rebuilt all ~200 map objects, which made the
-// Map tab lag. Now they are redrawn only when the zones themselves change.
-const ZoneLayer = memo(function ZoneLayer({ zones, onZonePress, pinBorder }: { zones: RiskZone[]; onZonePress: (zone: RiskZone) => void; pinBorder: string }) {
+// The routes that are not selected: thin grey lines, tap one to choose it.
+const OtherRoutes = memo(function OtherRoutes({ routes, selectedRouteId, onRoutePress, color }: { routes: SafeRoute[]; selectedRouteId: string | null; onRoutePress: (id: string) => void; color: string }) {
   return (
     <>
-      {zones.map(zone => (
-        <Circle
-          key={zone.id}
-          center={zone.center}
-          radius={zone.radiusMeters}
-          strokeColor={riskColors[zone.riskLevel].border}
-          fillColor={withAlpha(riskColors[zone.riskLevel].border, 0.25)}
-          strokeWidth={2}
-        />
-      ))}
-      {/* Circles cannot be tapped, so a small marker in the middle of each zone opens its details. */}
-      {zones.map(zone => (
-        <Marker
-          key={`${zone.id}-pin`}
-          coordinate={zone.center}
-          anchor={{ x: 0.5, y: 0.5 }}
-          tracksViewChanges={false}
-          onPress={() => onZonePress(zone)}
-          accessibilityLabel={`${zone.name}, ${zone.riskLevel} risk`}
-        >
-          <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: riskColors[zone.riskLevel].border, borderWidth: 2, borderColor: pinBorder, justifyContent: 'center', alignItems: 'center' }}>
-            <FontAwesome5 name="exclamation" size={12} color={pinBorder} />
-          </View>
-        </Marker>
+      {routes.filter(r => r.id !== selectedRouteId).map(route => (
+        <Polyline key={route.id} coordinates={route.coordinates} strokeColor={color} strokeWidth={4} zIndex={1} tappable onPress={() => onRoutePress(route.id)} />
       ))}
     </>
   );
 });
 
-// Route lines, also redrawn only when the routes or the selected route change.
-const RouteLayer = memo(function RouteLayer({ routes, selectedRouteId, onRoutePress, selectedColor, otherColor }: { routes: SafeRoute[]; selectedRouteId: string | null; onRoutePress: (id: string) => void; selectedColor: string; otherColor: string }) {
-  // Draw the selected route last so it sits on top of the others.
-  const ordered = [...routes].sort((a, b) => Number(a.id === selectedRouteId) - Number(b.id === selectedRouteId));
-  return (
-    <>
-      {ordered.map(route => {
-        const selected = route.id === selectedRouteId;
-        return (
-          <Polyline
-            key={route.id}
-            coordinates={route.coordinates}
-            strokeColor={selected ? selectedColor : otherColor}
-            strokeWidth={selected ? 6 : 4}
-            zIndex={selected ? 2 : 1}
-            tappable
-            onPress={() => onRoutePress(route.id)}
-          />
-        );
-      })}
-    </>
-  );
-});
-
-// Google map with the risk zones as coloured circles and the route options as lines.
+// Google map. Default view: Safe Spots only. With routes: the chosen route in colours, the areas it
+// crosses (faded) and police nearby. All risk zones appear only when showRiskAreas is on.
 // (MapCanvas.web.tsx is used instead on the web, where react-native-maps is not available.)
-export const MapCanvas = memo(function MapCanvas({ user, zones, routes, selectedRouteId, destination, onZonePress, onRoutePress, recenterKey }: MapCanvasProps) {
+export const MapCanvas = memo(function MapCanvas({ user, zones, showRiskAreas, spots, routes, selectedRouteId, destination, onZonePress, onSpotPress, onRoutePress, recenterKey }: MapCanvasProps) {
   const { colors } = useTheme();
   const map = useRef<MapView>(null);
+  const selected = routes.find(r => r.id === selectedRouteId) ?? null;
+  const planning = routes.length > 0;
 
   // Show the whole trip when routes arrive; otherwise follow the user.
   useEffect(() => {
@@ -109,8 +66,12 @@ export const MapCanvas = memo(function MapCanvas({ user, zones, routes, selected
       showsMyLocationButton={false}
       toolbarEnabled={false}
     >
-      <ZoneLayer zones={zones} onZonePress={onZonePress} pinBorder={colors.white} />
-      <RouteLayer routes={routes} selectedRouteId={selectedRouteId} onRoutePress={onRoutePress} selectedColor={colors.primary} otherColor={withAlpha(colors.textSecondary, 0.7)} />
+      {!planning && showRiskAreas ? <ZoneLayer zones={zones} onZonePress={onZonePress} pinBorder={colors.white} /> : null}
+      {!planning ? <SafeSpotLayer spots={spots} onPress={onSpotPress} border={colors.white} /> : null}
+      {selected ? <RouteZoneLayer route={selected} /> : null}
+      <OtherRoutes routes={routes} selectedRouteId={selectedRouteId} onRoutePress={onRoutePress} color={withAlpha(colors.textSecondary, 0.7)} />
+      {selected ? <ColouredRoute route={selected} width={6} fallbackColor={colors.primary} /> : null}
+      {selected?.policeNearby?.length ? <SafeSpotLayer spots={selected.policeNearby} onPress={onSpotPress} border={colors.white} large /> : null}
       {destination ? <Marker coordinate={destination} pinColor={colors.primary} /> : null}
     </MapView>
   );

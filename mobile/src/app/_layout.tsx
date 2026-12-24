@@ -6,6 +6,7 @@ import { useFonts } from 'expo-font';
 import { AuthProvider, useAuth } from '../context/AuthContext';
 import { AppProvider } from '../context/AppContext';
 import { useTheme } from '../hooks/useTheme';
+import { SosCallCountdown } from '../components/SosCallCountdown';
 import AIChatbotFloating from '../components/AIChatbotFloating';
 import { fetchServerHealth } from '../services/api';
 
@@ -55,6 +56,8 @@ function InnerLayout() {
         <Stack.Screen name="fake-call" options={{ ...header, title: 'Fake Call Setup' }} />
         <Stack.Screen name="incoming-call" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
         <Stack.Screen name="voice-sos" options={{ ...header, title: 'Voice-Activated SOS' }} />
+        <Stack.Screen name="floating-sos" options={{ ...header, title: 'Floating SOS' }} />
+        <Stack.Screen name="sos-call" options={{ ...header, title: 'Call after SOS' }} />
         <Stack.Screen name="check-in" options={{ ...header, title: 'Safety Check-In' }} />
         <Stack.Screen name="share-location" options={{ ...header, title: 'Live Location' }} />
         <Stack.Screen name="journey" options={{ ...header, title: 'Journey Monitor' }} />
@@ -63,6 +66,7 @@ function InnerLayout() {
       {/* The assistant is only for logged-in users, never over the login screens, and not on the
           Map tab, Group tab or Incoming Call screen where its floating button would cover action buttons. */}
       {status === 'signedIn' && !inAuthArea && !onSplash && !onMap && !onGroup && !onIncomingCall ? <AIChatbotFloating /> : null}
+      <SosCallCountdown />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { EmergencyContact, ServiceResult } from '../types';
 import { apiRequest } from './api';
+import { syncContacts } from './floatingSosService';
 import { readJson, StorageKeys, writeJson } from './storage';
 
 export type ContactInput = { name: string; phone: string; relation: string; isPrimary?: boolean };
@@ -9,6 +10,7 @@ export type ContactInput = { name: string; phone: string; relation: string; isPr
 async function saveList(result: ServiceResult<{ contacts: EmergencyContact[] }>): Promise<ServiceResult<EmergencyContact[]>> {
   if (!result.ok) return result;
   await writeJson(StorageKeys.contacts, result.data.contacts);
+  syncContacts(result.data.contacts); // copy for the Floating SOS bubble (native code)
   return { ok: true, data: result.data.contacts };
 }
 

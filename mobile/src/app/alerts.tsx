@@ -7,6 +7,7 @@ import { AppButton, StateView } from '../components/ui';
 import { useTheme } from '../hooks/useTheme';
 import { clearRiskAlerts, getRiskAlerts } from '../services/alertHistoryService';
 import { RiskAlert } from '../types';
+import { LEVEL_TEXT } from '../logic/riskText';
 import { fontSize, fontWeight, layout, radius, riskColors, spacing } from '../constants/theme';
 
 // History of risk-zone warnings (feature 5). Alerts are added by the 200 m zone check in Phase 4.
@@ -39,7 +40,7 @@ export default function AlertsScreen() {
           <StateView
             state="empty"
             icon="bell"
-            message="No risk alerts yet. GuardianX warns you here when you come within 200 m of a High or Critical risk zone."
+            message="No risk alerts yet. GuardianX warns you here when you come near an area where it helps to take care."
           />
         }
         renderItem={({ item }) => {
@@ -57,7 +58,7 @@ export default function AlertsScreen() {
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: fontSize.body, fontWeight: fontWeight.bold, color: colors.text }}>{item.zoneName}</Text>
                 <Text style={{ fontSize: fontSize.small, color: colors.textSecondary, marginTop: 2 }}>
-                  {item.riskLevel} risk · {Math.round(item.distanceMeters)} m away · {new Date(item.timestamp).toLocaleString()}
+                  {LEVEL_TEXT[item.riskLevel]} · {Math.round(item.distanceMeters)} m away · {new Date(item.timestamp).toLocaleString()}
                 </Text>
               </View>
             </View>

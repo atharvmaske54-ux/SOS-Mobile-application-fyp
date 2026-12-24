@@ -1,6 +1,7 @@
 import { EmergencyContact, LatLng, ServiceResult, User } from '../types';
 import { apiRequest } from './api';
 import { readJson, readString, removeKeys, StorageKeys, writeJson, writeString } from './storage';
+import { clearUser, syncContacts } from './floatingSosService';
 import { signOutOfGoogle } from './googleAuth';
 
 type Session = { token: string; user: User; contacts: EmergencyContact[] };
@@ -21,6 +22,7 @@ async function saveSession(result: ServiceResult<Session>): Promise<ServiceResul
   await writeString(StorageKeys.token, token);
   await writeJson(StorageKeys.user, user);
   await writeJson(StorageKeys.contacts, contacts);
+  syncContacts(contacts, user.id); // copy for the Floating SOS bubble (native code)
   return { ok: true, data: user };
 }
 
@@ -42,7 +44,10 @@ export const loginWithGoogle = async (idToken: string) =>
 // The user saved on the phone, used to open the app instantly (and offline) before the server answers.
 export async function getSavedSession(): Promise<User | null> {
   const token = await readString(StorageKeys.token);
-  return token ? readJson<User>(StorageKeys.user) : null;
+  const user = token ? await readJson<User>(StorageKeys.user) : null;
+  // Users who were already logged in when the Floating SOS bubble was added also need the native copy.
+  if (user) syncContacts((await readJson<EmergencyContact[]>(StorageKeys.contacts)) ?? [], user.id);
+  return user;
 }
 
 // Fresh profile from the server; also refreshes the saved copy.
@@ -51,6 +56,7 @@ export async function fetchProfile(): Promise<ServiceResult<User>> {
   if (!result.ok) return result;
   await writeJson(StorageKeys.user, result.data.user);
   await writeJson(StorageKeys.contacts, result.data.contacts);
+  syncContacts(result.data.contacts, result.data.user.id);
   return { ok: true, data: result.data.user };
 }
 
@@ -65,6 +71,7 @@ export async function updateProfile(update: ProfileUpdate): Promise<ServiceResul
 
 // Logging out removes everything personal from the phone.
 export async function logout(): Promise<void> {
+  clearUser(); // native contacts removed, Floating SOS bubble off
   await removeKeys(StorageKeys.token, StorageKeys.user, StorageKeys.contacts, StorageKeys.riskAlerts);
   await signOutOfGoogle();
 }

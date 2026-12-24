@@ -6,6 +6,7 @@ const { checkPermission } = require('../middleware/rbacMiddleware');
 
 router.post('/trigger', verifyAuth, checkPermission('trigger_sos'), sosController.triggerSOS);
 router.post('/location-update', verifyAuth, sosController.updateLiveLocation);
+router.post('/call-log', verifyAuth, sosController.addCallLog);
 router.post('/cancel', verifyAuth, sosController.cancelSOS);
 
 router.get('/active', verifyAuth, sosController.getActiveSOS);

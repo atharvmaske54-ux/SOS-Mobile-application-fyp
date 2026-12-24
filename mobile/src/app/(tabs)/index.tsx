@@ -11,6 +11,7 @@ import { getJourneyDisplayInfo } from '../../logic/trackingTimers';
 import { formatScheduleCountdown } from '../../logic/fakeCall';
 import { getListeningStatusMeta } from '../../logic/voiceSos';
 import { useThemedStyles, useTheme } from '../../hooks/useTheme';
+import { LEVEL_TEXT } from '../../logic/riskText';
 import { fontSize, fontWeight, layout, radius, spacing, Palette, Shadows, riskColors } from '../../constants/theme';
 
 export default function HomeScreen() {
@@ -47,8 +48,8 @@ export default function HomeScreen() {
     here === 'loading' || !here.ok || zones.length === 0
       ? null
       : currentZone
-        ? { label: `${currentZone.riskLevel} risk zone`, ...riskColors[currentZone.riskLevel] }
-        : { label: 'No risk zone', color: colors.safe, bg: colors.safeLight };
+        ? { label: LEVEL_TEXT[currentZone.riskLevel], ...riskColors[currentZone.riskLevel] }
+        : { label: 'No risk data here', color: colors.textSecondary, bg: colors.border };
   const [sosScale] = useState(() => new Animated.Value(1));
 
   const handleInstantSOS = () => {

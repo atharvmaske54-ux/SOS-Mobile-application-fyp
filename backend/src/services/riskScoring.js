@@ -101,6 +101,58 @@ function riskLevel(score) {
   return 'Low';
 }
 
+// Step 6b – RELATIVE levels (used by the app since Dec 2026).
+// Fixed bands painted most of Mumbai High/Critical, which is not useful for a user. Instead
+// each zone is compared with all the other zones (percentiles), after the time factor:
+//   Low = lowest 40%, Medium = next 35%, High = next 15%, Critical = top 10%.
+// The cut-off scores are worked out separately for day, evening and night and cached
+// (see zoneService.js), so they are recalculated only when the zones are imported again.
+// Zones with exactly the same score always get the same level, so the real counts can be
+// slightly different from 40/35/15/10.
+const PERCENTILE_BANDS = { Medium: 0.4, High: 0.75, Critical: 0.9 }; // where each level starts
+const TIME_FACTORS = { day: 1.0, evening: 1.15, night: 1.3 };
+// Percentiles need a real set of zones; with fewer than this the fixed bands above are used.
+const MIN_ZONES_FOR_PERCENTILES = 10;
+
+// The lowest score that counts as Medium, High and Critical in this list of scores.
+// Ties go to the calmer level: a zone must score HIGHER than the last zone of the level below.
+function percentileCutoffs(scores) {
+  const sorted = [...scores].sort((a, b) => a - b);
+  const startOf = share => sorted[Math.max(0, Math.ceil(share * sorted.length) - 1)] + 1; // scores are whole numbers
+  return { Medium: startOf(PERCENTILE_BANDS.Medium), High: startOf(PERCENTILE_BANDS.High), Critical: startOf(PERCENTILE_BANDS.Critical) };
+}
+
+function levelFromCutoffs(score, cutoffs) {
+  if (score >= cutoffs.Critical) return 'Critical';
+  if (score >= cutoffs.High) return 'High';
+  if (score >= cutoffs.Medium) return 'Medium';
+  return 'Low';
+}
+
+// Cut-offs for each time of day, from the zones' base scores (before the time factor).
+// Each period uses the score after its own time factor, exactly like the app shows it.
+function periodCutoffs(baseScores) {
+  return Object.fromEntries(
+    Object.entries(TIME_FACTORS).map(([period, factor]) => [
+      period,
+      percentileCutoffs(baseScores.map(b => Math.round(Math.min(100, b * factor)))),
+    ])
+  );
+}
+
+// Gives every zone its relative level. `cutoffs` = periodCutoffs(...) for the same zones.
+function applyPercentileLevels(zones, cutoffs) {
+  if (zones.length < MIN_ZONES_FOR_PERCENTILES || !cutoffs) return zones;
+  return zones.map(z => ({ ...z, riskLevel: levelFromCutoffs(z.riskScore, cutoffs[z.timePeriod] || cutoffs.day) }));
+}
+
+// How many zones are in each level, e.g. { Low: 40, Medium: 35, High: 14, Critical: 10 }.
+function countLevels(zones) {
+  const counts = { Low: 0, Medium: 0, High: 0, Critical: 0 };
+  zones.forEach(z => { counts[z.riskLevel] += 1; });
+  return counts;
+}
+
 // Scores every zone in one go: the city average W is the mean W of all zones given.
 function scoreZones(rawZones, date = new Date()) {
   const ws = rawZones.map(z => weightedCrime(z.crimeData));
@@ -244,4 +296,12 @@ module.exports = {
   newsAdjustment,
   zoneReason,
   applyTimeToStoredZones,
+  PERCENTILE_BANDS,
+  TIME_FACTORS,
+  MIN_ZONES_FOR_PERCENTILES,
+  percentileCutoffs,
+  levelFromCutoffs,
+  periodCutoffs,
+  applyPercentileLevels,
+  countLevels,
 };

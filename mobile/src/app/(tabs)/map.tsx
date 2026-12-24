@@ -18,17 +18,21 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { MapCanvas } from "../../components/map/MapCanvas";
 import { RouteCard } from "../../components/map/RouteCard";
+import { SpotDetails } from "../../components/map/SpotDetails";
 import { ZoneDetails } from "../../components/map/ZoneDetails";
 import { IconButton, StateView } from "../../components/ui";
 import { useLiveLocation } from "../../hooks/useLiveLocation";
 import { recordProximityRiskAlerts } from "../../services/alertHistoryService";
 import { getFastPosition } from "../../services/locationService";
 import { useRiskZones } from "../../hooks/useRiskZones";
+import { useSafeSpots } from "../../hooks/useSafeSpots";
+import { haversineMeters } from "../../logic/navigation";
+import { proximityAlertText } from "../../logic/riskText";
 import { useTheme, useThemedStyles } from "../../hooks/useTheme";
 import { setNavigationTrip } from "../../services/navigationTrip";
 import { wakeServer } from "../../services/api";
 import { getSafeRoutes, searchPlaces } from "../../services/routingService";
-import { Place, RiskLevel, RiskZone, SafeRoute, TravelMode } from "../../types";
+import { Place, RiskLevel, RiskZone, SafeRoute, SafeSpot, TravelMode } from "../../types";
 import {
   fontSize,
   fontWeight,
@@ -36,6 +40,7 @@ import {
   Palette,
   radius,
   riskColors,
+  safeSpotStyle,
   Shadows,
   spacing,
 } from "../../constants/theme";
@@ -76,6 +81,7 @@ export default function MapScreen() {
   const { location, retry: retryLocation } = useLiveLocation();
   const zones = useRiskZones();
   const user = location.status === "ready" ? location.coords : null;
+  const safeSpots = useSafeSpots(user);
   const latitude = location.status === 'ready' ? location.coords.latitude : null;
   const longitude = location.status === 'ready' ? location.coords.longitude : null;
   useEffect(() => {
@@ -85,10 +91,8 @@ export default function MapScreen() {
     recordProximityRiskAlerts({ latitude, longitude }, zoneList).then(newAlerts => {
       if (cancelled || newAlerts.length === 0) return;
       const first = newAlerts[0];
-      Alert.alert(
-        `${first.riskLevel} risk area nearby`,
-        `${first.zoneName} is approximately ${Math.round(first.distanceMeters)} m away. Stay alert and consider another route.`,
-      );
+      const text = proximityAlertText(first);
+      Alert.alert(text.title, text.message);
     }).catch(() => {
       // A local alert-history failure must never interrupt map or SOS functionality.
     });
@@ -102,6 +106,9 @@ export default function MapScreen() {
   const [routes, setRoutes] = useState<Routes>({ status: "idle" });
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [zoneOpen, setZoneOpen] = useState<RiskZone | null>(null);
+  const [spotOpen, setSpotOpen] = useState<SafeSpot | null>(null);
+  // Off by default: the map opens calm, with Safe Spots only.
+  const [showRiskAreas, setShowRiskAreas] = useState(false);
   const [recenterKey, setRecenterKey] = useState(0);
 
   // Wake the free server now, so routes come back quickly when the user searches.
@@ -158,6 +165,12 @@ export default function MapScreen() {
     planRoutes(place, mode);
   };
 
+  // "Route here" on a Safe Spot: the same flow as choosing a search result.
+  const routeToSpot = (spot: SafeSpot) => {
+    setSpotOpen(null);
+    chooseDestination({ id: spot.id, name: spot.name, address: spot.label, latitude: spot.latitude, longitude: spot.longitude });
+  };
+
   const changeMode = (next: TravelMode) => {
     setMode(next);
     if (destination) planRoutes(destination, next);
@@ -190,10 +203,13 @@ export default function MapScreen() {
       <MapCanvas
         user={user}
         zones={zones.zones}
+        showRiskAreas={showRiskAreas}
+        spots={safeSpots.spots}
         routes={routeList}
         selectedRouteId={selectedRouteId}
         destination={destination}
         onZonePress={setZoneOpen}
+        onSpotPress={setSpotOpen}
         onRoutePress={setSelectedRouteId}
         recenterKey={recenterKey}
       />
@@ -253,6 +269,23 @@ export default function MapScreen() {
               </Text>
             </Pressable>
           ))}
+          {routes.status === "idle" ? (
+            <Pressable
+              onPress={() => setShowRiskAreas((on) => !on)}
+              style={[styles.modeChip, showRiskAreas && styles.modeChipActive]}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: showRiskAreas }}
+            >
+              <FontAwesome5
+                name={showRiskAreas ? "eye" : "eye-slash"}
+                size={12}
+                color={showRiskAreas ? colors.white : colors.primary}
+              />
+              <Text style={[styles.modeText, showRiskAreas && { color: colors.white }]}>
+                Show risk areas
+              </Text>
+            </Pressable>
+          ) : null}
           {showSample ? (
             <View
               style={[styles.modeChip, { backgroundColor: colors.mediumLight }]}
@@ -337,6 +370,12 @@ export default function MapScreen() {
             </Text>
           </View>
         ) : null}
+        {safeSpots.error ? (
+          <Pressable style={styles.banner} onPress={safeSpots.retry} accessibilityRole="button">
+            <FontAwesome5 name="wifi" size={12} color={colors.medium} />
+            <Text style={styles.bannerText}>Safe spots could not be loaded. Tap to retry.</Text>
+          </Pressable>
+        ) : null}
         {zones.status === "error" ? (
           <Pressable
             style={styles.banner}
@@ -374,7 +413,15 @@ export default function MapScreen() {
           pointerEvents="box-none"
         >
           <View style={styles.legend}>
-            {LEVELS.map((level) => (
+            {(Object.keys(safeSpotStyle) as SafeSpot["type"][]).map((type) => (
+              <View key={type} style={styles.legendItem}>
+                <View style={[styles.legendIcon, { backgroundColor: safeSpotStyle[type].color }]}>
+                  <FontAwesome5 name={safeSpotStyle[type].icon} size={8} color={colors.white} solid />
+                </View>
+                <Text style={styles.legendText}>{safeSpotStyle[type].label}</Text>
+              </View>
+            ))}
+            {showRiskAreas && LEVELS.map((level) => (
               <View key={level} style={styles.legendItem}>
                 <View
                   style={[
@@ -445,6 +492,12 @@ export default function MapScreen() {
         </View>
       ) : null}
 
+      <SpotDetails
+        spot={spotOpen}
+        distanceM={spotOpen && user ? haversineMeters(user, spotOpen) : null}
+        onRoute={routeToSpot}
+        onClose={() => setSpotOpen(null)}
+      />
       <ZoneDetails zone={zoneOpen} onClose={() => setZoneOpen(null)} />
     </View>
   );
@@ -555,6 +608,7 @@ const makeStyles = (c: Palette, s: Shadows) =>
       ...s.subtle,
     },
     legendItem: { flexDirection: "row", alignItems: "center", gap: 4 },
+    legendIcon: { width: 18, height: 18, borderRadius: 9, alignItems: "center", justifyContent: "center" },
     legendDot: { width: 10, height: 10, borderRadius: 5 },
     legendText: { fontSize: fontSize.caption, color: c.text },
     recenter: { ...s.subtle, borderRadius: radius.round },

@@ -3,45 +3,19 @@
 // and an AI explanation (Phase 6) may only describe the result, never change it.
 // mobile-app/src/logic/riskEngine.ts mirrors this file for USE_MOCK mode; keep them in sync.
 
+const { distanceMeters, samplePoints } = require('../utils/geo');
+const { routeInsights, areaName } = require('./routeInsights');
+
 // OSRM servers run by FOSSGIS: unlike the main OSRM demo server they have real walking routes.
 const OSRM_URL = {
   walking: 'https://routing.openstreetmap.de/routed-foot/route/v1/driving',
   driving: 'https://routing.openstreetmap.de/routed-car/route/v1/driving',
 };
-const SAMPLE_SPACING_METERS = 75;
 const MAX_ROUTES = 3;
 // A detour point is placed this far outside the edge of the zone being avoided.
 const DETOUR_CLEARANCE_METERS = 400;
 // Detours more than twice as long as the quickest route are not useful, so they are dropped.
 const MAX_DETOUR_RATIO = 2;
-
-// Great-circle distance in metres (haversine formula).
-function distanceMeters(a, b) {
-  const R = 6371000;
-  const rad = Math.PI / 180;
-  const dLat = (b.latitude - a.latitude) * rad;
-  const dLng = (b.longitude - a.longitude) * rad;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-
-// A point every ~75 m along the route line. Route points can be far apart on straight roads,
-// so extra points are added in between; otherwise a small zone could be "jumped over".
-function samplePoints(path, spacing = SAMPLE_SPACING_METERS) {
-  if (path.length === 0) return [];
-  const points = [path[0]];
-  for (let i = 1; i < path.length; i++) {
-    const from = path[i - 1];
-    const to = path[i];
-    const steps = Math.floor(distanceMeters(from, to) / spacing);
-    for (let s = 1; s <= steps; s++) {
-      const t = (s * spacing) / distanceMeters(from, to);
-      points.push({ latitude: from.latitude + (to.latitude - from.latitude) * t, longitude: from.longitude + (to.longitude - from.longitude) * t });
-    }
-    points.push(to);
-  }
-  return points;
-}
 
 // Zones the route passes through. A zone is counted once even if many sample points fall inside it.
 // routeRisk = sum of (zone base score × time factor) for every zone crossed.
@@ -59,7 +33,7 @@ function evaluateRoute(path, zones) {
   return {
     routeRisk: Math.round(routeRisk),
     riskLevel: zonesCrossed.length ? worst : 'Low',
-    zonesCrossed: zonesCrossed.map(z => ({ id: z.id, name: z.name, riskLevel: z.riskLevel, riskScore: z.riskScore })),
+    zonesCrossed: zonesCrossed.map(z => ({ id: z.id, name: z.name, riskLevel: z.riskLevel, riskScore: z.riskScore, center: z.center, radiusMeters: z.radiusMeters })),
   };
 }
 
@@ -100,8 +74,11 @@ function rankRoutes(routes) {
 // unavailable, and given to the AI as the facts it must stick to.
 function explainRoute(route, all, safest, fastest) {
   const parts = [];
-  if (route.zonesCrossed.length === 0) parts.push('Passes through no known risk zones.');
-  else parts.push(`Passes through ${route.zonesCrossed.length} risk zone(s): ${route.zonesCrossed.map(z => `${z.name} (${z.riskLevel})`).join(', ')}.`);
+  // Only the areas that need some care are named; Low zones are nothing to worry about.
+  const care = route.zonesCrossed.filter(z => z.riskLevel !== 'Low');
+  if (route.zonesCrossed.length === 0) parts.push('We have no safety data for this area yet.');
+  else if (care.length === 0) parts.push('No areas on this route need extra care.');
+  else parts.push(`Stay alert around ${care.slice(0, 3).map(areaName).join(', ')}${care.length > 3 ? ` and ${care.length - 3} more area(s)` : ''}.`);
 
   if (all.length === 1) parts.push('This is the only route found for this trip.');
   else {
@@ -207,7 +184,11 @@ async function calculateSafeRoutes(origin, destination, mode, scoredZones) {
 
   const quickest = Math.min(...routes.map(r => r.durationMin));
   routes = routes.filter(r => r.durationMin <= quickest * MAX_DETOUR_RATIO).map((r, i) => ({ ...r, id: `route-${i + 1}` }));
-  return rankRoutes(routes).map(({ balanceScore, ...route }) => ({ ...route, balanceScore: Math.round(balanceScore * 100) / 100 }));
+  return rankRoutes(routes).map(route => ({
+    ...route,
+    balanceScore: Math.round(route.balanceScore * 100) / 100,
+    ...routeInsights(route.coordinates, scoredZones), // colours, tips, police nearby, summary
+  }));
 }
 
 module.exports = { distanceMeters, samplePoints, evaluateRoute, rankRoutes, explainRoute, detourPoints, calculateSafeRoutes };

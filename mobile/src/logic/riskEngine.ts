@@ -1,6 +1,7 @@
 // GuardianX rule-based risk engine (TypeScript copy of backend-api/services/riskScoring.js and
 // safeRouting.js). The app uses it only when USE_MOCK is on; normally the backend does this work.
 // Keep both copies identical in behaviour: the same inputs must give the same scores and labels.
+import { areaName } from './riskText';
 import { LatLng, RiskLevel, RiskZone, RouteLabel, SafeRoute } from '../types';
 
 const TIME_ZONE = 'Asia/Kolkata';
@@ -78,6 +79,8 @@ export function timeFactor(date: Date, location: LatLng) {
   return { factor: 1.0, period: 'day' as const };
 }
 
+// Fixed bands. The backend uses percentile levels (riskScoring.js step 6b), but those need at
+// least 10 zones and the sample data has only 8, so USE_MOCK mode keeps these bands.
 // 0–34 Low, 35–59 Medium, 60–74 High, 75–100 Critical
 export function riskLevel(score: number): RiskLevel {
   if (score >= 75) return 'Critical';
@@ -158,7 +161,7 @@ export function evaluateRoute(path: LatLng[], zones: RiskZone[]) {
   return {
     routeRisk: Math.round(list.reduce((sum, z) => sum + z.baseScore * z.timeFactor, 0)),
     riskLevel: list.reduce<RiskLevel>((lvl, z) => (LEVEL_ORDER.indexOf(z.riskLevel) > LEVEL_ORDER.indexOf(lvl) ? z.riskLevel : lvl), 'Low'),
-    zonesCrossed: list.map(z => ({ id: z.id, name: z.name, riskLevel: z.riskLevel, riskScore: z.riskScore })),
+    zonesCrossed: list.map(z => ({ id: z.id, name: z.name, riskLevel: z.riskLevel, riskScore: z.riskScore, center: z.center, radiusMeters: z.radiusMeters })),
   };
 }
 
@@ -194,8 +197,10 @@ export function rankRoutes(routes: EvaluatedRoute[]): SafeRoute[] {
 
 export function explainRoute(route: EvaluatedRoute, all: EvaluatedRoute[], safest: EvaluatedRoute, fastest: EvaluatedRoute) {
   const parts: string[] = [];
-  if (route.zonesCrossed.length === 0) parts.push('Passes through no known risk zones.');
-  else parts.push(`Passes through ${route.zonesCrossed.length} risk zone(s): ${route.zonesCrossed.map(z => `${z.name} (${z.riskLevel})`).join(', ')}.`);
+  const care = route.zonesCrossed.filter(z => z.riskLevel !== 'Low');
+  if (route.zonesCrossed.length === 0) parts.push('We have no safety data for this area yet.');
+  else if (care.length === 0) parts.push('No areas on this route need extra care.');
+  else parts.push(`Stay alert around ${care.slice(0, 3).map(z => areaName(z.name)).join(', ')}${care.length > 3 ? ` and ${care.length - 3} more area(s)` : ''}.`);
   if (all.length === 1) parts.push('This is the only route found for this trip.');
   else {
     parts.push(route.id === safest.id ? `Lowest risk of the ${all.length} routes checked (risk ${route.routeRisk}).` : `Risk ${route.routeRisk}, compared with ${safest.routeRisk} on the safest route.`);

@@ -2,6 +2,8 @@ import * as Location from 'expo-location';
 import { EmergencyContact, LatLng, ServiceResult, SosSession } from '../types';
 import { apiRequest } from './api';
 import { getFastPosition, reverseGeocode, withTimeout } from './locationService';
+import { sendSosNatively } from './floatingSosService';
+import { callAfterMessagingApp, startCallNow } from './sosCallService';
 import { openSmsComposer } from './smsService';
 
 export type LatestLocationInfo = {
@@ -48,6 +50,8 @@ export async function getLatestAvailableLocation(
 export type DispatchSosResult = {
   backendOk: boolean;
   smsAttempted: boolean;
+  // Set when the SMS was sent automatically instead of opening the messaging app.
+  smsSent?: { sent: number; total: number };
   location: LatestLocationInfo;
   sosSession?: SosSession | null;
   error?: string;
@@ -74,7 +78,19 @@ export async function dispatchEmergencySOS(options: {
   });
 
   let smsAttempted = false;
-  if (options.contacts.length > 0) {
+  let smsSent: DispatchSosResult['smsSent'];
+
+  // SOS button: if the user allowed SMS for the Floating SOS bubble, use the same native code.
+  if (options.mode === 'instant' && options.contacts.length > 0) {
+    const native = await sendSosNatively(location.coords);
+    if (native && native.sent > 0) {
+      smsAttempted = true;
+      smsSent = { sent: native.sent, total: native.total };
+    }
+  }
+
+  // Otherwise (or if nothing could be sent) open the messaging app, as before.
+  if (!smsAttempted && options.contacts.length > 0) {
     try {
       const message =
         options.mode === 'timer_expired'
@@ -86,6 +102,11 @@ export async function dispatchEmergencySOS(options: {
       // never hangs waiting for the user to come back from the messaging app.
       const sms = await openSmsComposer(options.contacts.map(c => c.phone), message);
       smsAttempted = sms.ok;
+      // SOS button only: the call that native triggerSos() would have started.
+      if (options.mode === 'instant') {
+        if (sms.ok) callAfterMessagingApp();
+        else startCallNow();
+      }
     } catch {
       // Keep going so backend SOS status is still reported cleanly.
     }
@@ -102,6 +123,7 @@ export async function dispatchEmergencySOS(options: {
     data: {
       backendOk: backendRes.ok,
       smsAttempted,
+      ...(smsSent ? { smsSent } : {}),
       location,
       sosSession: backendRes.ok ? backendRes.data.sosSession : null,
       ...(backendRes.ok ? {} : { error: backendRes.error }),

@@ -1,6 +1,6 @@
 const RiskZone = require('../models/RiskZone');
 const { isMongoDBConnected } = require('../config/db');
-const { scoreZones, applyTimeToStoredZones } = require('./riskScoring');
+const { scoreZones, applyTimeToStoredZones, periodCutoffs, applyPercentileLevels, MIN_ZONES_FOR_PERCENTILES } = require('./riskScoring');
 
 // Reads the raw zone data (crime counts + surroundings) from MongoDB and scores it with the
 // GuardianX formula at request time, so the time factor is always for "now".
@@ -54,15 +54,33 @@ function toStoredZone(doc) {
   };
 }
 
+// Percentile cut-offs (day / evening / night) for the current set of zones, cached.
+// The key changes only when the zones change (i.e. after scripts/importZones.js --write),
+// so the cut-offs are recalculated once per import, not on every request.
+let cutoffCache = { key: null, cutoffs: null };
+function cutoffsFor(zones) {
+  const key = zones.map(z => z.baseScore).join(',');
+  if (cutoffCache.key !== key) cutoffCache = { key, cutoffs: periodCutoffs(zones.map(z => z.baseScore)) };
+  return cutoffCache.cutoffs;
+}
+
+// What the app is told about how levels were chosen (shown nowhere yet; useful for checking).
+function levelInfo(zones) {
+  if (zones.length < MIN_ZONES_FOR_PERCENTILES) return { method: 'fixed', bands: '0-34 Low, 35-59 Medium, 60-74 High, 75+ Critical' };
+  return { method: 'percentile', bands: 'Low lowest 40%, Medium next 35%, High next 15%, Critical top 10%', cutoffs: cutoffsFor(zones) };
+}
+
 // Scores every zone for the given time. Pure function (no database) so it can be unit-tested.
 function scoreStoredDocs(docs, date = new Date()) {
   const valid = docs.filter(d => d.location?.coordinates?.length === 2);
   const real = valid.filter(d => d.scoringVersion === 2);
   const old = valid.filter(d => d.scoringVersion !== 2);
-  return [
+  const zones = [
     ...applyTimeToStoredZones(real.map(toStoredZone), date),
     ...(old.length ? scoreZones(old.map(toRawZone), date) : []),
   ];
+  // Relative levels (see riskScoring.js step 6b). With very few zones the fixed bands stay.
+  return zones.length >= MIN_ZONES_FOR_PERCENTILES ? applyPercentileLevels(zones, cutoffsFor(zones)) : zones;
 }
 
 async function getScoredZones(date = new Date()) {
@@ -75,4 +93,4 @@ async function getScoredZones(date = new Date()) {
   return scoreStoredDocs(docs, date);
 }
 
-module.exports = { getScoredZones, scoreStoredDocs };
+module.exports = { getScoredZones, scoreStoredDocs, levelInfo };

@@ -1,5 +1,8 @@
 const { calculateSafeRoutes } = require('../services/safeRouting');
 const { getScoredZones } = require('../services/zoneService');
+const { nearbySafeSpots } = require('../services/safeSpots');
+const PoliceStation = require('../models/PoliceStation');
+const { isMongoDBConnected } = require('../config/db');
 
 // Nominatim's usage policy asks for a real User-Agent and at most 1 request per second,
 // so searches go through the backend and identical searches are cached for an hour.
@@ -77,6 +80,21 @@ const calculateSafeRoute = async (req, res) => {
   }
 };
 
+
+// GET /map/safe-spots?lat=..&lng=..&radius=..
+// Police stations, hospitals and places open late near a point, from our own OSM file.
+const getSafeSpots = (req, res) => {
+  const { lat, lng } = req.query;
+  const point = { latitude: Number(lat), longitude: Number(lng) };
+  const radius = Number(req.query.radius || 3000);
+  if (!lat || !lng || !isLatLng(point) || Math.abs(point.latitude) > 90 || Math.abs(point.longitude) > 180) {
+    return res.status(400).json({ success: false, message: 'A valid latitude and longitude are required.' });
+  }
+  if (!Number.isFinite(radius) || radius < 100 || radius > 10000) {
+    return res.status(400).json({ success: false, message: 'Radius must be between 100 and 10000 metres.' });
+  }
+  res.json({ success: true, source: 'OpenStreetMap', spots: nearbySafeSpots(point, radius) });
+};
 
 // GET /map/nearby?lat=..&lng=..&radius=..
 // Uses OpenStreetMap data through Overpass. Results are informational; users should
@@ -212,4 +230,24 @@ const findNearbyEmergencyServices = async (req, res) => {
   }
 };
 
-module.exports = { searchDestination, calculateSafeRoute, findNearbyEmergencyServices };
+// GET /map/police-stations – local stations with a phone number and a position. The app keeps this
+// small list on the phone, so "Call nearest police station" works without internet.
+const getPoliceStations = async (req, res) => {
+  if (!isMongoDBConnected()) return res.status(503).json({ success: false, message: 'Police station data is not available right now.' });
+  try {
+    const docs = await PoliceStation.find({ type: 'local', 'phones.0': { $exists: true }, location: { $exists: true } }).sort('psId').lean();
+    res.json({
+      success: true,
+      stations: docs.map(d => ({
+        id: d.psId, name: d.name, phone: d.phones[0],
+        longitude: d.location.coordinates[0], latitude: d.location.coordinates[1], exact: d.locationExact,
+      })),
+    });
+  } catch (err) {
+    console.error('[MapController.policeStations]', err.message);
+    res.status(500).json({ success: false, message: 'Could not load police stations.' });
+  }
+};
+
+module.exports = {
+  getPoliceStations, getSafeSpots, searchDestination, calculateSafeRoute, findNearbyEmergencyServices };

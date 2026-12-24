@@ -1,4 +1,4 @@
-import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,6 +6,7 @@ import { useAppContext } from '../../context/AppContext';
 import { useTheme, useThemedStyles } from '../../hooks/useTheme';
 import { fontSize, fontWeight, layout, Palette, radius, Shadows, spacing } from '../../constants/theme';
 import { ensureLocationPermission, getFastPosition } from '../../services/locationService';
+import { openDialer } from '../../services/sosCallService';
 import { openSmsComposer } from '../../services/smsService';
 
 export default function GroupScreen() {
@@ -16,10 +17,7 @@ export default function GroupScreen() {
   const { contacts } = useAppContext();
 
   const handleCall = (phone: string) => {
-    const url = `tel:${phone}`;
-    Linking.openURL(url).catch(() => {
-      Alert.alert('Dialer Unavailable', 'Phone dialer is not available on this device.');
-    });
+    void openDialer(phone).then(problem => problem && Alert.alert('Call not made', problem));
   };
 
   const handleGroupCall = () => {

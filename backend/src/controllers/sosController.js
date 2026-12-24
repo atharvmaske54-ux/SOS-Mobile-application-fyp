@@ -2,6 +2,15 @@ const dataStore = require('../store/dataStore');
 
 const ALLOWED_MODES = ['instant', 'silent', 'voice', 'timer_expired'];
 
+// An SOS sent while the phone was offline is uploaded later, with the time it really happened.
+// Accepts only a sensible past time (up to 7 days old); anything else means "now".
+const MAX_SOS_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const resolveTriggeredAt = value => {
+  const time = typeof value === 'string' ? Date.parse(value) : NaN;
+  const age = Date.now() - time;
+  return new Date(age >= 0 && age <= MAX_SOS_AGE_MS ? time : Date.now()).toISOString();
+};
+
 const triggerSOS = (req, res) => {
   try {
     const userId = req.user?.id;
@@ -74,7 +83,7 @@ const triggerSOS = (req, res) => {
       contactsNotified: broadcastList,
       authorityAlerted: 'Campus Security Incident Control Room',
       trackingUrl: `https://saferoute.app/track/sos-${sosId}`,
-      triggeredAt: new Date().toISOString(),
+      triggeredAt: resolveTriggeredAt(req.body?.triggeredAt),
       locationHistory: hasCoords
         ? [{ latitude: lat, longitude: lon, timestamp: new Date().toISOString() }]
         : []
@@ -171,6 +180,35 @@ const updateLiveLocation = (req, res) => {
   });
 };
 
+// POST /sos/call-log – saves one automatic call attempt (target, time, result) in the SOS record.
+// It belongs to the user's newest SOS that started before the call. saved: false means that SOS is
+// not on the server yet, so the app keeps the entry and tries again later.
+const addCallLog = (req, res) => {
+  const userId = req.user?.id;
+  const { id, target, label, time, result, testMode } = req.body || {};
+  const calledAt = Number(time);
+  if (!id || !target || !result || !Number.isFinite(calledAt)) {
+    return res.status(400).json({ success: false, message: 'Call id, target, time and result are required.' });
+  }
+  const text = (value, max) => String(value ?? '').slice(0, max);
+
+  const session = dataStore
+    .filter('sosSessions', s => s.userId === userId && Date.parse(s.triggeredAt) <= calledAt + 60000)
+    .sort((a, b) => Date.parse(b.triggeredAt) - Date.parse(a.triggeredAt))[0];
+  // An SOS from long before the call is a different emergency.
+  if (!session || calledAt - Date.parse(session.triggeredAt) > 60 * 60 * 1000) return res.json({ success: true, saved: false });
+
+  const call = {
+    id: text(id, 60), target: text(target, 20), label: text(label, 120),
+    time: new Date(calledAt).toISOString(), result: text(result, 200), testMode: testMode === true,
+  };
+  dataStore.update('sosSessions', s => s.id === session.id, s => ({
+    ...s,
+    calls: [...(s.calls || []).filter(c => c.id !== call.id), call], // the same entry sent twice is kept once
+  }));
+  res.json({ success: true, saved: true });
+};
+
 const cancelSOS = (req, res) => {
   const userId = req.user?.id;
   const { sosId, reason } = req.body || {};
@@ -232,6 +270,7 @@ const getSOSHistory = (req, res) => {
 };
 
 module.exports = {
+  addCallLog,
   triggerSOS,
   updateLiveLocation,
   cancelSOS,

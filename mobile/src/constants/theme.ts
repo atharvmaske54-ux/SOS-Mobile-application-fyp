@@ -64,6 +64,13 @@ export const riskColors = {
   Critical: { color: '#DC2626', bg: '#FEE2E2', border: '#EF4444' },
 } as const;
 
+// Safe Spots on the map: each type has its own icon and colour (none of the risk colours).
+export const safeSpotStyle = {
+  police: { icon: 'shield-alt', color: '#2563EB', label: 'Police' },
+  hospital: { icon: 'plus', color: '#DB2777', label: 'Hospital' },
+  open_late: { icon: 'store', color: '#0D9488', label: 'Open late' },
+} as const;
+
 export const spacing = {
   xxs: 4,
   xs: 8,

@@ -10,6 +10,7 @@ import { NavigationMap } from '../components/map/NavigationMap';
 import { AppButton, IconButton } from '../components/ui';
 import { useAppContext } from '../context/AppContext';
 import { useRiskZones } from '../hooks/useRiskZones';
+import { BAND_TEXT, proximityAlertText } from '../logic/riskText';
 import { useTheme, useThemedStyles } from '../hooks/useTheme';
 import { fontSize, fontWeight, Palette, radius, Shadows, spacing } from '../constants/theme';
 import {
@@ -22,6 +23,7 @@ import {
   stepText,
 } from '../logic/navigation';
 import { recordProximityRiskAlerts } from '../services/alertHistoryService';
+import { startForNavigation, stopAfterNavigation } from '../services/floatingSosService';
 import { clearNavigationTrip, getNavigationTrip } from '../services/navigationTrip';
 import { getSafeRoutes, openInGoogleMaps } from '../services/routingService';
 import { LatLng, NavStep, RouteLabel, SafeRoute } from '../types';
@@ -72,6 +74,15 @@ function turnIcon(step: NavStep | undefined): ComponentProps<typeof FontAwesome5
   if (step.modifier.includes('left')) return 'arrow-left';
   if (step.modifier.includes('right')) return 'arrow-right';
   return 'arrow-up';
+}
+
+// Calm line shown while walking through a yellow or red stretch. The full tip is shown only near
+// the start of the stretch, because "police station 400 m ahead" is measured from there.
+function stretchText(route: SafeRoute, alongM: number): string | null {
+  const stretch = route.stretches?.find(s => alongM >= s.startM - 50 && alongM <= s.endM);
+  if (!stretch) return null;
+  const tip = alongM <= stretch.startM + 100 ? stretch.tip : 'Stay on the main road';
+  return `${BAND_TEXT[stretch.band]} · ${tip}`;
 }
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -230,12 +241,10 @@ export default function NavigateScreen() {
       .then(alerts => {
         const first = alerts[0];
         if (!first) return;
-        speak(`Caution. ${first.riskLevel} risk area nearby.`);
+        const text = proximityAlertText(first);
+        speak(`${text.title}. Stay on the main road.`);
         if (AppState.currentState === 'active') {
-          Alert.alert(
-            `${first.riskLevel} risk area nearby`,
-            `${first.zoneName} is approximately ${Math.round(first.distanceMeters)} m away. Stay alert and consider another route.`,
-          );
+          Alert.alert(text.title, text.message);
         }
       })
       .catch(() => {
@@ -279,6 +288,14 @@ export default function NavigateScreen() {
       Speech.stop();
     };
   }, [trip]);
+
+  const bubbleColor = colors.danger;
+  // Optional Floating SOS bubble for the length of the trip (Settings → Floating SOS).
+  useEffect(() => {
+    if (permission !== 'granted') return;
+    startForNavigation(bubbleColor);
+    return stopAfterNavigation;
+  }, [permission, bubbleColor]);
 
   // GPS switched off? Checked every 10 s. (We do not treat "no update" as lost GPS, because the
   // phone sends no update while you stand still — updates come every 10 m of movement.)
@@ -368,13 +385,12 @@ export default function NavigateScreen() {
         ? 'Getting your location…'
         : weakGps
           ? `Weak GPS signal (±${weakGps} m). Your position may be off.`
-          : notice;
+          : notice ?? (arrived ? null : stretchText(active.route, alongM));
 
   return (
     <View style={styles.container}>
       <NavigationMap
-        path={active.route.coordinates}
-        zones={zones.zones}
+        route={active.route}
         destination={trip.destination}
         user={user}
         heading={heading}

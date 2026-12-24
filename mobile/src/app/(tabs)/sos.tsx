@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
-import { Alert, Animated, Linking, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, Animated, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { AppButton, Badge, Card } from '../../components/ui';
 import { useAppContext } from '../../context/AppContext';
 import { useTheme, useThemedStyles } from '../../hooks/useTheme';
+import { getCallSettings, openDialer } from '../../services/sosCallService';
 import { fontSize, fontWeight, layout, Palette, radius, Shadows, spacing } from '../../constants/theme';
 
 const QUICK_DIAL_NUMBERS = [
   { number: '112', label: 'Emergency', icon: 'shield-alt' as const },
+  { number: '103', label: 'Women (Mumbai)', icon: 'female' as const },
   { number: '1091', label: 'Women Helpline', icon: 'female' as const },
   { number: '100', label: 'Police', icon: 'user-shield' as const },
   { number: '108', label: 'Ambulance', icon: 'ambulance' as const },
+  { number: 'police', label: 'Nearest station', icon: 'map-marker-alt' as const },
 ];
 
 export default function SOSScreen() {
@@ -30,6 +33,8 @@ export default function SOSScreen() {
   const [sosProgress] = useState(() => new Animated.Value(0));
   const [sosScale] = useState(() => new Animated.Value(1));
   const [isHolding, setIsHolding] = useState(false);
+  const [testMode, setTestMode] = useState(false);
+  useFocusEffect(useCallback(() => setTestMode(getCallSettings()?.testMode ?? false), []));
   const sosTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -89,10 +94,7 @@ export default function SOSScreen() {
   });
 
   const handleCall = (phone: string) => {
-    const url = `tel:${phone}`;
-    Linking.openURL(url).catch(() => {
-      Alert.alert('Dialer Unavailable', 'Phone dialer is not available on this device.');
-    });
+    void openDialer(phone).then(problem => problem && Alert.alert('Call not made', problem));
   };
 
   const handleResolveSos = async () => {
@@ -160,6 +162,7 @@ export default function SOSScreen() {
         {/* Quick Dial Emergency Helplines */}
         <View style={styles.sectionBlock}>
           <Text style={styles.sectionHeader}>Quick Dial Emergency Numbers</Text>
+          {testMode ? <Text style={styles.testMode}>TEST MODE: calls go to the test helpline</Text> : null}
           <View style={styles.quickDialGrid}>
             {QUICK_DIAL_NUMBERS.map(item => (
               <TouchableOpacity
@@ -173,7 +176,7 @@ export default function SOSScreen() {
                   <FontAwesome5 name={item.icon} size={15} color={colors.danger} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.quickDialNum}>{item.number}</Text>
+                  <Text style={styles.quickDialNum}>{item.number === 'police' ? 'Police' : item.number}</Text>
                   <Text style={styles.quickDialLabel} numberOfLines={1}>
                     {item.label}
                   </Text>
@@ -373,6 +376,7 @@ const makeStyles = (c: Palette, s: Shadows) =>
       fontWeight: fontWeight.bold,
       color: c.primary,
     },
+    testMode: { fontSize: fontSize.small, fontWeight: fontWeight.bold, color: c.medium, marginBottom: spacing.sm },
     quickDialGrid: {
       flexDirection: 'row',
       flexWrap: 'wrap',

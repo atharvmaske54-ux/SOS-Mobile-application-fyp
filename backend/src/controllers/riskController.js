@@ -1,4 +1,4 @@
-const { getScoredZones } = require('../services/zoneService');
+const { getScoredZones, levelInfo } = require('../services/zoneService');
 const { generateSafetyChatReply } = require('../services/geminiService');
 const { distanceMeters } = require('../services/safeRouting');
 
@@ -6,7 +6,7 @@ const { distanceMeters } = require('../services/safeRouting');
 const getRiskZones = async (req, res) => {
   try {
     const zones = await getScoredZones(new Date());
-    res.json({ success: true, count: zones.length, zones });
+    res.json({ success: true, count: zones.length, levels: levelInfo(zones), zones });
   } catch (err) {
     console.error('[RiskController.getRiskZones]', err.message);
     res.status(err.status || 500).json({ success: false, message: err.status ? err.message : 'Could not load risk zones.' });

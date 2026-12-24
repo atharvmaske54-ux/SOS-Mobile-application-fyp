@@ -1,0 +1,100 @@
+﻿ps_id,name_marathi,name_english,type
+2,आरे,Aarey,local
+3,आग्रीपाडा,Agripada,local
+4,विमानतळ,Airport,local
+5,अंबोली,Amboli,local
+6,अंधेरी,Andheri,local
+7,अँटॉप हिल,Antop Hill,local
+8,आझाद मैदान,Azad Maidan,local
+9,वांद्रे,Bandra,local
+10,बी.के.सी.,B.K.C.,local
+11,बांगुर नगर लिंक रोड,Bangur Nagar,local
+12,भांडुप,Bhandup,local
+13,भोईवाडा,Bhoiwada,local
+14,बोरीवली,Borivali,local
+15,भायखळा,Byculla,local
+16,चारकोप,Charkop,local
+17,चेंबूर,Chembur,local
+18,चुनाभट्टी,Chunabhatti,local
+19,कुलाबा,Colaba,local
+20,कफ परेड,Cuffe Parade,local
+21,सायबर,Cyber,cyber
+22,डॉ. डी. बी. मार्ग,Dr.D.B.Marg,local
+23,डी.एन.नगर,D.N. Nagar,local
+24,दादर,Dadar,local
+25,दहिसर,Dahisar,local
+26,देवनार,Deonar,local
+27,धारावी,Dharavi,local
+28,दिंडोशी,Dindoshi,local
+29,डोंगरी,Dongri,local
+30,गावदेवी,Gamdevi,local
+31,घाटकोपर,Ghatkopar,local
+32,गोराई,Gorai,local
+33,गोरेगाव,Goregaon,local
+34,गोवंडी,Govandi,local
+35,सर जे.जे. मार्ग,Sir J.J. Marg,local
+36,जोगेश्वरी,Jogeshwari,local
+37,जुहू,Juhu,local
+38,काळाचौकी,Kalachowki,local
+39,कांदिवली,Kandivali,local
+40,कांजूर मार्ग,Kanjurmarg,local
+41,कस्तुरबा मार्ग,Kasturba Marg,local
+42,खार,Khar,local
+43,खेरवाडी,Kherwadi,local
+44,कुरार,Kurar,local
+45,कुर्ला,Kurla,local
+46,एल.टी. मार्ग,L.T.Marg,local
+47,एम.आय.डी.सी.,M.I.D.C.,local
+48,एम.एच.बी.कॉलनी,M.H.B. Colony,local
+49,एम.आर.ए.मार्ग,M.R.A. Marg,local
+50,माहिम,Mahim,local
+51,मालाड,Malad,local
+52,मलबार हिल,Malabar Hill,local
+53,मालवणी,Malvani,local
+54,मानखुर्द,Mankhurd,local
+55,मरीन ड्राईव्ह,Marine Drive,local
+56,माटुंगा,Matunga,local
+57,मेघवाडी,Meghwadi,local
+58,मुलुंड,Mulund,local
+59,मुंबई सागरी -१,Mumbai Sagari-1 (Coastal),coastal
+60,मुंबई सागरी -२,Mumbai Sagari-2 (Coastal),coastal
+61,ना.म.जोशी मार्ग,N.M.Joshi Marg,local
+62,नागपाडा,Nagpada,local
+63,नवघर,Navghar,local
+64,नेहरू नगर,Nehru Nagar,local
+65,निर्मल नगर,Nirmal Nagar,local
+66,ओशिवरा,Oshiwara,local
+67,पंतनगर,Pant Nagar,local
+68,पार्कसाईट,Parksite,local
+69,पवई,Powai,local
+70,पायधुनी,Pydhonie,local
+71,आर.ए.के.मार्ग,R.A.K. Marg,local
+72,आर.सी.एफ.,R.C.F.,local
+73,सहार,Sahar,local
+74,साकीनाका,Sakinaka,local
+75,समता नगर,Samta Nagar,local
+76,सांताक्रुझ,Santacruz,local
+77,शिवडी,Sewree,local
+78,शाहू नगर,Shahu Nagar,local
+79,शिवाजीनगर,Shivaji nagar,local
+80,शिवाजी पार्क,Shivaji park,local
+81,शीव,Sion,local
+82,ताडदेव,Tardeo,local
+83,टिळक नगर,Tilak Nagar,local
+84,ट्रॉम्बे,Trombay,local
+85,व्ही.पी.रोड,V.P.Road,local
+86,वाकोला,Vakola,local
+87,वनराई,Vanrai,local
+88,वर्सोवा,Versova,local
+89,विक्रोळी,Vikhroli,local
+90,विलेपार्ले,Vile Parle,local
+91,विनोबा भावे नगर,Vinoba Bhave Nagar,local
+92,वडाळा,Wadala,local
+93,वडाळा ट्रक टर्मिनल,Wadala Truck Terminal,local
+94,वरळी,Worli,local
+95,यलो गेट,Yellow Gate,local
+96,दक्षिण प्रादेशिक विभाग सायबर,South Region Cyber,cyber
+101,मध्य प्रादेशिक विभाग सायबर,Central Region Cyber,cyber
+102,पुर्व प्रादेशिक विभाग सायबर,East Region Cyber,cyber
+103,पश्चिम प्रादेशिक विभाग सायबर,West Region Cyber,cyber
+104,उत्तर प्रादेशिक विभाग सायबर,North Region Cyber,cyber
