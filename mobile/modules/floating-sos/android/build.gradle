@@ -15,6 +15,9 @@ android {
 }
 
 dependencies {
+  // Android helper classes. Must be listed: otherwise Gradle uses the old version that comes with
+  // the location library, and the build fails. Same version as expo-modules-core uses.
+  implementation 'androidx.core:core-ktx:1.17.0'
   // Free Google location library, same version as expo-location already uses.
   implementation 'com.google.android.gms:play-services-location:21.0.1'
 }
