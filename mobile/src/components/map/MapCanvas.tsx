@@ -1,9 +1,10 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import { LatLng, RiskZone, SafeRoute, SafeSpot } from '../../types';
 import { useTheme } from '../../hooks/useTheme';
 import { withAlpha } from '../../utils/color';
+import { MapRegion, smallPinsAt, visibleSpots } from '../../logic/visibleSpots';
 import { ColouredRoute, RouteZoneLayer, SafeSpotLayer, ZoneLayer } from './layers';
 
 export type MapCanvasProps = {
@@ -43,6 +44,10 @@ export const MapCanvas = memo(function MapCanvas({ user, zones, showRiskAreas, s
   const map = useRef<MapView>(null);
   const selected = routes.find(r => r.id === selectedRouteId) ?? null;
   const planning = routes.length > 0;
+  const startRegion: MapRegion = user ? { ...user, latitudeDelta: 0.03, longitudeDelta: 0.03 } : MUMBAI;
+  // The visible part of the map. Updated only when the user stops moving it.
+  const [region, setRegion] = useState(startRegion);
+  const shownSpots = useMemo(() => visibleSpots(spots, region), [spots, region]);
 
   // Show the whole trip when routes arrive; otherwise follow the user.
   useEffect(() => {
@@ -61,17 +66,18 @@ export const MapCanvas = memo(function MapCanvas({ user, zones, showRiskAreas, s
       ref={map}
       provider={PROVIDER_GOOGLE}
       style={StyleSheet.absoluteFill}
-      initialRegion={user ? { ...user, latitudeDelta: 0.03, longitudeDelta: 0.03 } : MUMBAI}
+      initialRegion={startRegion}
+      onRegionChangeComplete={setRegion}
       showsUserLocation
       showsMyLocationButton={false}
       toolbarEnabled={false}
     >
       {!planning && showRiskAreas ? <ZoneLayer zones={zones} onZonePress={onZonePress} pinBorder={colors.white} /> : null}
-      {!planning ? <SafeSpotLayer spots={spots} onPress={onSpotPress} border={colors.white} /> : null}
+      {!planning ? <SafeSpotLayer spots={shownSpots} onPress={onSpotPress} border={colors.white} size={smallPinsAt(region) ? 20 : 28} /> : null}
       {selected ? <RouteZoneLayer route={selected} /> : null}
       <OtherRoutes routes={routes} selectedRouteId={selectedRouteId} onRoutePress={onRoutePress} color={withAlpha(colors.textSecondary, 0.7)} />
       {selected ? <ColouredRoute route={selected} width={6} fallbackColor={colors.primary} /> : null}
-      {selected?.policeNearby?.length ? <SafeSpotLayer spots={selected.policeNearby} onPress={onSpotPress} border={colors.white} large /> : null}
+      {selected?.policeNearby?.length ? <SafeSpotLayer spots={selected.policeNearby} onPress={onSpotPress} border={colors.white} size={36} /> : null}
       {destination ? <Marker coordinate={destination} pinColor={colors.primary} /> : null}
     </MapView>
   );

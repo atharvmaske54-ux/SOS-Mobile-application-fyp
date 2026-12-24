@@ -45,7 +45,7 @@ export function NavigationMap({ route, destination, user, heading, following, on
     >
       <RouteZoneLayer route={route} />
       <ColouredRoute route={route} width={7} fallbackColor={colors.primary} />
-      {route.policeNearby?.length ? <SafeSpotLayer spots={route.policeNearby} border={colors.white} large /> : null}
+      {route.policeNearby?.length ? <SafeSpotLayer spots={route.policeNearby} border={colors.white} size={36} /> : null}
       <Marker coordinate={destination} pinColor={colors.primary} />
     </MapView>
   );

@@ -28,23 +28,29 @@ function Pin({ icon, color, border, size = 28 }: { icon: 'exclamation' | (typeof
   );
 }
 
-// Police stations, hospitals and places open late, as icons. `large` highlights them on a route.
-export const SafeSpotLayer = memo(function SafeSpotLayer({ spots, onPress, border, large }: { spots: SafeSpot[]; onPress?: (spot: SafeSpot) => void; border: string; large?: boolean }) {
-  const live = useLiveAtFirst(spots);
+// One pin. Memoised, so moving the map draws only the pins that are new.
+const SpotMarker = memo(function SpotMarker({ spot, onPress, border, size }: { spot: SafeSpot; onPress?: (spot: SafeSpot) => void; border: string; size: number }) {
+  const live = useLiveAtFirst(size);
+  return (
+    <Marker
+      coordinate={{ latitude: spot.latitude, longitude: spot.longitude }}
+      anchor={{ x: 0.5, y: 0.5 }}
+      tracksViewChanges={live}
+      zIndex={spot.type === 'police' ? 3 : 2}
+      onPress={() => onPress?.(spot)}
+      accessibilityLabel={`${spot.name}, ${spot.label}`}
+    >
+      <Pin icon={safeSpotStyle[spot.type].icon} color={safeSpotStyle[spot.type].color} border={border} size={size} />
+    </Marker>
+  );
+});
+
+// Police stations and hospitals, as icons. A larger `size` highlights them on a route.
+export const SafeSpotLayer = memo(function SafeSpotLayer({ spots, onPress, border, size = 28 }: { spots: SafeSpot[]; onPress?: (spot: SafeSpot) => void; border: string; size?: number }) {
   return (
     <>
       {spots.map(spot => (
-        <Marker
-          key={spot.id}
-          coordinate={{ latitude: spot.latitude, longitude: spot.longitude }}
-          anchor={{ x: 0.5, y: 0.5 }}
-          tracksViewChanges={live}
-          zIndex={spot.type === 'police' ? 3 : 2}
-          onPress={() => onPress?.(spot)}
-          accessibilityLabel={`${spot.name}, ${spot.label}`}
-        >
-          <Pin icon={safeSpotStyle[spot.type].icon} color={safeSpotStyle[spot.type].color} border={border} size={large ? 36 : 28} />
-        </Marker>
+        <SpotMarker key={spot.id} spot={spot} onPress={onPress} border={border} size={size} />
       ))}
     </>
   );

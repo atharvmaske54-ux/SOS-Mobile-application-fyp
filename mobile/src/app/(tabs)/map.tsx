@@ -25,7 +25,7 @@ import { useLiveLocation } from "../../hooks/useLiveLocation";
 import { recordProximityRiskAlerts } from "../../services/alertHistoryService";
 import { getFastPosition } from "../../services/locationService";
 import { useRiskZones } from "../../hooks/useRiskZones";
-import { useSafeSpots } from "../../hooks/useSafeSpots";
+import { SAFE_SPOTS } from "../../services/safeSpotsService";
 import { haversineMeters } from "../../logic/navigation";
 import { proximityAlertText } from "../../logic/riskText";
 import { useTheme, useThemedStyles } from "../../hooks/useTheme";
@@ -81,7 +81,6 @@ export default function MapScreen() {
   const { location, retry: retryLocation } = useLiveLocation();
   const zones = useRiskZones();
   const user = location.status === "ready" ? location.coords : null;
-  const safeSpots = useSafeSpots(user);
   const latitude = location.status === 'ready' ? location.coords.latitude : null;
   const longitude = location.status === 'ready' ? location.coords.longitude : null;
   useEffect(() => {
@@ -204,7 +203,7 @@ export default function MapScreen() {
         user={user}
         zones={zones.zones}
         showRiskAreas={showRiskAreas}
-        spots={safeSpots.spots}
+        spots={SAFE_SPOTS}
         routes={routeList}
         selectedRouteId={selectedRouteId}
         destination={destination}
@@ -369,12 +368,6 @@ export default function MapScreen() {
               be blank on Android builds until configured.
             </Text>
           </View>
-        ) : null}
-        {safeSpots.error ? (
-          <Pressable style={styles.banner} onPress={safeSpots.retry} accessibilityRole="button">
-            <FontAwesome5 name="wifi" size={12} color={colors.medium} />
-            <Text style={styles.bannerText}>Safe spots could not be loaded. Tap to retry.</Text>
-          </Pressable>
         ) : null}
         {zones.status === "error" ? (
           <Pressable

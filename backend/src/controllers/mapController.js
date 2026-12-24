@@ -1,6 +1,5 @@
 const { calculateSafeRoutes } = require('../services/safeRouting');
 const { getScoredZones } = require('../services/zoneService');
-const { nearbySafeSpots } = require('../services/safeSpots');
 const PoliceStation = require('../models/PoliceStation');
 const { isMongoDBConnected } = require('../config/db');
 
@@ -80,21 +79,6 @@ const calculateSafeRoute = async (req, res) => {
   }
 };
 
-
-// GET /map/safe-spots?lat=..&lng=..&radius=..
-// Police stations, hospitals and places open late near a point, from our own OSM file.
-const getSafeSpots = (req, res) => {
-  const { lat, lng } = req.query;
-  const point = { latitude: Number(lat), longitude: Number(lng) };
-  const radius = Number(req.query.radius || 3000);
-  if (!lat || !lng || !isLatLng(point) || Math.abs(point.latitude) > 90 || Math.abs(point.longitude) > 180) {
-    return res.status(400).json({ success: false, message: 'A valid latitude and longitude are required.' });
-  }
-  if (!Number.isFinite(radius) || radius < 100 || radius > 10000) {
-    return res.status(400).json({ success: false, message: 'Radius must be between 100 and 10000 metres.' });
-  }
-  res.json({ success: true, source: 'OpenStreetMap', spots: nearbySafeSpots(point, radius) });
-};
 
 // GET /map/nearby?lat=..&lng=..&radius=..
 // Uses OpenStreetMap data through Overpass. Results are informational; users should
@@ -250,4 +234,4 @@ const getPoliceStations = async (req, res) => {
 };
 
 module.exports = {
-  getPoliceStations, getSafeSpots, searchDestination, calculateSafeRoute, findNearbyEmergencyServices };
+  getPoliceStations, searchDestination, calculateSafeRoute, findNearbyEmergencyServices };

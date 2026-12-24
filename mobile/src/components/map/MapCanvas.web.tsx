@@ -13,7 +13,7 @@ export function MapCanvas({ spots, routes }: MapCanvasProps) {
       <FontAwesome5 name="map" size={40} color={colors.textSecondary} />
       <Text style={{ color: colors.textSecondary, fontSize: fontSize.body, textAlign: 'center', marginTop: spacing.sm }}>
         The map is shown in the Android app.{'\n'}
-        {spots.length} safe spots nearby{routes.length ? `, ${routes.length} route(s) found` : ''}.
+        {spots.length} police stations and hospitals{routes.length ? `, ${routes.length} route(s) found` : ''}.
       </Text>
     </View>
   );

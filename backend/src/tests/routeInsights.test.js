@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const R = require('../services/riskScoring');
 const { routeInsights } = require('../services/routeInsights');
-const { nearbySafeSpots } = require('../services/safeSpots');
+const { allSafeSpots } = require('../services/safeSpots');
 const { scoreStoredDocs } = require('../services/zoneService');
 
 test('percentile levels: 40% Low, 35% Medium, 15% High, 10% Critical', () => {
@@ -68,8 +68,13 @@ test('wording stays calm: never "danger"', () => {
   assert.doesNotMatch(JSON.stringify(r), /danger/i);
 });
 
-test('safe spots: nearest first, inside the radius, limited per type', () => {
-  const spots = nearbySafeSpots({ latitude: 19.076, longitude: 72.8777 }, 3000);
-  assert.ok(spots.length > 0 && spots.length <= 55);
-  assert.ok(spots.every((s, i) => s.name && s.distanceMeters <= 3000 && (i === 0 || spots[i - 1].distanceMeters <= s.distanceMeters)));
+test('safe spots: police and hospitals across the whole of Mumbai, no shops', () => {
+  assert.deepEqual([...new Set(allSafeSpots.map(s => s.type))].sort(), ['hospital', 'police']);
+  assert.equal(new Set(allSafeSpots.map(s => s.id)).size, allSafeSpots.length);
+  // South Mumbai, Andheri, Borivali, Mulund, Mankhurd: each has both within about 3 km.
+  for (const [lat, lng] of [[18.94, 72.83], [19.119, 72.846], [19.229, 72.857], [19.172, 72.956], [19.048, 72.932]]) {
+    for (const type of ['police', 'hospital']) {
+      assert.ok(allSafeSpots.some(s => s.type === type && Math.abs(s.latitude - lat) < 0.03 && Math.abs(s.longitude - lng) < 0.03), `${type} near ${lat},${lng}`);
+    }
+  }
 });

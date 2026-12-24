@@ -28,7 +28,6 @@ export function SpotDetails({ spot, distanceM, onRoute, onClose }: Props) {
               <Text style={small}>{spot.label}{distanceM !== null ? ` · ${formatDistance(distanceM)} away` : ''}</Text>
             </View>
           </View>
-          {spot.hours ? <Text style={[small, { marginTop: spacing.sm }]}>Hours: {spot.hours} (may have changed)</Text> : null}
           <Text style={{ color: colors.textSecondary, fontSize: fontSize.caption, marginTop: spacing.xs }}>Source: OpenStreetMap</Text>
           <AppButton title="Route here" icon="directions" size="medium" onPress={() => onRoute(spot)} style={{ marginTop: spacing.md }} />
           <AppButton title="Close" variant="secondary" size="medium" onPress={onClose} style={{ marginTop: spacing.sm }} />

@@ -68,7 +68,6 @@ export const riskColors = {
 export const safeSpotStyle = {
   police: { icon: 'shield-alt', color: '#2563EB', label: 'Police' },
   hospital: { icon: 'plus', color: '#DB2777', label: 'Hospital' },
-  open_late: { icon: 'store', color: '#0D9488', label: 'Open late' },
 } as const;
 
 export const spacing = {

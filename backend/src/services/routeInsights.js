@@ -78,12 +78,10 @@ const formatMetres = m => (m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} 
 const areaName = zone => zone.name.replace(/\s+Police Station$/i, '').replace(/\.$/, '');
 
 // One helpful tip. A place is mentioned only if it really is ahead, inside or just after the stretch.
-function stretchTip(segment, police, openLate) {
+function stretchTip(segment, police) {
   const ahead = list => list.find(s => s.alongM >= segment.startM && s.alongM <= Math.min(segment.endM + POLICE_NEAR_ROUTE_M, segment.startM + TIP_AHEAD_M));
   const station = ahead(police);
   if (station) return `Stay on the main road · ${station.label} ${formatMetres(station.alongM - segment.startM)} ahead`;
-  const place = ahead(openLate);
-  if (place) return `Stay on the main road · ${place.name} is usually open late on the way`;
   return 'Stay on the main road · Share your live location with someone you trust';
 }
 
@@ -110,7 +108,6 @@ function summaryText(segments, stretches) {
 function routeInsights(path, zones, spots = allSafeSpots) {
   const segments = routeSegments(path, zones);
   const police = spotsNearRoute(path, spots.filter(s => s.type === 'police'), POLICE_NEAR_ROUTE_M);
-  const openLate = spotsNearRoute(path, spots.filter(s => s.type === 'open_late'), 150);
 
   const stretches = segments.filter(s => s.band !== 'safe').map(s => {
     // Named after the zone that covers most of the stretch.
@@ -122,7 +119,7 @@ function routeInsights(path, zones, spots = allSafeSpots) {
       startM: Math.round(s.startM),
       endM: Math.round(s.endM),
       lengthM: Math.round(s.endM - s.startM),
-      tip: stretchTip(s, police, openLate),
+      tip: stretchTip(s, police),
     };
   });
 

@@ -76,14 +76,12 @@ export type RouteStretch = {
   tip: string;
 };
 
-// A place to go to for help or company, from OpenStreetMap.
+// A place to go to for help, from OpenStreetMap.
 export type SafeSpot = LatLng & {
   id: string;
-  type: 'police' | 'hospital' | 'open_late';
-  label: string; // e.g. "Police station", "Pharmacy"
+  type: 'police' | 'hospital';
+  label: string; // e.g. "Police station"
   name: string;
-  hours?: string; // opening hours as written in OpenStreetMap
-  distanceMeters: number;
 };
 
 export type SafeRoute = {
